@@ -65,6 +65,11 @@ the room has seen it happen.
 > AAP is collecting the facts, so the decision is made on what's true right
 > now."**
 
+**If they ask how the server knew:** auditd is already part of RHEL, and it
+records every SELinux change. We added one short script that watches for that
+record and calls Event-Driven Ansible. No polling. The details are in
+[How the server notices](architecture.md#how-the-server-notices-and-tells-eda).
+
 **Why this beat exists.** It covers the half minute before the approval. It
 also shows that AI is not doing the detecting. The operating system is.
 

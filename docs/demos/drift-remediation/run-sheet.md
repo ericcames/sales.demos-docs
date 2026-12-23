@@ -80,6 +80,14 @@ sudo setenforce 0
 
 > **"I didn't start this. The server reported it."**
 
+**Optional, for a technical room.** Show how the server knew, in the terminal:
+
+```bash
+sudo grep MAC_STATUS /var/log/audit/audit.log | tail -1
+```
+
+> **"That's the server's own audit record. One small script passes it on."**
+
 Point at `gather`: an ordinary AAP job, collecting facts. Talk here for
 **about 30 seconds** while it reaches the approval.
 

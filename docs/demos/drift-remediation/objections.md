@@ -56,6 +56,18 @@ server changed. The rehearsal now checks the model before you present.
 
 ---
 
+## "How does the server know? Is there an agent?"
+
+> **"No new agent. RHEL's own audit service records every SELinux change, and
+> hands it to one short script, which calls Event-Driven Ansible. Nothing polls
+> the server."**
+
+If they press on reliability: it sends once. If EDA is down at that moment, the
+event is lost, though the audit log still has the record. More:
+[How the server notices](architecture.md#how-the-server-notices-and-tells-eda).
+
+---
+
 ## "What else does it detect?"
 
 **Say no first.**

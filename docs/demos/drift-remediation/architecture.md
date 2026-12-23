@@ -35,6 +35,88 @@ flowchart TD
 
 ---
 
+## How the server notices, and tells EDA
+
+Nothing polls the server. The server sends the event itself, using **auditd**,
+the audit service that is already part of RHEL.
+
+```mermaid
+sequenceDiagram
+    participant U as Someone on the server
+    participant K as Linux kernel
+    participant A as auditd
+    participant S as eda-drift-reporter.sh
+    participant E as Event-Driven Ansible
+    U->>K: setenforce 0
+    K->>A: audit record: MAC_STATUS enforcing=0
+    A->>A: writes it to audit.log
+    A->>S: passes the same record to the script
+    S->>E: HTTP POST: has_investigate = true
+    E->>E: rule matches, launches the AAP job
+```
+
+**1. The kernel records it.** Changing the SELinux mode always produces a
+`MAC_STATUS` audit record. No audit rule is needed: `auditctl -l` on the demo VM
+says `No rules`. This is a real one from sandbox:
+
+```text
+type=MAC_STATUS msg=audit(1798041097.245:4366): enforcing=0 old_enforcing=1
+auid=1000 ses=39 enabled=1 old-enabled=1 lsm=selinux res=1 AUID="cloud-user"
+```
+
+`enforcing=0 old_enforcing=1` is the change. `AUID` is the login that made it.
+
+**2. auditd passes it to a script.** A small plugin file tells auditd to start
+the script and send it every audit record as it happens. The script runs all the
+time as a child of auditd, so there is no timer and no delay.
+
+| File on the server | Job |
+|---|---|
+| `/etc/audit/plugins.d/eda-drift-reporter.conf` | Tells auditd to run the script |
+| `/usr/local/bin/eda-drift-reporter.sh` | Picks out the one record that matters, and calls EDA |
+
+**3. The script calls EDA.** It ignores everything except `MAC_STATUS` with
+`enforcing=0`. For that one it sends a web request with `curl`:
+
+```json
+{"has_investigate": true, "host": "web-lnx-1.sales-demos-sandbox.svc.cluster.local"}
+```
+
+Switching SELinux back **on** is `enforcing=1`. The script skips it, so the fix
+doesn't set off the alarm again.
+
+**4. EDA decides what to do.** The rulebook listens on port 5000. Its one rule
+says: if `has_investigate` is true, launch
+`Linux Day 2 - Trigger AO Remediation`.
+
+### Where it comes from
+
+**Linux Day 1 - 3 Configure** installs both files and restarts auditd. A VM that
+hasn't finished that step can't report anything. The source:
+
+- [`eda-drift-reporter.sh.j2`](https://github.com/ericcames/sales.demos/blob/main/playbooks/roles/linux_configure/templates/eda-drift-reporter.sh.j2) — the script
+- [`eda-drift-reporter.conf.j2`](https://github.com/ericcames/sales.demos/blob/main/playbooks/roles/linux_configure/templates/eda-drift-reporter.conf.j2) — the auditd plugin
+- [`drift_remediation.yml`](https://github.com/ericcames/sales.demos/blob/main/rulebooks/drift_remediation.yml) — the EDA rule
+
+### Show it on the server
+
+```bash
+sudo cat /usr/local/bin/eda-drift-reporter.sh        # the whole script
+ps -ef | grep '[e]da-drift-reporter'                 # running under auditd
+sudo grep MAC_STATUS /var/log/audit/audit.log | tail -1   # the last change
+```
+
+### Limits worth knowing
+
+- **It sends once.** If EDA doesn't answer within 5 seconds, the event is lost.
+  The record stays in `audit.log`, but nothing sends it again.
+- **Root can switch it off.** Someone with root could stop the script before
+  changing SELinux. It catches mistakes, not a determined attacker.
+- **The request has no password.** EDA's listener is only reachable from inside
+  the cluster.
+
+---
+
 ## What the AI sees and returns
 
 | | |
