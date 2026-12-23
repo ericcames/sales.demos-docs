@@ -10,6 +10,9 @@ Everything else in the image is `ee-supported-rhel9` (AAP 2.7, pinned by digest)
 plus the same `collections/requirements.yml` a laptop installs — so the skill
 path and the job-template path resolve identical collection *code*.
 
+For how Terraform and Ansible share the work in a provision run, told for a
+customer audience, see the [Terraform talk track](../demos/terraform/README.md).
+
 **Current tag: `v1.2.0`.** It adds the helm 3.21.4 binary, without which
 `kubernetes.core.helm` — and therefore `playbooks/portal.yml` — could not run
 from AAP at all

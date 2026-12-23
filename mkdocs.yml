@@ -126,6 +126,12 @@ nav:
               - Usage and Cost: demos/observability/grafana/usage-and-cost.md
               - Rebuild from Zero: demos/observability/grafana/rebuild.md
               - Objections: demos/observability/grafana/objections.md
+  - Terraform:
+      - Overview: demos/terraform/README.md
+      - Run Sheet: demos/terraform/run-sheet.md
+      - Talk Track: demos/terraform/talk-track.md
+      - Architecture: demos/terraform/architecture.md
+      - Objections: demos/terraform/objections.md
   - Image Factory:
       - Overview: image-factory/README.md
       - Architecture: image-factory/architecture.md
