@@ -361,8 +361,9 @@ Three stacked bugs blocked this path until 2026-09-06:
 All three are fixed and verified end-to-end: clone reaches the desktop,
 `win_ping` succeeds from AAP (#257).
 
-The provision playbook still **preflights the DataSource and warns rather than
-refusing**, so `os_type=both` is never blocked by the Windows half.
+The provision playbook checks the DataSource first and **fails before creating
+anything** when it is not Ready
+([#615](https://github.com/ericcames/sales.demos/issues/615)).
 
 ---
 
