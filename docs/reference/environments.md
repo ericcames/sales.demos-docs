@@ -19,6 +19,18 @@ is a state of the config, not a connection target — git already models that wi
 
 ---
 
+## Where `sandbox` and `demo` come from
+
+We develop and present on **Ansible Product Demos**, a catalog item in the Red
+Hat Demo Platform (RHDP). It provides AAP running on an OpenShift cluster. Order
+that one: the setup is not tested on other catalog items.
+
+![The Ansible Product Demos tile in the RHDP catalog](../images/rhdp-ansible-product-demos.png)
+
+Once it is running, follow [New environment](new-environment.md).
+
+---
+
 ## Telling them apart at the sign-in page
 
 Environments look identical at the AAP login page, and the moment you are most
