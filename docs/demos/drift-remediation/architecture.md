@@ -81,7 +81,7 @@ time as a child of auditd, so there is no timer and no delay.
 `enforcing=0`. For that one it sends a web request with `curl`:
 
 ```json
-{"has_investigate": true, "host": "web-lnx-1-b3cdc4.sandbox.us-east-1.aws"}
+{"has_investigate": true, "host": "ec2-3-84-67-159.compute-1.amazonaws.com"}
 ```
 
 `host` is the server's name in AAP. The launcher job starts a run only if AAP
