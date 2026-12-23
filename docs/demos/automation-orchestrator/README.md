@@ -189,6 +189,7 @@ New to this repo? Run [`/sales-demos-first-time`](https://github.com/ericcames/s
 
 ## Related
 
+- [Drift Remediation demo](../drift-remediation/README.md) — an AO workflow started by an event, with an AI step before the approval
 - [`../../plan/automation-orchestrator-plan.md`](../../plan/automation-orchestrator-plan.md) — why
   the automation is built this way: the experiment, the database trap, the OIDC
   setup
