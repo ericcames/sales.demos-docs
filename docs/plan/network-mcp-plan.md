@@ -41,7 +41,7 @@ vendor, not inferred from where the code is hosted.
 | Cisco | [`catc-mcp-oss`](https://github.com/cisco-en-programmability/catc-mcp-oss) | **Official OSS, beta.** Catalyst Center, read-only — inventory, device health, wireless experience, compliance. |
 | Cisco | IOS / NX-OS CLI | **No official server.** Community only, e.g. [pyATS_MCP](https://github.com/automateyournetwork/pyATS_MCP). |
 | Palo Alto | [Cortex MCP server](https://www.paloaltonetworks.com/blog/security-operations/introducing-the-cortex-mcp-server/) | **Official** (Dec 2025) — but it serves **XSIAM / Cortex Cloud SecOps data, not PAN-OS firewall configuration**. |
-| Palo Alto | PAN-OS firewall | **No official server.** Community only: [cdot65](https://github.com/cdot65/pan-os-mcp), [edoscars](https://github.com/edoscars/pan-os-mcp), [apius-tech](https://github.com/apius-tech/Palo-MCP). All wrap the PAN-OS XML API. |
+| Palo Alto | PAN-OS firewall | **No official server.** Community only: [edoscars](https://github.com/edoscars/pan-os-mcp), [apius-tech](https://github.com/apius-tech/Palo-MCP). Both wrap the PAN-OS XML API. |
 | Aruba | [`central-mcp-server`](https://developer.arubanetworks.com/new-central/docs/central-mcp-server) | **Not official**, despite being documented on HPE's own developer portal. Read-only (GET only), stdio, `uvx`-installed, credentials in a local config file, **no container image**. |
 | Aruba | AOS-CX | **No official server.** Community only, e.g. [aruba-cx-mcp-server](https://github.com/slientnight/aruba-cx-mcp-server). |
 
