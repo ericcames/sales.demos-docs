@@ -162,6 +162,11 @@ Measured on sandbox, 2026-12-23. The step times are from one approved run on
 | `verify` | 17 s |
 | **AO run, start to finish** | **2 m 25 s**, about 56 s of it automation |
 
+A second approved run that day took 17 s, 2 s, 11 s and 17 s for the same four
+automated steps. The AI step varies the most.
+
+![The second run, with the time for each step](../../images/drift-run-complete.png)
+
 Building the VM took **13 minutes**, including patches and a compliance scan.
 
 ---

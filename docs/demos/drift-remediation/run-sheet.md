@@ -9,7 +9,7 @@ that, present from this.
 | **Length** | 15 minutes (10 + 5 for questions) |
 | **Audience** | Automation leads and security teams |
 | **Needs an environment?** | **Yes** — a Linux demo VM, EDA, AO and a model |
-| **Assets** | The VM's facts page, a terminal, AO |
+| **Assets** | The VM's facts page, a terminal, AO. Backup screenshots are in the [talk track](talk-track.md) |
 | **Rehearsed** | The automation, end to end on sandbox, 2026-12-23. **Not yet delivered out loud** |
 
 ---
@@ -151,6 +151,10 @@ Every beat above **is** live.
 - **To rehearse without a terminal,** add `-e ao_rehearse_drift_run=true` to
   the preflight command. It breaks SELinux once and waits for the approval.
 
+**Keep the [talk track](talk-track.md) open in a tab.** It has a screenshot for
+each beat. If a run stalls, don't debug in front of them. Switch to the tab and
+carry on.
+
 ### Recovery moves
 
 | Symptom | Move |
@@ -168,14 +172,3 @@ More causes and fixes:
 
 Check that `getenforce` says `Enforcing`. If you rejected the run or never
 approved it, launch **Linux Day 2 - Fix SELinux**.
-
----
-
-## Screenshots still worth capturing
-
-- [ ] Facts page after the break: SELinux enforcing → permissive
-- [ ] AO run stopped at the approval
-- [ ] The `decide` step's answer
-- [ ] The approval, with the AI's reason
-- [ ] The finished run
-- [ ] Facts page after the fix: SELinux permissive → enforcing

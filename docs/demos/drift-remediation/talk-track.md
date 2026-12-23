@@ -2,6 +2,8 @@
 
 **Rehearse from this. Present from [`run-sheet.md`](run-sheet.md).**
 
+The screenshots are from one real run on sandbox, 2026-12-23.
+
 ---
 
 ## Who is in the room
@@ -31,6 +33,8 @@ will be blamed if it changes production by itself.
 ## Beat 1 · The question (0–2)
 
 Open on the VM's facts page, with SELinux enforcing.
+
+![The VM's facts page, SELinux enforcing](../../images/drift-facts-enforcing.png)
 
 > **"Everyone is being asked to put AI into operations. The question I hear is:
 > what is it allowed to do on its own? Here is one answer. This is a hardened
@@ -65,6 +69,10 @@ the room has seen it happen.
 > AAP is collecting the facts, so the decision is made on what's true right
 > now."**
 
+The facts page now shows the change, marked for investigation:
+
+![Facts page: SELinux was enforcing, now permissive](../../images/drift-facts-permissive.png)
+
 **If they ask how the server knew:** auditd is already part of RHEL, and it
 records every SELinux change. We added one short script that watches for that
 record and calls Event-Driven Ansible. No polling. The details are in
@@ -84,6 +92,10 @@ This is the demo. Slow down.
 > **"It gets the facts and our baseline. It answers with two things: a reason,
 > in plain words, and the name of a job."**
 
+This is the end of the `decide` step's output. `final_answer` is all the AI gives back:
+
+![The AI's final answer: a reason and a template name](../../images/drift-ai-answer.png)
+
 Open the approval and read the AI's sentence out loud. On 2026-12-23 it said:
 
 > *The host's SELinux mode is 'permissive', but it should be 'enforcing'.
@@ -92,6 +104,8 @@ Open the approval and read the AI's sentence out loud. On 2026-12-23 it said:
 > **"It can't run anything. It can only put a name on a form. If that name isn't
 > the one fix we've allowed, the run ends right here. And now it waits. It will
 > wait a day for me, and if I don't answer, the answer is no."**
+
+![The run paused, with the AI's reason in the approval](../../images/drift-run-awaiting-approval.png)
 
 Pause with your hand off the mouse. Then approve.
 
@@ -107,6 +121,8 @@ sentence can. Nothing happens until a person acts.
 > **"That's an ordinary job template. You could have launched it by hand
 > yesterday. The AI didn't write it, and it didn't run it. Your permissions,
 > your credentials, your job history."**
+
+![The finished run, every step successful](../../images/drift-run-complete.png)
 
 **Why this beat exists.** It moves the trust from the model, which they don't
 know, to AAP, which they do.
