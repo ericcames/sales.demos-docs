@@ -47,12 +47,15 @@ the fix and the second look at the facts take about **30 seconds** more.
 proposes. A person decides. The platform they already trust does the work, with
 a job they already wrote.
 
+![The run paused at its approval, with the AI's reason](../../images/drift-run-awaiting-approval.png)
+
 ---
 
-## Why it does not work without a cluster
+## Why it needs a cluster
 
-Every beat is a live run. The words and the measured timings can be rehearsed
-anywhere, but the approval is the point of the demo, and it has to be real.
+Every beat is a live run, and the approval is the point of the demo, so it has
+to be real. The [talk track](talk-track.md) has a screenshot for each beat, so
+you can rehearse anywhere, and carry on if a live run stalls.
 
 ---
 
