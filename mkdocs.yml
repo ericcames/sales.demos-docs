@@ -95,6 +95,12 @@ nav:
           - Architecture: demos/automation-orchestrator/architecture.md
           - Troubleshooting: demos/automation-orchestrator/troubleshooting.md
           - Objections: demos/automation-orchestrator/objections.md
+      - Drift Remediation:
+          - Overview: demos/drift-remediation/README.md
+          - Run Sheet: demos/drift-remediation/run-sheet.md
+          - Talk Track: demos/drift-remediation/talk-track.md
+          - Architecture: demos/drift-remediation/architecture.md
+          - Objections: demos/drift-remediation/objections.md
       - Policy as Code:
           - Overview: demos/policy-as-code/README.md
           - Run Sheet: demos/policy-as-code/run-sheet.md

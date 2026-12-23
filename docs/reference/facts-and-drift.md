@@ -128,6 +128,9 @@ Where both carry a value, the values must agree. Virtualization must read `KVM`
 
 ## Drift: what changed since last time
 
+To show drift being found and fixed in front of a customer, see the
+[Drift Remediation demo](../demos/drift-remediation/README.md).
+
 `use_fact_cache` re-stamps the facts every run, so "what is true now" is
 available for free. The stronger claim — and the reason to keep facts in a
 database rather than a text file — is **what changed**.
