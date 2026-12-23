@@ -89,9 +89,9 @@ event is lost, though the audit log still has the record. More:
 
 ## "Can someone fake the event?"
 
-> **"The listener is only reachable from inside the cluster, and it doesn't ask
-> for a password. A fake event can start a look at the server, and nothing
-> more. The facts are gathered fresh, so if nothing is wrong, the run ends."**
+> **"From outside the cluster, no: it needs a token. Inside the cluster there's
+> no password, but a fake event can only start a look at a server we already
+> manage. The facts are gathered fresh, so if nothing is wrong, the run ends."**
 
 ---
 
