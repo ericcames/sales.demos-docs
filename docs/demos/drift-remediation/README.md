@@ -65,7 +65,8 @@ On an environment that has been through
 [`/sales-demos-setup`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/sales-demos-setup/SKILL.md):
 
 1. Build a Linux VM: launch **Linux Day 1 - 0 Workflow** in AAP. Allow about
-   **15 minutes**.
+   **15 minutes**. It can run on OpenShift or on AWS.
+   [What differs](architecture.md#openshift-or-aws).
 2. Load the workflow:
    [`/sales-demos-orchestrator-workflow`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/sales-demos-orchestrator-workflow/SKILL.md).
 3. Prove every link, changing nothing:

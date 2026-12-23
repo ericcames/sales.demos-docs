@@ -10,7 +10,7 @@ part takes.
 ```mermaid
 flowchart TD
     B["<b>setenforce 0</b><br/>on the Linux VM"] --> A["<b>auditd</b><br/>reporter script on the VM"]
-    A -->|webhook| E["<b>Event-Driven Ansible</b><br/>Sales Demos - Drift Remediation"]
+    A -->|"webhook, or event stream from AWS"| E["<b>Event-Driven Ansible</b><br/>Sales Demos - Drift Remediation"]
     E --> L["<b>AAP job</b><br/>Linux Day 2 - Trigger AO Remediation"]
     L -->|starts the AO workflow| G["<b>gather</b><br/>Linux Day 2 - Gather Facts"]
     G --> D["<b>decide</b><br/>AI: a reason and a template name"]
@@ -27,6 +27,8 @@ flowchart TD
   workflow.
 - **The check after the AI is not AI.** `drift_check` compares the template
   name with the one name allowed.
+- **A run touches one server.** The event names the server that reported, and
+  gather, fix and verify are limited to it. The approval names it too.
 - **`gather` and `verify` don't notify EDA.** They used to, and one break
   started three runs
   ([sales.demos#804](https://github.com/ericcames/sales.demos/issues/804)).
@@ -79,15 +81,32 @@ time as a child of auditd, so there is no timer and no delay.
 `enforcing=0`. For that one it sends a web request with `curl`:
 
 ```json
-{"has_investigate": true, "host": "web-lnx-1.sales-demos-sandbox.svc.cluster.local"}
+{"has_investigate": true, "host": "web-lnx-1-b3cdc4.sandbox.us-east-1.aws"}
 ```
+
+`host` is the server's name in AAP. The launcher job starts a run only if AAP
+has that server in its `linuxweb` group.
 
 Switching SELinux back **on** is `enforcing=1`. The script skips it, so the fix
 doesn't set off the alarm again.
 
-**4. EDA decides what to do.** The rulebook listens on port 5000. Its one rule
-says: if `has_investigate` is true, launch
+**4. EDA decides what to do.** The rulebook's one rule says: if `has_investigate` is true, launch
 `Linux Day 2 - Trigger AO Remediation`.
+
+### OpenShift or AWS
+
+An OpenShift server and an AWS server can run side by side. Only the way in to
+EDA differs:
+
+| | OpenShift Virtualization | AWS EC2 |
+|---|---|---|
+| **Calls** | EDA's webhook, port 5000, inside the cluster | An AAP **event stream**, at AAP's public HTTPS address |
+| **Proves who it is** | It doesn't. The port is only reachable inside the cluster | A token. A wrong one gets a 403 |
+| **Rulebook activation** | `Sales Demos - Drift Remediation` | `Sales Demos - Drift Remediation (event stream)` |
+| **Needs** | Nothing extra | `eda_event_stream_token` in the vault, then [`/sales-demos-config`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/sales-demos-config/SKILL.md), before the server is configured |
+
+Both activations use the same rulebook. The token is in
+`/etc/audit/eda-drift-reporter.header`, which only root can read.
 
 ### Where it comes from
 
@@ -112,8 +131,8 @@ sudo grep MAC_STATUS /var/log/audit/audit.log | tail -1   # the last change
   The record stays in `audit.log`, but nothing sends it again.
 - **Root can switch it off.** Someone with root could stop the script before
   changing SELinux. It catches mistakes, not a determined attacker.
-- **The request has no password.** EDA's listener is only reachable from inside
-  the cluster.
+- **Inside the cluster, the request has no password.** That listener is only
+  reachable from inside the cluster. From AWS, it needs the token.
 
 ---
 
@@ -133,6 +152,8 @@ sudo grep MAC_STATUS /var/log/audit/audit.log | tail -1   # the last change
 | Where | Type | Name |
 |---|---|---|
 | AAP | Rulebook activation | `Sales Demos - Drift Remediation` |
+| AAP | Rulebook activation | `Sales Demos - Drift Remediation (event stream)`, for servers on AWS |
+| AAP | Event stream | `Sales Demos - Drift Reports` |
 | AAP | Job template | `Linux Day 2 - Trigger AO Remediation` (EDA's launcher) |
 | AAP | Job template | `Linux Day 2 - Gather Facts` |
 | AAP | Job template | `Linux Day 2 - Fix SELinux` |
@@ -167,7 +188,11 @@ automated steps. The AI step varies the most.
 
 ![The second run, with the time for each step](../../images/drift-run-complete.png)
 
-Building the VM took **13 minutes**, including patches and a compliance scan.
+Building the VM took **13 minutes** on OpenShift and **9.5 minutes** on AWS,
+including patches and a compliance scan.
+
+An approved run on AWS the same day took 17 s, 9 s, 12 s and 17 s for the four
+automated steps, about the same as on OpenShift.
 
 ---
 
@@ -177,7 +202,7 @@ Building the VM took **13 minutes**, including patches and a compliance scan.
 |---|---|
 | Only SELinux going permissive is reported | Other drift is found only when someone gathers facts |
 | One fix is allowed | Adding another means changing the workflow, not only the prompt |
-| The fix runs on the whole `linuxweb` group | The event names the server, but the workflow doesn't use it. The demo keeps one VM in the group |
+| **Run** in AO works on every Linux VM | Nobody reported a server, so the workflow uses the whole `linuxweb` group. Start it by breaking a server instead |
 | One named approver | It is the environment's AAP admin user. AAP groups are not mapped into AO |
 
 ---

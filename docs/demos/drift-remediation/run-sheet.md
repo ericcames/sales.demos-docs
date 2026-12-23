@@ -17,8 +17,9 @@ that, present from this.
 ## Before you start (20 minutes)
 
 1. **Have a Linux VM.** If there isn't one, launch **Linux Day 1 - 0 Workflow**
-   and allow 15 minutes. Demo VMs are removed at **6 PM and 10 PM Phoenix
-   time**.
+   and allow 15 minutes. Pick AWS or OpenShift there; the demo is the same.
+   VMs are removed at **6 PM and 10 PM Phoenix time**, and AWS ones at
+   **6:30 PM and 10:30 PM**.
 2. **Prove every link.** This takes about 30 seconds and changes nothing:
 
     ```bash
@@ -26,7 +27,9 @@ that, present from this.
       --limit sandbox -e target_env=sandbox
     ```
 
-    It must say **PASSED**. If it doesn't, its message names the fix.
+    It must say **PASSED**. If it doesn't, its message names the fix. With more
+    than one Linux VM running, it lists them. Pick one by adding
+    `-e ao_rehearse_drift_host=<name>`.
 
 3. **Get the SSH command** from the output of the **Linux Day 1 - 1 Provision**
    job. Log in, and leave the terminal ready.
