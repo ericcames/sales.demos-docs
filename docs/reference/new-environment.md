@@ -30,7 +30,9 @@ the full clone-vs-fork guide.
 This is the whole procedure with Claude Code. The phases below are what
 [`/sales-demos-bootstrap`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/sales-demos-bootstrap/SKILL.md) does for you, written out for when you want to run a piece by hand.
 
-**1. Copy three values from the RHDP environment page.**
+**1. Copy three values from the RHDP environment page.** The environment must be
+the [Ansible Product Demos](environments.md#where-sandbox-and-demo-come-from)
+catalog item.
 
 | Value | Where it goes |
 |---|---|

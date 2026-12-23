@@ -19,6 +19,10 @@ New to the code? Start at the repo's
 [🚀 Getting started](https://github.com/ericcames/sales.demos#-getting-started),
 then [First-time setup](reference/first-time-setup.md).
 
+We develop on **Ansible Product Demos**, a catalog item in the Red Hat Demo
+Platform.
+[See which tile to order](reference/environments.md#where-sandbox-and-demo-come-from).
+
 The **Design Plans** tab has the engineering plans behind each use case — the
 research, the decisions, and the phase plan.
 
