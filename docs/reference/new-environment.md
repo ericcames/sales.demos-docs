@@ -105,6 +105,10 @@ The stages of `setup.yml`:
 `setup.yml` prints the same summary at the end of every run, so you can compare
 yours.
 
+Stage 10 has since grown by about a minute: it now also connects Automation
+Orchestrator to the AAP MCP server
+([#966](https://github.com/ericcames/sales.demos/issues/966)).
+
 !!! warning "AAP goes away during the run"
     Stage 1 reboots the only node, so AAP, the console and every other route
     stop answering. On this run the node was back 11 minutes after setup
