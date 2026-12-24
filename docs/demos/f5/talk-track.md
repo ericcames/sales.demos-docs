@@ -131,17 +131,17 @@ as you finish Beat 1. Patching both servers took about five and a half minutes.
 
 ## Where the words come from
 
-Links are pinned to commit `aa1ce1f` of `ericcames/sales.demos`.
+Links are pinned to commit `18e2df3` of `ericcames/sales.demos`.
 
 | Claim | Source |
 |---|---|
-| One at a time; a server leaves only if another is up | [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/playbooks/f5_rolling_patch.yml) (`serial: 1`, "Assert another server can carry the app") |
-| Connections get to finish before patching | [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/playbooks/f5_rolling_patch.yml) ("Let its connections finish") |
-| Every update, not a selection | [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/playbooks/f5_rolling_patch.yml) ("Update every package") |
-| Back in the pool only after two health checks | [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/playbooks/f5_rolling_patch.yml) ("Check its health on the server itself", "Wait for the BIG-IP's own health check to pass") |
-| An unhealthy server stays out and the run stops | [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/playbooks/f5_rolling_patch.yml) (`rescue`); tested in ericcames/sales.demos#959 |
-| Two or three requests a second, no retries, one failure fails the job | [`watch_app.py`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/playbooks/files/watch_app.py), [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/playbooks/f5_rolling_patch.yml) ("Assert no request failed") |
-| Check, approval, patch, check | [`controller_workflows.yml`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/inventory/group_vars/aap/controller_workflows.yml) (`F5 Day 2 - 0 Rolling Patching`) |
-| The user never holds the BIG-IP password | [`controller_credentials.yml`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/inventory/group_vars/aap/controller_credentials.yml) (`Sales Demos - BIG-IP`) |
-| Removal takes off the certificate, profiles, pool and virtual server | [`controller_workflows.yml`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/inventory/group_vars/aap/controller_workflows.yml) (`F5 Day 2 - Remove Web App`) |
+| One at a time; a server leaves only if another is up | [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/playbooks/f5_rolling_patch.yml) (`serial: 1`, "Assert another server can carry the app") |
+| Connections get to finish before patching | [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/playbooks/f5_rolling_patch.yml) ("Let its connections finish") |
+| Every update, not a selection | [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/playbooks/f5_rolling_patch.yml) ("Update every package") |
+| Back in the pool only after two health checks | [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/playbooks/f5_rolling_patch.yml) ("Check its health on the server itself", "Wait for the BIG-IP's own health check to pass") |
+| An unhealthy server stays out and the run stops | [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/playbooks/f5_rolling_patch.yml) (`rescue`); tested in ericcames/sales.demos#959 |
+| Two or three requests a second, no retries, one failure fails the job | [`watch_app.py`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/playbooks/files/watch_app.py), [`f5_rolling_patch.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/playbooks/f5_rolling_patch.yml) ("Assert no request failed") |
+| Check, approval, patch, check | [`controller_workflows.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/inventory/group_vars/aap/controller_workflows.yml) (`F5 Day 2 - 0 Rolling Patching`) |
+| The user never holds the BIG-IP password | [`controller_credentials.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/inventory/group_vars/aap/controller_credentials.yml) (`Sales Demos - BIG-IP`) |
+| Removal takes off the certificate, profiles, pool and virtual server | [`controller_workflows.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/inventory/group_vars/aap/controller_workflows.yml) (`F5 Day 2 - Remove Web App`) |
 | 799 requests, none failed | Measured. See [architecture.md § Timing](architecture.md#timing) |

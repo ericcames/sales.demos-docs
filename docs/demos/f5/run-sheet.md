@@ -16,7 +16,7 @@ in [`talk-track.md`](talk-track.md). Rehearse from that, present from this.
 
 1. **Check the clock.** On sandbox, AWS is torn down at 6:30 PM and 10:30 PM
    Phoenix time.
-2. Launch **`F5 Day 1 - 0 Workflow`** and let it finish, about ten minutes.
+2. Launch **`F5 Day 1 - 0 Workflow`** and let it finish. Allow 15 minutes.
 3. Put the BIG-IP password somewhere you can paste it from, off screen.
 
 **Do not patch before the meeting.** Fresh servers have a real backlog of

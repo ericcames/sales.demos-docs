@@ -10,7 +10,7 @@ In our test it made 799 requests over five minutes, and none failed.
 | **Audience** | Network and load balancer teams, Linux sysadmins, and whoever approves their changes |
 | **Reader** | The Ansible pre-sales engineer presenting it |
 | **Needs a live environment?** | **Yes, best live**, with an RHDP order that includes AWS. The code and the measured results below are the fallback |
-| **Status** | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)). Patching, app removal and app deploy ran on sandbox on 2026-12-23. The spoken track has not been rehearsed |
+| **Status** | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)). The build, app removal, app deploy, patching and teardown all ran on sandbox on 2026-12-23. The spoken track has not been rehearsed |
 
 The F5 playbooks are ported from Mark Lowcher's
 [F5_examples](https://gitlab.com/mlowcher/F5_examples) and the original
@@ -35,7 +35,8 @@ reference.
 ## The 60-second version
 
 1. Before the meeting, **`F5 Day 1 - 0 Workflow`** builds two web servers and a
-   BIG-IP on AWS, then publishes the app on HTTPS. It takes about ten minutes.
+   BIG-IP on AWS, then publishes the app on HTTPS. It took 13
+   minutes in our last run.
 2. In the meeting, **`F5 Day 2 - Remove Web App`** takes the app off the BIG-IP
    and **`F5 Day 2 - Deploy Web App`** puts it back. Each takes about a minute.
 3. **`F5 Day 2 - 0 Rolling Patching`** checks the app, then waits for someone to
@@ -64,7 +65,7 @@ usually happens in the handover between them.
    The RHDP order must include AWS, and that AWS account must have accepted the F5
    terms. The workflow checks, and prints the link if it has not.
 2. Follow
-   [`/sales-demos-f5`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/.claude/skills/sales-demos-f5/SKILL.md)
+   [`/sales-demos-f5`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/.claude/skills/sales-demos-f5/SKILL.md)
    to set the BIG-IP password and launch the build.
 3. **Tear it down afterwards** with `F5 Day 1 - Teardown`. It costs money every
    hour until it is gone. See [Cleanup](architecture.md#cleanup).

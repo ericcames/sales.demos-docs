@@ -3,7 +3,7 @@
 Reference for the presenter: what exists, what builds what, and how long each
 part takes.
 
-Links are pinned to commit `aa1ce1f` of `ericcames/sales.demos`.
+Links are pinned to commit `18e2df3` of `ericcames/sales.demos`.
 
 ---
 
@@ -56,7 +56,7 @@ What is not obvious from the graphs:
 - **AWS opens the web ports last.** A booting BIG-IP serves its admin login on
   443 for about a minute before moving it to 8443. Terraform waits for that move
   before opening 80 and 443
-  ([`bigip.tf`](https://github.com/ericcames/sales.demos/blob/aa1ce1fd1b8ebf7d4be1e09c0f7471c0a89501f0/terraform/aws/bigip.tf)).
+  ([`bigip.tf`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/terraform/aws/bigip.tf)).
 
 ---
 
@@ -103,11 +103,12 @@ Measured on sandbox, 2026-12-23.
 
 | Step | Time |
 |---|---|
-| Day 1 build | About 10 minutes |
+| Day 1 build | 13 minutes |
 | Remove Web App | 45 to 51 seconds |
 | Deploy Web App | 76 to 77 seconds |
 | Rolling patch, both servers: 114 packages each, both rebooted | 5 min 30 s |
 | Rolling patch, nothing to install | About 75 seconds |
+| Teardown | 86 to 89 seconds |
 
 | Patching test | Requests | Failed |
 |---|---|---|
