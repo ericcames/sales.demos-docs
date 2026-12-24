@@ -92,6 +92,11 @@ Approve it.
 
 Go to the BIG-IP pool members and refresh. One is disabled.
 
+![The BIG-IP pool with one member disabled](../../images/f5-pool-member-disabled.png)
+
+This is what it looks like (captured 2026-12-23): the black dot is out of the pool,
+and the green one is carrying the app.
+
 > **"New visitors go to the other server. The ones already here get to finish."**
 
 Refresh the app. It answers every time, always from the same server. Then open
@@ -159,6 +164,5 @@ Launch **`F5 Day 1 - Teardown`**. It costs money until it is gone.
 
 ## Screenshots still worth capturing
 
-- [ ] The BIG-IP pool with one member disabled
 - [ ] The patching workflow waiting for approval
 - [ ] The end of the patch log, showing the request count
