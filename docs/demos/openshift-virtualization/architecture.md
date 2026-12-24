@@ -278,7 +278,7 @@ Facts tab, and what it will not tell you, is in
 
 | Step | Time |
 |---|---|
-| Bare environment → demo-ready | ~20 min (mostly platform provisioning) |
+| Bare environment → demo-ready | ~70 min, [stage by stage](../../reference/new-environment.md#how-long-it-takes) |
 | Install OpenShift Virtualization | ~4 min |
 | Readiness proof (`prepare_env.yml`) | ~2 min |
 | `terraform apply` returns | ~10 s |

@@ -324,8 +324,8 @@ podman login --get-login registry.redhat.io >/dev/null 2>&1 \
 
 ## Step 6 — Run-log directory
 
-`setup.yml` takes 25–30 minutes. If it fails and the terminal is gone, so is
-the evidence.
+`setup.yml` takes [about 70 minutes](new-environment.md#how-long-it-takes). If it
+fails and the terminal is gone, so is the evidence.
 
 ```bash
 mkdir -p ~/ansible-logs
