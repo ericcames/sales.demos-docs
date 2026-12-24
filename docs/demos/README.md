@@ -23,6 +23,7 @@ readers, different lifecycles.
 | [Observability — Grafana Cloud](observability/grafana/README.md) | Platform engineers, SREs and automation leads | 20 min | **Ready** ([#82](https://github.com/ericcames/sales.demos-docs/issues/82)) |
 | [Policy as Code](policy-as-code/README.md) | Automation leads and change governance, platform engineers, security and compliance | 20 min (+5 optional) | **Draft** ([#841](https://github.com/ericcames/sales.demos/issues/841)) |
 | [Terraform and Ansible, together](terraform/README.md) | Platform and cloud engineers who use Terraform; automation leads | 20 min | **Draft** ([#142](https://github.com/ericcames/sales.demos-docs/issues/142)) |
+| [F5: patch servers with the app staying up](f5/README.md) | Network and load balancer teams, Linux sysadmins, change approvers | 20 min | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)) |
 
 ---
 
