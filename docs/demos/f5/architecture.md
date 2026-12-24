@@ -91,9 +91,14 @@ address. The app is open to everyone.
 | Workflow | `F5 Day 1 - 0 Workflow` |
 | Workflow | `F5 Day 2 - 0 Rolling Patching` |
 | Workflow | `F5 Day 2 - Deploy Web App`, `F5 Day 2 - Remove Web App` |
-| Job templates | `F5 Day 1 - 1 Provision` to `F5 Day 1 - 9 Check`, `F5 Day 2 - 1 Rolling Patch`, `F5 Day 1 - Teardown` |
+| Job templates | `F5 Day 1 - 1 Provision` to `F5 Day 1 - 9 Check`, `F5 Day 2 - 1 Rolling Patch`, `F5 Day 2 - Gather Facts`, `F5 Day 1 - Teardown` |
 | Credential | `Sales Demos - BIG-IP` |
 | Label | `f5` |
+
+[`F5 Day 2 - Gather Facts`](https://github.com/ericcames/sales.demos/blob/1236b7e6acc7d90c5d9902151fbe779feb4a2430/playbooks/f5_facts.yml)
+changes nothing. It shows the BIG-IP's version, platform, serial number and MAC
+address, then each virtual server, and whether each server in the pool is
+healthy and taking traffic.
 
 ---
 
