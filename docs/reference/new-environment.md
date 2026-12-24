@@ -2,8 +2,9 @@
 
 Standing up a fresh RHDP cluster after the old one expires. When an RHDP
 environment expires, the replacement is a bare cluster — nothing from the old
-environment carries over. About 15 minutes of operator work, then 20 minutes of
-automation.
+environment carries over. Allow about an hour and a half: a few minutes of your
+time, then [about 70 minutes of automation](#how-long-it-takes) that runs
+unattended.
 
 This page assumes [first-time setup](first-time-setup.md) is already done — the
 vault, collections, CLI tools, and `~/.ansible.cfg` token are in place. If any
@@ -57,12 +58,64 @@ with yours:
 /sales-demos-bootstrap sandbox https://aap-aap.apps.cluster-<id>.dyn.redhatworkshops.io
 ```
 
-It writes `local.yml`, derives the API token, runs `setup.yml` (~25–30
-minutes), connects the MCP servers, and tells you when to restart Claude Code.
+It writes `local.yml`, derives the API token, runs `setup.yml` ([about 70
+minutes](#how-long-it-takes)), connects the MCP servers, and tells you when to restart Claude Code.
 
 !!! warning "Never paste a password into the prompt"
     Anything in the prompt is kept in the session transcript. The passwords
     belong in step 2; the URL is the only value the prompt needs.
+
+---
+
+## How long it takes
+
+Measured on 2026-12-24 on a fresh `sandbox` (one node, 32 vCPU, about 126 GiB of
+memory). `setup.yml` ran all 15 stages in one pass, with no restart. This is one
+run, so treat the figures as a guide. The environment was already provisioned;
+the wait for RHDP to build it is not included.
+
+| Step | Time | You are needed |
+|---|---|---|
+| Enter the passwords, derive the API token | ~2 min | Yes |
+| Preflight checks | seconds | No |
+| **`setup.yml`, all 15 stages** | **70 min 26 s** | No |
+| Connect the MCP servers | < 1 min | Restart Claude Code afterwards |
+| Optional: Grafana Alloy, dashboard and alert rules | ~1 min | No |
+
+The stages of `setup.yml`:
+
+| Stage | Time |
+|---|---|
+| 1. Node tuning (reboots the node) | 14 min 33 s |
+| 2. Monitoring storage | 1 min 27 s |
+| 3. OpenShift Virtualization | 3 min 48 s |
+| 4. RHEL 9 golden image | 2 min 8 s |
+| 5. Windows golden image | 7 min 25 s |
+| 6. Shared cluster objects | 9 s |
+| 7. AAP configuration | 6 min 35 s |
+| 8. AAP MCP server | 1 min 23 s |
+| 9. Install Automation Orchestrator | 6 min 23 s |
+| 10. Configure Automation Orchestrator | 44 s |
+| 11. LiteMaaS and Lightspeed | 15 min 44 s |
+| 12. Self-service portal | 6 min 37 s |
+| 13. Environment URLs | 1 s |
+| 14. Capacity probe | 1 min 49 s |
+| 15. Verify, by building a real VM | 1 min 40 s |
+
+`setup.yml` prints the same summary at the end of every run, so you can compare
+yours.
+
+!!! warning "AAP goes away during the run"
+    Stage 1 reboots the only node, so AAP, the console and every other route
+    stop answering. On this run the node was back 11 minutes after setup
+    started, and AAP needs a little longer. Stage 11 also restarts AAP's own
+    pods when it turns on Lightspeed. Neither is a failure. Wait for
+    `setup.yml` to finish before you use the environment.
+
+!!! tip "To save time"
+    Skip what your demo does not need: `-e link_windows_image=false` saves
+    about 7 minutes, `-e install_portal=false` about 7, and
+    `-e publish_inference=false` about 16.
 
 ---
 
@@ -374,7 +427,7 @@ ansible-playbook playbooks/portal.yml -i inventory --limit $ENV \
   --vault-id sales.demos@~/secrets/.vault_pass_sales_demos
 ```
 
-Deploys Red Hat Developer Hub with the AAP plugin (~11 minutes). After it
+Deploys Red Hat Developer Hub with the AAP plugin (about 7 minutes). After it
 completes, the launcher templates are visible in the portal.
 
 !!! note "Helm required"
@@ -383,8 +436,9 @@ completes, the launcher templates are visible in the portal.
     [#324](https://github.com/ericcames/sales.demos/issues/324).
 
 !!! note "Grafana Cloud"
-    No automated deployment exists yet. Alloy and dashboard configuration are
-    manual for now.
+    Optional, and not part of `setup.yml`. Once the `grafana_cloud_*` keys are in
+    the vault, [`/sales-demos-alloy`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/sales-demos-alloy/SKILL.md) deploys the collector and
+    [`/sales-demos-dashboard`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/sales-demos-dashboard/SKILL.md) pushes the dashboard and alert rules.
 
 ---
 
