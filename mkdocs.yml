@@ -172,4 +172,5 @@ nav:
       - Network MCP: plan/network-mcp-plan.md
       - Automation Orchestrator: plan/automation-orchestrator-plan.md
       - Platform Add-ons: plan/platform-addons-plan.md
+      - Identity Management (IdM): plan/idm-plan.md
   - sales.demos ↗: https://github.com/ericcames/sales.demos#-getting-started
