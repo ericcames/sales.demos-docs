@@ -31,7 +31,7 @@ Two delivery notes:
 
 ## Beat 1 · The handover (0–2)
 
-![The app, naming the server that answered](../../images/f5-app-page.png)
+![The app, naming the server that answered](../../../images/f5-app-page.png)
 
 *Captured through the BIG-IP on 2026-12-23.*
 
