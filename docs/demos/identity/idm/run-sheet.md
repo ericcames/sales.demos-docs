@@ -122,7 +122,10 @@ Sign out, and run `signin ad-user@ad.lab` with the same password. It says
 ## 12–15 · The same people in AAP
 
 In the private window, pick **IdM (idm.lab)** and sign in as `auditor`. Open
-**Templates**: there is nothing to launch.
+**Templates** and search for `Day 1`. Every template is listed, and every launch
+button is greyed out.
+
+![What the auditor sees: every template, with the launch buttons greyed out](../../../images/idm-auditor-templates.png)
 
 > **"Same directory. They can see every job that ran, and they can't run one."**
 
