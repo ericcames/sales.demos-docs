@@ -139,6 +139,12 @@ nav:
           - Talk Track: demos/network/f5/talk-track.md
           - Architecture: demos/network/f5/architecture.md
           - Objections: demos/network/f5/objections.md
+      - Palo Alto Firewall:
+          - Overview: demos/network/panos/README.md
+          - Run Sheet: demos/network/panos/run-sheet.md
+          - Talk Track: demos/network/panos/talk-track.md
+          - Architecture: demos/network/panos/architecture.md
+          - Objections: demos/network/panos/objections.md
   - Image Factory:
       - Overview: image-factory/README.md
       - Architecture: image-factory/architecture.md
