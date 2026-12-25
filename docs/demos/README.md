@@ -24,6 +24,7 @@ readers, different lifecycles.
 | [Policy as Code](policy-as-code/README.md) | Automation leads and change governance, platform engineers, security and compliance | 20 min (+5 optional) | **Draft** ([#841](https://github.com/ericcames/sales.demos/issues/841)) |
 | [Terraform and Ansible, together](terraform/README.md) | Platform and cloud engineers who use Terraform; automation leads | 20 min | **Draft** ([#142](https://github.com/ericcames/sales.demos-docs/issues/142)) |
 | [F5: patch servers with the app staying up](network/f5/README.md) | Network and load balancer teams, Linux sysadmins, change approvers | 20 min | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)) |
+| [Palo Alto: firewall changes that ask first, attackers blocked in seconds](network/panos/README.md) | Network security, security operations, change approvers | 20 min | **Draft** ([#156](https://github.com/ericcames/sales.demos-docs/issues/156)) |
 
 ---
 
