@@ -174,6 +174,10 @@ This document, and the spike above. Done.
 
 ### Phase 1: build the IdM server
 
+**Done** ([#990](https://github.com/ericcames/sales.demos/issues/990), [#993](https://github.com/ericcames/sales.demos/issues/993), [#996](https://github.com/ericcames/sales.demos/issues/996)). IdM ended up in its own
+Terraform root, `terraform/identity`, and its own namespace, not in
+`terraform/ocpvirt` as written below, because it outlives the demo servers.
+
 - Pin `redhat.rhel_idm` and `microsoft.ad` in `collections/requirements.yml`
   and rebuild the EE. Both are already in the Private Automation Hub certified
   list.
@@ -191,6 +195,9 @@ This document, and the spike above. Done.
 
 ### Phase 2: IdM as code
 
+**Done** ([#1006](https://github.com/ericcames/sales.demos/issues/1006)). The file is
+`playbooks/group_vars/idmservers/idm_objects.yml`.
+
 - `inventory/group_vars/aap/idm_objects.yml` lists users, groups, HBAC rules
   and sudo rules, with personas such as `linux-admins`, `web-operators`,
   `aap-admins` and `aap-auditors`.
@@ -202,6 +209,8 @@ This document, and the spike above. Done.
 
 ### Phase 3: enroll guests
 
+**Done** ([#1012](https://github.com/ericcames/sales.demos/issues/1012)).
+
 - A new `idm_client` role uses `redhat.rhel_idm.ipaclient`, attaches the
   secondary network, and points the resolver at IdM. It runs as an optional
   step in the Linux Day 1 workflow when `idm_enroll: true`.
@@ -209,6 +218,9 @@ This document, and the spike above. Done.
   a stale entry.
 
 ### Phase 4: AAP login via IdM
+
+**Done** ([#1010](https://github.com/ericcames/sales.demos/issues/1010)). Its own job links AAP,
+and the bind password changes on every run, so it is not in the vault.
 
 - Gateway authenticators and authenticator maps go in `group_vars/<env>/`
   config-as-code. They point at `ldaps://idm-ldap.<ns>.svc` with IdM's CA, and
@@ -219,6 +231,8 @@ This document, and the spike above. Done.
 
 ### Phase 5: CA and DNS
 
+**Done** ([#1018](https://github.com/ericcames/sales.demos/issues/1018)).
+
 - certmonger issues the httpd certificate on enrolled web guests.
 - The web Route changes from edge to re-encrypt, trusting the IdM CA, when the
   guest is enrolled. The browser still sees the router's certificate; the
@@ -227,6 +241,9 @@ This document, and the spike above. Done.
 - IdM DNS is authoritative for `idm.lab` on the secondary network.
 
 ### Phase 6: AD trust
+
+**Done** ([#1022](https://github.com/ericcames/sales.demos/issues/1022)). The controller is built from
+`terraform/identity` too. It is `ad-win-1`, in the AAP group `adservers`.
 
 - A Windows guest with `vm_role=ad` is promoted to a domain controller with
   `microsoft.ad`, seeded with users and groups, and given a conditional
@@ -238,11 +255,14 @@ This document, and the spike above. Done.
 
 ### Phase 7: packaging
 
+**Done** ([#1025](https://github.com/ericcames/sales.demos/issues/1025)). Identity servers are never torn
+down on a schedule.
+
 - A `sales-demos-idm` skill: preflight, then verification that asks IdM itself
   rather than trusting the playbook recap.
 - An optional setup stage, off by default, so setup timing doesn't change.
 - The IdM web UI in `env-urls.yml`.
-- A talk track and run sheet under `docs/demos/idm/`.
+- A talk track and run sheet under `docs/demos/identity/idm/`.
 - Decide whether the nightly teardown schedules include `vm_role=idm` and `ad`
   ([#393](https://github.com/ericcames/sales.demos/issues/393)).
 
