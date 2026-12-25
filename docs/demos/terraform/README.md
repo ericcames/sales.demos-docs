@@ -32,7 +32,7 @@ reference.
 ## The 60-second version
 
 1. In AAP, launch **`Linux Day 1 - 0 Workflow`**. The survey asks four things:
-   hypervisor (`ocpvirt` or `aws`), size (`small` / `medium` / `large`), role
+   hypervisors (`ocpvirt`, `aws`, `azure`, one or more), size (`small` / `medium` / `large`), role
    (`web` / `db` / `app`) and how many.
 2. The first node, **`Linux Day 1 - 1 Provision`**, runs `terraform apply`
    inside AAP's execution environment. On OpenShift it creates a KubeVirt VM; on
@@ -45,8 +45,8 @@ reference.
 5. Terraform's state is a Secret in the OpenShift cluster. No S3 bucket and no
    Terraform Cloud account were needed, and a laptop run and an AAP run use the
    same state.
-6. Launch it again with the other hypervisor. You get the same name pattern,
-   the same size and the same Ansible content.
+6. Pick two hypervisors and one launch builds on both at the same time. You get
+   the same name pattern, the same size and the same Ansible content.
 
 **What the demo is actually about** is that "Terraform or Ansible?" is the wrong
 question. Each tool does the job it is good at. The useful question is who
@@ -85,10 +85,10 @@ you can.
    and the RHDP order must include an AWS environment whose keys are in the
    vault. `config.yml` copies them into the **`Sales Demos - AWS`** credential.
 2. Prove both platforms before the meeting. Launch the workflow once with
-   `hypervisor=aws` and let it finish. Its Provision step should end in about a
+   **Hypervisors** set to `aws` and let it finish. Its Provision step should end in about a
    minute.
-3. During the meeting, launch the AWS build first (it is faster), then the
-   OpenShift one, and talk over both.
+3. During the meeting, launch once with both `ocpvirt` and `aws` picked, and talk
+   over the two Provision steps running side by side.
 4. Afterwards, **tear down the AWS server**: `Linux Day 1 - Teardown` with
    `hypervisor=aws`. It costs money until it is gone. See
    [Cleanup](architecture.md#cleanup).

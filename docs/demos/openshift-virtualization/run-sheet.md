@@ -99,7 +99,7 @@ Reflect it back, then:
 
 | Question | Variable | Choices | Default |
 |---|---|---|---|
-| Hypervisor | `hypervisor` | `ocpvirt` | `ocpvirt` |
+| Hypervisors | `hypervisors` | one or more of `ocpvirt` · `aws` · `azure` | `ocpvirt` |
 | VM size tier | `vm_size_tier` | `small` · `medium` · `large` | `large` |
 | Workload role | `vm_role` | `web` · `db` · `app` | `web` |
 | How many VMs | `vm_count` | `1` · `2` | `1` |
@@ -111,16 +111,14 @@ Source: the `Linux Day 1 - 0 Workflow` survey in
 sentence of the talk track.** It said one question and a `small` default; the
 default became `large` in 2026-09-08 (the demo is about speed, so it should not
 open on the tier that makes every step slower), `vm_role` and `vm_count` arrived
-with farms in #389, and `hypervisor` in #242. Re-check it against the file before
+with farms in #389, the hypervisor question in #242, and picking several at
+once in #1034. Re-check it against the file before
 you present — a survey screenshot ages faster than anything else in this
 run-sheet.
 
-**`Hypervisor` has exactly one choice, and say so rather than skipping it.**
-It is there because a *trigger* cannot pass a variable the survey does not ask
-for — the portal launcher, and later ServiceNow, hand `extra_vars` to the
-workflow, and a survey-enabled workflow rejects anything that is not one of its
-own questions. The dropdown with one entry is the seam the other providers land
-in, and it is honest about where the platform is today.
+**`Hypervisors` takes one, two or all three.** Leave it on `ocpvirt` for this demo.
+Each one picked gets its own servers, built at the same time, and `aws` and `azure`
+are billed while they exist.
 
 **`How many VMs` stops at 2, and that number is not arbitrary.** It was 10
 until #397. A `large` guest is 16 GiB against a 63 GiB budget, so three already

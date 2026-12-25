@@ -65,8 +65,8 @@ run-it-by-hand path.
 
 | Question | Variable | Choices | Default |
 |---|---|---|---|
-| Hypervisor | `hypervisor` | `ocpvirt` | `ocpvirt` |
-| VM size tier | `vm_size_tier` | `small` · `medium` · `large` | `small` |
+| Hypervisors | `hypervisors` | one or more of `ocpvirt` · `aws` · `azure` | `ocpvirt` |
+| VM size tier | `vm_size_tier` | `small` · `medium` · `large` | `large` |
 
 **There is deliberately no question for the operating system, and there used to
 be.** This table showed `os_type` with a `linux · windows · both` dropdown
@@ -113,23 +113,20 @@ task that creates the `sd1.*` objects, so neither owns a copy.
 **Why not `u1.*`:** Red Hat's series did not carry the shape these tiers needed
 when they were designed — it goes 2 / 4 / 8 / 16 GiB, and the original `large`
 was 6 GiB to fit a cluster with roughly 14 GiB free. That constraint is gone
-(`sales-demos-probe-env` measured 63 GiB of budget), but the repo-owned types
+after a hardware change, but the repo-owned types
 stayed, so a tier can be resized without waiting on the shipped catalog.
 
-**That constraint no longer binds, and the tiers were resized once it was
-measured rather than merely possible.** `sales-demos-probe-env` measured
-75.63 GiB free on sandbox (2026-09-03), and `available_memory_gb` is **63** —
-it went to 67 in [#118](https://github.com/ericcames/sales.demos/issues/118) and
-back to 63 when Automation Orchestrator started drawing on the same budget
-([#141](https://github.com/ericcames/sales.demos/issues/141)). The tiers moved
-in [#348](https://github.com/ericcames/sales.demos/issues/348). Re-run
-`sales-demos-probe-env` rather than hand-adjusting the figure.
+**The ceiling is measured, then enforced.** Before every OpenShift build the
+playbook asks the cluster how much memory is free, keeps 8 GiB back for the
+platform, and refuses a build that does not fit. Terraform checks the same number
+at `plan`: `vm_count × (tier memory + 350 MiB overhead)` must fit. So an over-budget
+request fails with a sentence rather than leaving a VM `Pending`.
 
-**The ceiling is enforced in code.** `terraform/ocpvirt/locals.tf` carries a
-`terraform_data.memory_budget` precondition:
-`vm_count × (tier_memory + 350 MiB overhead) ≤ available_memory_gb`. An
-over-budget request **fails at `plan`** rather than leaving a `Pending` VM while
-Terraform reports success.
+**How many fit.** The cluster also runs the IdM and Active Directory servers, which
+hold about 17 GiB. Measured on sandbox on 2026-12-25 with both running, there was
+room for **two large, four medium or eight small** demo VMs.
+`Cluster Day 0 - Probe Capacity` shows the figure for your cluster now
+([#1033](https://github.com/ericcames/sales.demos/issues/1033)).
 
 ---
 

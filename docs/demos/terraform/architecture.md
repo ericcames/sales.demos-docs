@@ -15,15 +15,18 @@ Links are pinned to commit `8f6b405` of `ericcames/sales.demos`.
 
 ```mermaid
 flowchart TD
-    S["<b>Survey</b><br/>Linux Day 1 - 0 Workflow<br/><i>hypervisor · size · role · count</i>"] --> P
-    P["<b>Linux Day 1 - 1 Provision</b><br/>playbooks/provision_vm.yml<br/><i>in the Sales Demos EE</i>"] --> D{"hypervisor"}
+    S["<b>Survey</b><br/>Linux Day 1 - 0 Workflow<br/><i>hypervisors · size · role · count</i>"] --> D{"<b>Linux Day 1 - 1 Provision</b><br/>one per hypervisor, side by side<br/><i>in the Sales Demos EE</i>"}
     D -->|ocpvirt| O["<b>terraform/ocpvirt</b><br/>KubeVirt VM, Services, Routes"]
     D -->|aws| A["<b>terraform/aws</b><br/>VPC, subnet, security group, EC2"]
+    D -->|azure| Z["<b>terraform/azure</b><br/>network, security group, VM"]
     O --> ST[("<b>State</b><br/>Secret in sales-demos-tfstate<br/><i>Lease lock</i>")]
     A --> ST
+    Z --> ST
     O --> R["<b>terraform output -json</b><br/>→ hosts in AAP inventory<br/>Sales Demo VMs"]
     A --> R
-    R --> G["<b>Register</b><br/><i>Red Hat CDN; skipped on AWS</i>"]
+    Z --> R
+    R --> M["<b>Provision Summary</b><br/><i>what was built, and where</i>"]
+    M --> G["<b>Register</b><br/><i>Red Hat CDN; skipped on AWS</i>"]
     G --> C["<b>Configure</b><br/><i>web server and demo page</i>"]
     C --> X["<b>Compliance Scan</b>"]
     X --> K["<b>Check and Gather Facts</b><br/><i>the page really serves</i>"]
@@ -31,7 +34,12 @@ flowchart TD
 
 What is not obvious from the graph:
 
-- **Terraform is one node of five.** Everything after the Provision node is
+- **The Provision steps do not wait for each other, and one failing does not stop
+  the rest.** The ones you did not pick end in seconds. The summary lists what was
+  built where, and the later steps run on those servers only. If a hypervisor
+  failed, the workflow still ends as failed
+  ([#1034](https://github.com/ericcames/sales.demos/issues/1034)).
+- **Terraform is only the first step.** Everything after the Provision steps is
   ordinary Ansible against an inventory host. None of it knows which
   hypervisor built the machine, except where it has to (the next point).
 - **Register is skipped on AWS.** The EC2 image is Red Hat's hourly
@@ -57,10 +65,10 @@ What is not obvious from the graph:
 
 | Question | Variable | Choices | Default |
 |---|---|---|---|
-| Hypervisor | `hypervisor` | `ocpvirt`, `aws` | `ocpvirt` |
+| Hypervisors | `hypervisors` | one or more of `ocpvirt`, `aws`, `azure` | `ocpvirt` |
 | VM size tier | `vm_size_tier` | `small`, `medium`, `large` | `large` |
 | Workload role | `vm_role` | `web`, `db`, `app` | `web` |
-| How many VMs | `vm_count` | 1–2 | 1 |
+| How many VMs, on each hypervisor | `vm_count` | 1–2 | 1 |
 | RDP from (Windows only) | `rdp_from` | an IP address, or empty | empty (RDP closed) |
 
 Deliberately **absent**:

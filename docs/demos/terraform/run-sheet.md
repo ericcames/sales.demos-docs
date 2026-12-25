@@ -15,7 +15,7 @@ that, present from this.
 
 ## Before you start (the day before, then 5 minutes)
 
-**The day before:** launch `Linux Day 1 - 0 Workflow` with `hypervisor=aws` and
+**The day before:** launch `Linux Day 1 - 0 Workflow` with only `aws` picked and
 let it finish. Its Provision job should end in about a minute. Then tear it
 down (`Linux Day 1 - Teardown`, `hypervisor=aws`). If this fails, present
 OpenShift-only and mention AWS from the code.
@@ -96,7 +96,8 @@ Point at the Provision node, then the four after it.
 
 ## 11–14 · One catalog, two clouds
 
-Relaunch the workflow with **`hypervisor=ocpvirt`**, same other answers.
+Relaunch the workflow with only **`ocpvirt`** picked, same other answers. (Or pick
+both in the first launch and open the second Provision job here.)
 
 Switch to the two `tiers.yaml` tabs:
 

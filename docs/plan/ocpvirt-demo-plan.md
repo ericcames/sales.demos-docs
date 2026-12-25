@@ -238,9 +238,8 @@ The tier string says `large-2cpu-6gb` rather than `-8gb` deliberately: those str
 contract shared with the AAP survey and the skill, so they must not promise memory the tier
 does not give.
 
-A `terraform plan` precondition enforces the budget against `available_memory_gb` (default
-**63** as of #141 — it was 67 when this was written, and Automation Orchestrator now draws on
-the same budget), so an over-budget request fails in the plan instead of
+A `terraform plan` precondition enforces the budget against `available_memory_gb`, which the
+playbooks measure on the cluster at every build since #1033, so an over-budget request fails in the plan instead of
 leaving a VM `Pending` with an `Insufficient memory` event while Terraform reports success.
 
 Windows uses the same tiers with `preference: windows.2k22` and a 60 Gi disk minimum.
