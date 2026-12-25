@@ -22,6 +22,7 @@ readers, different lifecycles.
 | [Edge / Single Node OpenShift](edge-sno/README.md) | Platform engineers and edge infrastructure architects | Setup ~90 min hands-on; the demo itself is the 30 min OCP Virt track | **Ready** |
 | [Observability — Grafana Cloud](observability/grafana/README.md) | Platform engineers, SREs and automation leads | 20 min | **Ready** ([#82](https://github.com/ericcames/sales.demos-docs/issues/82)) |
 | [Policy as Code](policy-as-code/README.md) | Automation leads and change governance, platform engineers, security and compliance | 20 min (+5 optional) | **Draft** ([#841](https://github.com/ericcames/sales.demos/issues/841)) |
+| [Identity: one place to say who gets in](identity/idm/README.md) | Linux sysadmins, identity teams, security or audit | 20 min | **Draft** ([#162](https://github.com/ericcames/sales.demos-docs/issues/162)) |
 | [Terraform and Ansible, together](terraform/README.md) | Platform and cloud engineers who use Terraform; automation leads | 20 min | **Draft** ([#142](https://github.com/ericcames/sales.demos-docs/issues/142)) |
 | [F5: patch servers with the app staying up](network/f5/README.md) | Network and load balancer teams, Linux sysadmins, change approvers | 20 min | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)) |
 | [Palo Alto: firewall changes that ask first, attackers blocked in seconds](network/panos/README.md) | Network security, security operations, change approvers | 20 min | **Draft** ([#156](https://github.com/ericcames/sales.demos-docs/issues/156)) |

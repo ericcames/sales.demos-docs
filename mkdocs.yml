@@ -107,6 +107,14 @@ nav:
           - Talk Track: demos/policy-as-code/talk-track.md
           - Architecture: demos/policy-as-code/architecture.md
           - Objections: demos/policy-as-code/objections.md
+      - Identity:
+          - Overview: demos/identity/README.md
+          - IdM and Active Directory:
+              - Overview: demos/identity/idm/README.md
+              - Run Sheet: demos/identity/idm/run-sheet.md
+              - Talk Track: demos/identity/idm/talk-track.md
+              - Architecture: demos/identity/idm/architecture.md
+              - Objections: demos/identity/idm/objections.md
       - Edge / Single Node OpenShift:
           - Overview: demos/edge-sno/README.md
           - Run Sheet: demos/edge-sno/run-sheet.md
