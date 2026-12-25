@@ -17,12 +17,14 @@ in [`talk-track.md`](talk-track.md). Rehearse from that, present from this.
 1. **Check the clock.** The demo is stopped at 6:10 PM Phoenix time, and on
    sandbox again at 10:10 PM.
 2. **Bring it up.**
-   - Already built and stopped overnight? Launch **`F5 Day 1 - Start`**. It takes
-     about two and a half minutes. Then launch
-     **`F5 Day 2 - Prepare for Patching`**, which takes about a minute, or four
-     if there are many updates.
-   - Otherwise launch **`F5 Day 1 - 0 Workflow`** and allow 20 minutes. It
-     prepares the servers itself.
+
+    - Already built and stopped overnight? Launch **`F5 Day 1 - Start`**. It takes
+      about two and a half minutes. Then launch
+      **`F5 Day 2 - Prepare for Patching`**, which takes about a minute, or four
+      if there are many updates.
+    - Otherwise launch **`F5 Day 1 - 0 Workflow`** and allow 20 minutes. It
+      prepares the servers itself.
+
 3. Put the BIG-IP password somewhere you can paste it from, off screen.
 
 **Do not run the patching workflow before the meeting.** Each server has one update
