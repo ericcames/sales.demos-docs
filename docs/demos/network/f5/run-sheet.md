@@ -92,7 +92,7 @@ Approve it.
 
 Go to the BIG-IP pool members and refresh. One is disabled.
 
-![The BIG-IP pool with one member disabled](../../images/f5-pool-member-disabled.png)
+![The BIG-IP pool with one member disabled](../../../images/f5-pool-member-disabled.png)
 
 This is what it looks like (captured 2026-12-23): the black dot is out of the pool,
 and the green one is carrying the app.
