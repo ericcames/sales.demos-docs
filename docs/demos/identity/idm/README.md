@@ -10,7 +10,7 @@ server with their Windows password.
 | **Length** | 20 minutes (17 + 3 for questions) |
 | **Audience** | Linux sysadmins, identity teams, and security or audit |
 | **Reader** | The Ansible pre-sales engineer presenting it |
-| **Needs a live environment?** | **Yes.** There are no screenshots yet |
+| **Needs a live environment?** | **Yes.** Only the auditor's view has a screenshot |
 | **Status** | **Draft** ([#162](https://github.com/ericcames/sales.demos-docs/issues/162)). Every job ran from AAP on sandbox on 2026-12-24 and 2026-12-25. The spoken track has not been rehearsed |
 
 Some of the ideas come from the public

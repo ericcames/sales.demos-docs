@@ -77,9 +77,9 @@ is asked. Nobody was copied.
 
 ## Beat 4 · The same people in AAP (12–15)
 
-> **"The auditor signs in with the same account. They see the history and have
-> nothing to launch. If they change teams, somebody moves their group, and it's
-> different the next time she signs in."**
+> **"The auditor signs in with the same account. They see everything, and
+> every launch button is grey. If they change teams, somebody moves their group,
+> and it's different the next time they sign in."**
 
 **Why this beat exists.** The automation platform can change every server, so its
 access list matters more than any single server's.
