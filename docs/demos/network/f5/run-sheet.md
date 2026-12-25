@@ -14,13 +14,21 @@ in [`talk-track.md`](talk-track.md). Rehearse from that, present from this.
 
 ## Before you start (30 minutes ahead)
 
-1. **Check the clock.** On sandbox, AWS is torn down at 6:30 PM and 10:30 PM
-   Phoenix time.
-2. Launch **`F5 Day 1 - 0 Workflow`** and let it finish. Allow 15 minutes.
+1. **Check the clock.** The demo is stopped at 6:10 PM Phoenix time, and on
+   sandbox again at 10:10 PM.
+2. **Bring it up.**
+   - Already built and stopped overnight? Launch **`F5 Day 1 - Start`**. It takes
+     about two and a half minutes. Then launch
+     **`F5 Day 2 - Prepare for Patching`**, which takes about a minute, or four
+     if there are many updates.
+   - Otherwise launch **`F5 Day 1 - 0 Workflow`** and allow 20 minutes. It
+     prepares the servers itself.
 3. Put the BIG-IP password somewhere you can paste it from, off screen.
 
-**Do not patch before the meeting.** Fresh servers have a real backlog of
-updates. Once patched, the next run finds nothing to install.
+**Do not run the patching workflow before the meeting.** Each server has one update
+waiting, and once it is installed the next run finds nothing. If you do, launch
+**`F5 Day 2 - Prepare for Patching`** again. It can take the app down for a
+minute, so never launch it in front of the customer.
 
 **Tabs, in order:**
 
@@ -90,6 +98,9 @@ Approve it.
 
 ## 8–14 · One at a time
 
+**Have the pool page open before you approve.** Both servers are done in under three
+minutes.
+
 Go to the BIG-IP pool members and refresh. One is disabled.
 
 ![The BIG-IP pool with one member disabled](../../../images/f5-pool-member-disabled.png)
@@ -132,6 +143,9 @@ Say all three:
    the update back.
 3. The approver sees that the app is healthy, but not a list of the updates.
 
+If they ask why there is only one update: you put `openssl` back a version before
+the meeting, so they would not have to watch a long install.
+
 ---
 
 ## Landing it
@@ -153,12 +167,14 @@ Say all three:
 | Admin page will not load | You changed networks since the build. Show the pool from the job log instead |
 | Patching stops and says a server is OUT of the pool | This is a feature. Refresh the app to show it is still up, then read them the message |
 | Rolling Patching fails at its first check | A server is already out of the pool. Launch **`F5 Day 2 - 1 Rolling Patch`** on its own; it starts with that server |
-| Patching is quick, with no updates | The servers were already patched. Reboot set to `always` still shows the pattern |
+| Patching is quick, with no updates | The servers were already patched. Reboot set to `always` still shows the pattern. Next time, launch **`F5 Day 2 - Prepare for Patching`** beforehand |
+| The app does not answer at all | It was stopped overnight. Launch **`F5 Day 1 - Start`** |
 | The build fails on the F5 terms | Open the link it prints, accept the terms in AWS, launch again |
 
 ### After the meeting
 
-Launch **`F5 Day 1 - Teardown`**. It costs money until it is gone.
+Launch **`F5 Day 1 - Stop`**, or **`F5 Day 1 - Teardown`** if you are done with it.
+It costs money every hour it runs.
 
 ---
 

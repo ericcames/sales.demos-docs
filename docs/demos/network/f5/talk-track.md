@@ -125,7 +125,7 @@ Then one question from the [run sheet](run-sheet.md#landing-it).
 ## If you only get ten minutes
 
 Keep Beats 1, 3, 4 and 5. Start the patching before you start talking: approve it
-as you finish Beat 1. Patching both servers took about five and a half minutes.
+as you finish Beat 1. Patching both servers took 2 min 40 s.
 
 ---
 
@@ -144,4 +144,5 @@ Links are pinned to commit `18e2df3` of `ericcames/sales.demos`.
 | Check, approval, patch, check | [`controller_workflows.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/inventory/group_vars/aap/controller_workflows.yml) (`F5 Day 2 - 0 Rolling Patching`) |
 | The user never holds the BIG-IP password | [`controller_credentials.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/inventory/group_vars/aap/controller_credentials.yml) (`Sales Demos - BIG-IP`) |
 | Removal takes off the certificate, profiles, pool and virtual server | [`controller_workflows.yml`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/inventory/group_vars/aap/controller_workflows.yml) (`F5 Day 2 - Remove Web App`) |
-| 799 requests, none failed | Measured. See [architecture.md § Timing](architecture.md#timing) |
+| One small update per server, so patching is quick | [`f5_prepare_patching.yml`](https://github.com/ericcames/sales.demos/blob/06257a42f14d4821270289e655e810fa41ac5b1c/playbooks/f5_prepare_patching.yml) |
+| 259 requests, none failed | Measured. See [architecture.md § Timing](architecture.md#timing) |
