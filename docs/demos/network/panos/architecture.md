@@ -126,7 +126,7 @@ Measured on sandbox, 2026-12-24 and 2026-12-25.
 | Stop | Just under 5 minutes |
 | Check a change request | 7 seconds |
 | Add the rule, commit, save the backup | 91 seconds |
-| Alert to block job finished | 11 seconds after the alert job |
+| Alert to block job finished | 6 to 14 seconds after the alert job |
 | Unblock | 12 to 14 seconds |
 | Compare with the backup | 13 to 16 seconds |
 | Put the backup back | 131 seconds |

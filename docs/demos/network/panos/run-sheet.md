@@ -118,6 +118,13 @@ nothing loads.
 
 > **"I sent an alert. I didn't launch that second job."**
 
+On the firewall, open **Monitor → Logs → Traffic** and filter with
+`( rule eq 'blocked-by-aap' )`. Every refresh of the phone is a dropped line.
+
+> **"Don't take Ansible's word for it. Here's the firewall's."**
+
+The times there are Pacific, because that is the firewall's clock.
+
 Launch **`Palo Alto Day 2 - Unblock an Address`** with the same address, and
 refresh the phone.
 

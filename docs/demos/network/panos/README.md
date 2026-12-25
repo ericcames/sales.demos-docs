@@ -11,7 +11,7 @@ someone changes the firewall by hand, and AAP finds it and puts it back.
 | **Audience** | Network security teams, security operations, and whoever approves firewall changes |
 | **Reader** | The Ansible pre-sales engineer presenting it |
 | **Needs a live environment?** | **Yes, best live**, with an RHDP order that includes AWS. The screenshots and measured times here are the fallback |
-| **Status** | **Draft** ([#156](https://github.com/ericcames/sales.demos-docs/issues/156)). Every step ran from AAP on sandbox on 2026-12-24 and 2026-12-25. The spoken track has not been rehearsed |
+| **Status** | **Draft** ([#156](https://github.com/ericcames/sales.demos-docs/issues/156)). Every step ran from AAP on sandbox on 2026-12-24 and 2026-12-25, including blocking a real phone. The spoken track has not been rehearsed |
 
 The firewall playbooks build on Mark Lowcher's
 [panos](https://gitlab.com/mlowcher/panos) examples and the original
