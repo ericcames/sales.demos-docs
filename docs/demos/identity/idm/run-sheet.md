@@ -23,11 +23,19 @@ in [`talk-track.md`](talk-track.md). Rehearse from that, present from this.
    `absent`.
 4. **Copy the demo password** (`idm_user_password` in the vault) somewhere you can
    paste it from, off screen. Every demo user has it.
-5. **Try one sign-in** from the terminal you will use:
+5. **Paste this into the terminal you will use**, with your environment's name,
+   then try one sign-in:
 
    ```bash
-   virtctl ssh -n sales-demos-<env> --username webops vm/web-lnx-1
+   signin() { virtctl ssh -n sales-demos-<env> -t '-o PubkeyAuthentication=no' \
+     -t '-o NumberOfPasswordPrompts=1' --username "$1" vm/web-lnx-1; }
+
+   signin webops
    ```
+
+   It turns your own SSH keys off. The server allows four attempts and counts
+   each key, so without this a refusal can say "Too many authentication failures",
+   or you never get a password prompt.
 
 **Tabs, in order:**
 
@@ -53,7 +61,7 @@ in [`talk-track.md`](talk-track.md). Rehearse from that, present from this.
 
 ## 0–3 · What one person may do
 
-Sign in as `webops`, then:
+Run `signin webops`, then:
 
 ```bash
 sudo systemctl restart httpd     # works
@@ -78,7 +86,7 @@ Launch **`IdM - Manage User`**:
 It takes about 20 seconds. Then sign in as `newhire`:
 
 ```bash
-virtctl ssh -n sales-demos-<env> --username newhire vm/web-lnx-1
+signin newhire
 ```
 
 > **"One form. That's every web server they need, and nothing else."**
@@ -93,7 +101,7 @@ is refused.
 ## 8–12 · Someone from Active Directory
 
 ```bash
-virtctl ssh -n sales-demos-<env> --username 'ad-admin@ad.lab' vm/web-lnx-1
+signin ad-admin@ad.lab
 id
 ```
 
@@ -102,7 +110,10 @@ Point at two names on that line: `domain admins@ad.lab` and `linux-admins`.
 > **"The first one is Active Directory's. The second one is ours. That's the whole
 > integration."**
 
-Sign out, and try `ad-user@ad.lab` with the same password. It is refused.
+If you show `sudo`, it asks for the same password again.
+
+Sign out, and run `signin ad-user@ad.lab` with the same password. It says
+`Permission denied`.
 
 > **"Right password, real account, wrong group."**
 
