@@ -87,7 +87,8 @@ Tested with a health check that fails on purpose. 265 requests, none failed.
 ## "What does this cost to run?"
 
 > **"The three machines are about 42 cents an hour on AWS, plus F5's hourly
-> licence. We tear it down after every demo."**
+> licence. We stop it every evening, and then it's about 3 cents an hour for disks
+> and addresses."**
 
 Check the current F5 rate on AWS Marketplace before quoting one.
 

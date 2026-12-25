@@ -2,7 +2,7 @@
 
 **Start here.** A customer watches Ansible patch and reboot two web servers
 behind an F5 BIG-IP, one at a time, while a counter opens the app the whole time.
-In our test it made 799 requests over five minutes, and none failed.
+In our test it made 259 requests in under three minutes, and none failed.
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@ In our test it made 799 requests over five minutes, and none failed.
 | **Audience** | Network and load balancer teams, Linux sysadmins, and whoever approves their changes |
 | **Reader** | The Ansible pre-sales engineer presenting it |
 | **Needs a live environment?** | **Yes, best live**, with an RHDP order that includes AWS. The code and the measured results below are the fallback |
-| **Status** | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)). The build, app removal, app deploy, patching and teardown all ran on sandbox on 2026-12-23. The spoken track has not been rehearsed |
+| **Status** | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)). The build, app removal, app deploy, patching, stop, start and teardown all ran on sandbox by 2026-12-25. The spoken track has not been rehearsed |
 
 The F5 playbooks are ported from Mark Lowcher's
 [F5_examples](https://gitlab.com/mlowcher/F5_examples) and the original
@@ -35,14 +35,16 @@ reference.
 ## The 60-second version
 
 1. Before the meeting, **`F5 Day 1 - 0 Workflow`** builds two web servers and a
-   BIG-IP on AWS, then publishes the app on HTTPS. It took 13
-   minutes in our last run.
+   BIG-IP on AWS, then publishes the app on HTTPS. It took 18 minutes in our
+   last run. If it was built earlier and stopped overnight,
+   **`F5 Day 1 - Start`** brings it back in about two and a half.
 2. In the meeting, **`F5 Day 2 - Remove Web App`** takes the app off the BIG-IP
    and **`F5 Day 2 - Deploy Web App`** puts it back. Each takes about a minute.
 3. **`F5 Day 2 - 0 Rolling Patching`** checks the app, then waits for someone to
    approve.
 4. After approval, one server leaves the pool. Its connections finish, it gets
-   every update, and it reboots.
+   every update, and it reboots. The build leaves exactly one update waiting, so
+   this is quick.
 5. It returns only after passing its own health check and the BIG-IP's. Then the
    second server takes its turn.
 6. The job log ends with how many requests were sent and how many failed.
@@ -65,10 +67,11 @@ usually happens in the handover between them.
    The RHDP order must include AWS, and that AWS account must have accepted the F5
    terms. The workflow checks, and prints the link if it has not.
 2. Follow
-   [`/sales-demos-f5`](https://github.com/ericcames/sales.demos/blob/18e2df39bcfccb8d50f78fe6da50075a6035e692/.claude/skills/sales-demos-f5/SKILL.md)
+   [`/sales-demos-f5`](https://github.com/ericcames/sales.demos/blob/06257a42f14d4821270289e655e810fa41ac5b1c/.claude/skills/sales-demos-f5/SKILL.md)
    to set the BIG-IP password and launch the build.
-3. **Tear it down afterwards** with `F5 Day 1 - Teardown`. It costs money every
-   hour until it is gone. See [Cleanup](architecture.md#cleanup).
+3. **Stop it afterwards** with `F5 Day 1 - Stop`, or remove it with
+   `F5 Day 1 - Teardown`. It costs money every hour it runs. See
+   [Cost and cleanup](architecture.md#cost-and-cleanup).
 
 ---
 

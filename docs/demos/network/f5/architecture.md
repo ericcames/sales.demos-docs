@@ -13,7 +13,7 @@ Links are pinned to commit `18e2df3` of `ericcames/sales.demos`.
 
 ```mermaid
 flowchart LR
-    P["<b>Provision</b><br/><i>Terraform: 2 servers, 1 BIG-IP</i>"] --> R["<b>Register</b>"] --> C["<b>Configure</b><br/><i>web servers</i>"] --> D
+    P["<b>Provision</b><br/><i>Terraform: 2 servers, 1 BIG-IP</i>"] --> R["<b>Register</b>"] --> C["<b>Configure</b><br/><i>web servers</i>"] --> PR["<b>Prepare for Patching</b><br/><i>one update left waiting</i>"] --> D
     P --> W["<b>Set admin password</b><br/><i>over SSH</i>"] --> D["<b>F5 Day 2 - Deploy Web App</b>"]
 ```
 
@@ -51,6 +51,12 @@ What is not obvious from the graphs:
   the app. That is how a second run repairs a failed first one.
 - **RHEL decides whether a reboot is needed**, through `dnf needs-restarting -r`.
   The survey can force one.
+- **One update is left waiting on purpose.** `F5 Day 2 - Prepare for Patching`
+  updates both servers fully, reboots them if RHEL asks, then puts `openssl` back
+  one version. It does both servers at once, so the app can go down for a minute
+  ([`f5_prepare_patching.yml`](https://github.com/ericcames/sales.demos/blob/06257a42f14d4821270289e655e810fa41ac5b1c/playbooks/f5_prepare_patching.yml)).
+- **Every public address is fixed**: the app, the BIG-IP admin page and each web
+  server. Without that, AWS would rename them all at every stop and start.
 - **Pool members use private addresses.** The BIG-IP is in the same AWS network.
   Their names are the AWS public names, the same as in the AAP inventory.
 - **AWS opens the web ports last.** A booting BIG-IP serves its admin login on
@@ -91,7 +97,8 @@ address. The app is open to everyone.
 | Workflow | `F5 Day 1 - 0 Workflow` |
 | Workflow | `F5 Day 2 - 0 Rolling Patching` |
 | Workflow | `F5 Day 2 - Deploy Web App`, `F5 Day 2 - Remove Web App` |
-| Job templates | `F5 Day 1 - 1 Provision` to `F5 Day 1 - 9 Check`, `F5 Day 2 - 1 Rolling Patch`, `F5 Day 2 - Gather Facts`, `F5 Day 1 - Teardown` |
+| Job templates | `F5 Day 1 - 1 Provision` to `F5 Day 1 - 9 Check`, `F5 Day 2 - Prepare for Patching`, `F5 Day 2 - 1 Rolling Patch`, `F5 Day 2 - Gather Facts` |
+| Job templates, running it | `F5 Day 1 - Stop`, `- Start`, `- Teardown` |
 | Credential | `Sales Demos - BIG-IP` |
 | Label | `f5` |
 
@@ -104,20 +111,28 @@ healthy and taking traffic.
 
 ## Timing
 
-Measured on sandbox, 2026-12-23.
+Measured on sandbox, 2026-12-23 to 2026-12-25.
 
 | Step | Time |
 |---|---|
-| Day 1 build | 13 minutes |
+| Day 1 build | 18 minutes |
+| Stop | 34 to 49 seconds |
+| Start, until both servers answer | 2 min 23 s |
+| Prepare for Patching, servers up to date | 42 seconds |
+| Prepare for Patching, full backlog and a reboot | 3 min 29 s |
 | Remove Web App | 45 to 51 seconds |
 | Deploy Web App | 76 to 77 seconds |
+| **Rolling patch, both servers prepared, reboot `always`** | **2 min 40 s** |
+| Rolling patch, both servers prepared, no reboot | 1 min 39 s |
 | Rolling patch, both servers: 114 packages each, both rebooted | 5 min 30 s |
 | Rolling patch, nothing to install | About 75 seconds |
-| Teardown | 86 to 89 seconds |
+| Teardown | 67 to 89 seconds |
 
 | Patching test | Requests | Failed |
 |---|---|---|
-| Both servers patched and rebooted | 799 | 0 |
+| Both servers prepared, then patched and rebooted | 259 | 0 |
+| Prepared, no reboot, after a new build | 156 | 0 |
+| Full backlog, both rebooted | 799 | 0 |
 | Health check failed on purpose; server stayed out | 265 | 0 |
 | Run again; server back in the pool | 167 | 0 |
 | Second server already out; patched first | 163 | 0 |
@@ -138,11 +153,22 @@ Measured on sandbox, 2026-12-23.
 
 ---
 
-## Cleanup
+## Cost and cleanup
+
+| | While it runs | Stopped |
+|---|---|---|
+| Three servers, with RHEL | About 42 cents an hour | Nothing |
+| F5 licence | Hourly; check AWS Marketplace for the current rate | Expected to stop with the server; confirm on your bill |
+| Disks and four addresses | About 3 cents an hour | About 3 cents an hour |
+
+**`F5 Day 1 - Stop`** runs every evening: 6:10 PM and 10:10 PM Phoenix time on
+sandbox, 6:10 PM on demo. It saves the BIG-IP's configuration first. Nothing
+starts the demo again but **`F5 Day 1 - Start`**. The addresses do not change.
+
+The nightly teardown leaves this demo alone. **`F5 Day 1 - Teardown`** removes it
+all. **Run it before the OpenShift cluster expires**, because the cluster holds the
+only record of what to remove.
 
 | Destroyed | Preserved |
 |---|---|
 | The BIG-IP, both servers, their AWS network, and their AAP hosts | The AAP templates, workflows and credentials |
-
-Launch **`F5 Day 1 - Teardown`**. On sandbox, the nightly AWS teardown (6:30 PM
-and 10:30 PM Phoenix time) covers it too.
