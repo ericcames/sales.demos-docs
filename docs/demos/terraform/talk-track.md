@@ -65,7 +65,7 @@ On screen: launch **`Linux Day 1 - 0 Workflow`**. Pause on the survey.
 > file, and nobody needs Terraform installed. These answers become Terraform
 > variables."**
 
-Launch with `hypervisor=aws`. Open the **`Linux Day 1 - 1 Provision`** job as
+Launch with only `aws` picked under **Hypervisors**. Open the **`Linux Day 1 - 1 Provision`** job as
 it runs.
 
 > **"Those task names are `terraform init` and `terraform apply`, running in
@@ -118,7 +118,7 @@ into Terraform) that Ansible removes, without criticising Terraform.
 
 ## Beat 4 · One catalog, two clouds (11–14)
 
-On screen: launch the same workflow again with `hypervisor=ocpvirt`. While it
+On screen: launch the same workflow again with only `ocpvirt` picked. While it
 runs, open the two `tiers.yaml` files side by side.
 
 > **"Same button, different answer to 'where'. This one builds a virtual

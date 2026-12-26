@@ -78,7 +78,7 @@ ansible-playbook playbooks/config.yml -i inventory --limit sandbox \
 
 `inventory/group_vars/aap/controller_hosts.yml` has it write your cluster
 identity — `aap_hostname`, `openshift_api_url`, `openshift_apps_domain`, the
-golden image tags, `available_memory_gb`, and a few more — as **host variables**
+golden image tags, and a few more — as **host variables**
 on the `<env>-local` host in the *Sales Demo VMs* inventory. Host variables
 outrank the group variables that arrive from the checkout, and that inventory's
 SCM source does not overwrite them on sync, so every job template targets your

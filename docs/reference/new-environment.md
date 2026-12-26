@@ -2,8 +2,8 @@
 
 Standing up a fresh RHDP cluster after the old one expires. When an RHDP
 environment expires, the replacement is a bare cluster — nothing from the old
-environment carries over. Allow about an hour and a half: a few minutes of your
-time, then [about 70 minutes of automation](#how-long-it-takes) that runs
+environment carries over. Allow a little over two hours: a few minutes of your
+time, then [about two hours of automation](#how-long-it-takes) that runs
 unattended.
 
 This page assumes [first-time setup](first-time-setup.md) is already done — the
@@ -70,7 +70,7 @@ minutes](#how-long-it-takes)), connects the MCP servers, and tells you when to r
 ## How long it takes
 
 Measured on 2026-12-24 on a fresh `sandbox` (one node, 32 vCPU, about 126 GiB of
-memory). `setup.yml` ran all 15 stages in one pass, with no restart. This is one
+memory), before stage 13 existed. The other 15 stages ran in one pass, with no restart. This is one
 run, so treat the figures as a guide. The environment was already provisioned;
 the wait for RHDP to build it is not included.
 
@@ -78,7 +78,8 @@ the wait for RHDP to build it is not included.
 |---|---|---|
 | Enter the passwords, derive the API token | ~2 min | Yes |
 | Preflight checks | seconds | No |
-| **`setup.yml`, all 15 stages** | **70 min 26 s** | No |
+| **`setup.yml`, without the identity stage** | **70 min 26 s** | No |
+| **`setup.yml`, stage 13: identity** | **about 45 min, estimated** | No |
 | Connect the MCP servers | < 1 min | Restart Claude Code afterwards |
 | Optional: Grafana Alloy, dashboard and alert rules | ~1 min | No |
 
@@ -98,9 +99,10 @@ The stages of `setup.yml`:
 | 10. Configure Automation Orchestrator | 44 s |
 | 11. LiteMaaS and Lightspeed | 15 min 44 s |
 | 12. Self-service portal | 6 min 37 s |
-| 13. Environment URLs | 1 s |
-| 14. Capacity probe | 1 min 49 s |
-| 15. Verify, by building a real VM | 1 min 40 s |
+| 13. IdM, Active Directory, and AAP sign-in through IdM | about 45 min, not yet timed in a full run |
+| 14. Environment URLs | 1 s |
+| 15. Capacity probe | 1 min 49 s |
+| 16. Verify, by building a real VM | 1 min 40 s |
 
 `setup.yml` prints the same summary at the end of every run, so you can compare
 yours.
@@ -113,13 +115,16 @@ Orchestrator to the AAP MCP server
     Stage 1 reboots the only node, so AAP, the console and every other route
     stop answering. On this run the node was back 11 minutes after setup
     started, and AAP needs a little longer. Stage 11 also restarts AAP's own
-    pods when it turns on Lightspeed. Neither is a failure. Wait for
+    pods when it turns on Lightspeed, and stage 13 does when AAP starts to trust
+    IdM. None of these is a failure. Wait for
     `setup.yml` to finish before you use the environment.
 
 !!! tip "To save time"
-    Skip what your demo does not need: `-e link_windows_image=false` saves
-    about 7 minutes, `-e install_portal=false` about 7, and
-    `-e publish_inference=false` about 16.
+    Skip what your demo does not need: `-e install_idm=false` saves about 45
+    minutes and leaves out IdM, AD and the AAP sign-in, `-e publish_inference=false`
+    about 16, `-e link_windows_image=false` about 7 and `-e install_portal=false`
+    about 7. Without the Windows image, also pass `-e install_ad=false`: AD is a
+    Windows server.
 
 ---
 
@@ -130,7 +135,7 @@ Orchestrator to the AAP MCP server
 | Cluster hostnames (3 values) | Vault password |
 | `aap_password`, `kubeadmin_password` | `rhsm_org_id` / `rhsm_activation_key` |
 | `openshift_api_token` (derived) | `demo_ssh_private_key` |
-| `available_memory_gb` | Collections, CLI tools, `~/.ansible.cfg` |
+| | Collections, CLI tools, `~/.ansible.cfg` |
 | Kubeconfig | Everything in first-time setup |
 | AAP MCP token and URL | |
 
@@ -446,7 +451,7 @@ completes, the launcher templates are visible in the portal.
 
 ---
 
-## Phase F — Measure memory budget
+## Phase F — See how many VMs fit
 
 ```bash
 export ANSIBLE_LOG_PATH=~/ansible-logs/probe-${ENV}-$(date +%F-%H%M).log
@@ -459,12 +464,8 @@ ansible-playbook playbooks/probe_env.yml -i inventory --limit $ENV \
 Or use
 [`/sales-demos-probe-env`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/sales-demos-probe-env/SKILL.md).
 
-Update `local.yml` with the reported `available_memory_gb` value, then
-propagate it:
-
-```bash
-bash utilities/update-connection.sh $ENV
-```
+Read the `ROOM FOR VMs` block. There is nothing to copy: every OpenShift build
+measures for itself ([#1033](https://github.com/ericcames/sales.demos/issues/1033)).
 
 ---
 
@@ -483,30 +484,6 @@ ansible-playbook playbooks/generate_env_urls.yml -i inventory --limit $ENV \
 
 Or use
 [`/sales-demos-env-urls`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/sales-demos-env-urls/SKILL.md).
-
----
-
-## Phase H — Final commit (collaborators only)
-
-`connection.yml` changed again in Phase F (`available_memory_gb`). Commit and
-push so AAP picks up the updated value.
-
-```bash
-git add inventory/group_vars/$ENV/connection.yml
-git commit -m "fix: update $ENV available_memory_gb after probe"
-git push
-```
-
-Then sync the AAP project: **Projects → Sales Demos → Sync**, or via MCP:
-
-```
-mcp__aap-<env>__projects_list
-```
-
-!!! info "Cloners: skip this step"
-    `config.yml` already wrote `available_memory_gb` as a host variable in the
-    AAP inventory. Re-run `config.yml` after updating `local.yml` with the new
-    value to push it to AAP — no commit or push needed.
 
 ---
 
@@ -552,16 +529,13 @@ $AP playbooks/install_ao.yml $COMMON
 $AP playbooks/configure_ao.yml $COMMON
 $AP playbooks/portal.yml $COMMON                        # needs helm
 
-# F — memory budget
+$AP playbooks/install_idm.yml $COMMON                   # about 20 min
+$AP playbooks/install_ad.yml $COMMON                    # about 20 min, needs the Windows image
+$AP playbooks/link_idm_login.yml $COMMON                # restarts AAP
+
+# F — how many VMs fit
 $AP playbooks/probe_env.yml $COMMON
-# update local.yml with available_memory_gb, then:
-bash utilities/update-connection.sh $ENV
 
 # G — environment URLs
 $AP playbooks/generate_env_urls.yml $COMMON -e generate_env_urls_with_creds=true
-
-# H — final commit (collaborators only)
-git add inventory/group_vars/$ENV/connection.yml
-git commit -m "fix: update $ENV available_memory_gb after probe"
-git push
 ```
