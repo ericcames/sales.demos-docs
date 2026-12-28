@@ -253,6 +253,18 @@ and the bind password changes on every run, so it is not in the vault.
 - Watch the 15-character NetBIOS limit
   ([#234](https://github.com/ericcames/sales.demos/issues/234)).
 
+### AAP sign-in with AD accounts
+
+**Done** ([#1045](https://github.com/ericcames/sales.demos/issues/1045)), after the
+numbered phases.
+
+- AAP asks AD directly, not through IdM and the trust. Few customers would send
+  their AD users through a second directory to reach AAP.
+- IdM issues the domain controller's LDAPS certificate, because AAP already trusts
+  IdM's CA. Most customers would use Microsoft's certificate service.
+- It is the last step of `AD Day 1 - 0 Workflow`, so a rebuilt controller is linked
+  again. The lookup account's password changes on every run.
+
 ### Phase 7: packaging
 
 **Done** ([#1025](https://github.com/ericcames/sales.demos/issues/1025)). Identity servers are never torn

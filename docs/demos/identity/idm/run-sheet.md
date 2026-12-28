@@ -129,6 +129,13 @@ button is greyed out.
 
 > **"Same directory. They can see every job that ran, and they can't run one."**
 
+Sign out, and sign in as `ad-jr-dev`, a junior developer who exists only in Active
+Directory. Open **Access Management** → **Teams**: they are in
+`Sales Demos - Developers`.
+
+> **"This one is in Active Directory. AAP asked it directly, and the group decided
+> the team."**
+
 ---
 
 ## 15–17 · The honest bits
@@ -163,6 +170,7 @@ Say all three:
 | `ad-admin@ad.lab` is not known | Launch **`AD Day 1 - 3 Trust`**. It refreshes the server and checks it |
 | `IdM - Manage User` fails at once | Read out its message. It refuses names that git defines, which is worth showing |
 | AAP does not offer **IdM (idm.lab)** | Launch **`IdM Day 2 - Link AAP Login`** |
+| AAP refuses `ad-jr-dev` | Launch **`AD Day 1 - 4 Link AAP Login`**. It takes about a minute |
 | Everything is down | Open `idm_objects.yml` on GitHub and talk through the two sudo rules |
 
 ---
