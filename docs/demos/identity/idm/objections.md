@@ -18,6 +18,17 @@ Rules for using this:
 
 ---
 
+## "Can AAP use our AD without IdM?"
+
+> **"Yes. That's how it works here: AAP asks Active Directory directly over an
+> encrypted connection, and your AD groups decide who gets what. IdM isn't in that
+> path."**
+
+If they ask: IdM issued the domain controller's certificate in this demo. They would
+normally use their own certificate service.
+
+---
+
 ## "Can't Linux join AD directly?"
 
 > **"Yes, and if all you need is sign-in, that's simpler. IdM earns its place when

@@ -81,6 +81,15 @@ is asked. Nobody was copied.
 > every launch button is grey. If they change teams, somebody moves their group,
 > and it's different the next time they sign in."**
 
+Then the Active Directory user:
+
+> **"You don't need our directory for this part. AAP can ask Active Directory
+> directly. Same idea: the group decides, and nobody made this person an account in
+> AAP."**
+
+If they ask about certificates: IdM issued the domain controller's here. Most
+companies would use Microsoft's certificate service.
+
 **Why this beat exists.** The automation platform can change every server, so its
 access list matters more than any single server's.
 
@@ -112,7 +121,7 @@ live.
 
 ## Where the words come from
 
-Links are pinned to commit `b0982a8` of `ericcames/sales.demos`.
+Links are pinned to commits of `ericcames/sales.demos`.
 
 | Claim | Source |
 |---|---|
@@ -123,5 +132,7 @@ Links are pinned to commit `b0982a8` of `ericcames/sales.demos`.
 | Nobody is copied from AD | [`idm_ad_trust.yml`](https://github.com/ericcames/sales.demos/blob/b0982a8f59066905ec1904b7fd1739a7aabad23e/playbooks/idm_ad_trust.yml) (header) |
 | An AD group gets rights only when it is mapped | [`adservers/main.yml`](https://github.com/ericcames/sales.demos/blob/b0982a8f59066905ec1904b7fd1739a7aabad23e/playbooks/group_vars/adservers/main.yml) (`ad_idm_group_map`) |
 | The auditor is read-only in AAP, and group changes apply at the next sign-in | [`idm_link_aap.yml`](https://github.com/ericcames/sales.demos/blob/b0982a8f59066905ec1904b7fd1739a7aabad23e/playbooks/idm_link_aap.yml) ("Map IdM groups to AAP access") |
+| AAP asks AD directly, and an AD group decides the access | [`ad_link_aap.yml`](https://github.com/ericcames/sales.demos/blob/462920a93129427633c8e39b9abeca5a94ba31e4/playbooks/ad_link_aap.yml) (header), and `ad_aap_maps` in [`adservers/main.yml`](https://github.com/ericcames/sales.demos/blob/462920a93129427633c8e39b9abeca5a94ba31e4/playbooks/group_vars/adservers/main.yml) |
+| Nobody made the AD user an account in AAP | [`ad_link_aap.yml`](https://github.com/ericcames/sales.demos/blob/462920a93129427633c8e39b9abeca5a94ba31e4/playbooks/ad_link_aap.yml) (`create_objects: true`): AAP adds them at their first sign-in |
 | The trust is one way | [`idm_ad_trust.yml`](https://github.com/ericcames/sales.demos/blob/b0982a8f59066905ec1904b7fd1739a7aabad23e/playbooks/idm_ad_trust.yml) ("Trust the forest") |
 | "The server is the one that tells you it's true" | [`idm_ad_trust.yml`](https://github.com/ericcames/sales.demos/blob/b0982a8f59066905ec1904b7fd1739a7aabad23e/playbooks/idm_ad_trust.yml) ("Ask PAM whether each AD user may sign in over SSH") |

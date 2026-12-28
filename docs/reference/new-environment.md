@@ -99,7 +99,7 @@ The stages of `setup.yml`:
 | 10. Configure Automation Orchestrator | 44 s |
 | 11. LiteMaaS and Lightspeed | 15 min 44 s |
 | 12. Self-service portal | 6 min 37 s |
-| 13. IdM, Active Directory, and AAP sign-in through IdM | about 45 min, not yet timed in a full run |
+| 13. IdM, Active Directory, and AAP sign-in through both | about 45 min, not yet timed in a full run |
 | 14. Environment URLs | 1 s |
 | 15. Capacity probe | 1 min 49 s |
 | 16. Verify, by building a real VM | 1 min 40 s |
@@ -532,6 +532,7 @@ $AP playbooks/portal.yml $COMMON                        # needs helm
 $AP playbooks/install_idm.yml $COMMON                   # about 20 min
 $AP playbooks/install_ad.yml $COMMON                    # about 20 min, needs the Windows image
 $AP playbooks/link_idm_login.yml $COMMON                # restarts AAP
+$AP playbooks/check_ad_login.yml $COMMON                # AD users can sign in to AAP
 
 # F — how many VMs fit
 $AP playbooks/probe_env.yml $COMMON

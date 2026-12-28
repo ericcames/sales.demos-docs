@@ -40,8 +40,8 @@ reference.
    disable them, and they are refused.
 3. An Active Directory user signs in to the same server with their AD password,
    and has the same rights as the IdM group their AD group maps to.
-4. The same directory signs people in to AAP, where an auditor can look and not
-   touch.
+4. Both directories sign people in to AAP. An auditor can look and not touch, and
+   an AD group decides what an AD user gets there.
 
 **What the demo is actually about** is that access is a rule someone reviewed,
 not an account someone remembered to delete. AAP builds the directory, keeps the
@@ -53,9 +53,10 @@ rules matching git, and checks the answer on the server itself.
 
 Follow
 [`/sales-demos-idm`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/sales-demos-idm/SKILL.md).
-It builds three things, in order: the IdM server, a web server that joins it, and
-the AD domain controller. Allow an hour the first time. The identity servers stay
-up after that; the web server goes in the nightly teardown.
+It builds three things, in order: the IdM server, a web server that joins it,
+and the AD domain controller, which it also links to AAP. Allow an hour the
+first time. The identity servers stay up after that; the web server goes in the
+nightly teardown.
 
 ---
 
