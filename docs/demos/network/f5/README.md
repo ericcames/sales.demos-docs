@@ -14,7 +14,7 @@ In our test it made 259 requests in under three minutes, and none failed.
 
 The F5 playbooks are ported from Mark Lowcher's
 [F5_examples](https://gitlab.com/mlowcher/F5_examples) and the original
-[F5 daily demo](https://github.com/ericcames/aap.dailydemo.F5), now archived.
+F5 daily demo, now retired.
 
 ---
 
