@@ -24,8 +24,10 @@ region. A teardown removes everything that build made and leaves the group in pl
 
 !!! warning "These images are not hardened"
     On OpenShift we use our own CIS Level 1 images. On Azure we use the vendor's, so
-    expect a much lower compliance score. For Windows, measured 2026-12-24: 32% to
-    35% on AWS and Azure, against 96% to 100% on OpenShift.
+    expect a much lower compliance score. After the
+    Windows break/fix demo, a server scored 35% on AWS and Azure and 100% on
+    OpenShift
+    ([measured 2026-12-24](https://github.com/ericcames/sales.demos/issues/975)).
 
 ---
 
