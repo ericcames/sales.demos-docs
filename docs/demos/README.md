@@ -4,28 +4,54 @@ Talk tracks for the demos in this repo. One directory per use case, each with
 the same five documents.
 
 **These are written for the pre-sales engineer presenting**, not for the person
-building the automation. For *why* something is built the way it is, read the design plans — start
-with [OpenShift Virtualization](../plan/ocpvirt-demo-plan.md). Different
-readers, different lifecycles.
+building the automation. For *why* something is built the way it is, read the
+[design plans](../plan/README.md). Different readers, different lifecycles.
 
 ---
 
 ## Use cases
 
+Not sure which one? Start from [who is in the room](../index.md#who-is-in-the-room).
+
+### Virtualization and Cloud
+
+Build servers on OpenShift, AWS and Azure. [Section overview](virtualization/README.md).
+
 | Use case | Audience | Length | Status |
 |---|---|---|---|
 | [OpenShift Virtualization](virtualization/openshift-virtualization/README.md) | Linux and Windows administrators, platform teams | 30 min | Linux: **Ready**. Windows: **Draft** ([#192](https://github.com/ericcames/sales.demos-docs/issues/192)) |
-| [Private Automation Hub — ClickOps vs. configuration-as-code](private-automation-hub/README.md) | Sysadmins and automation leads | 30 min | **Draft** ([#68](https://github.com/ericcames/sales.demos/issues/68)) |
-| [MCP Servers — Agentic Automation with Governance](mcp-servers/README.md) | Platform engineers and automation leads | 20 min | **Draft** ([#153](https://github.com/ericcames/sales.demos/issues/153)) |
-| [Automation Orchestrator](automation-orchestrator/README.md) | Platform engineers and automation leads | 20 min | **Ready** |
-| [Drift Remediation — AI proposes, you approve](drift-remediation/README.md) | Automation leads and security teams | 15 min | **Draft** ([#133](https://github.com/ericcames/sales.demos-docs/issues/133)) |
-| [Edge / Single Node OpenShift](edge-sno/README.md) | Platform engineers and edge infrastructure architects | Setup ~90 min hands-on; the demo itself is the 30 min OCP Virt track | **Ready** |
-| [Observability — Grafana Cloud](observability/grafana/README.md) | Platform engineers, SREs and automation leads | 20 min | **Ready** ([#82](https://github.com/ericcames/sales.demos-docs/issues/82)) |
-| [Policy as Code](policy-as-code/README.md) | Automation leads and change governance, platform engineers, security and compliance | 20 min (+5 optional) | **Draft** ([#841](https://github.com/ericcames/sales.demos/issues/841)) |
-| [Identity: one place to say who gets in](identity/idm/README.md) | Linux sysadmins, identity teams, security or audit | 20 min | **Draft** ([#162](https://github.com/ericcames/sales.demos-docs/issues/162)) |
 | [Terraform and Ansible, together](virtualization/terraform/README.md) | Platform and cloud engineers who use Terraform; automation leads | 20 min | **Draft** ([#142](https://github.com/ericcames/sales.demos-docs/issues/142)) |
+| [Edge / Single Node OpenShift](edge-sno/README.md) | Platform engineers and edge infrastructure architects | Setup ~90 min hands-on; the demo itself is the 30 min OCP Virt track | **Ready**, if you have your own hardware for it |
+
+### Network
+
+Change network devices, with a record of who approved it. [Section overview](network/README.md).
+
+| Use case | Audience | Length | Status |
+|---|---|---|---|
 | [F5: patch servers with the app staying up](network/f5/README.md) | Network and load balancer teams, Linux sysadmins, change approvers | 20 min | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)) |
 | [Palo Alto: firewall changes that ask first, attackers blocked in seconds](network/panos/README.md) | Network security, security operations, change approvers | 20 min | **Draft** ([#156](https://github.com/ericcames/sales.demos-docs/issues/156)) |
+
+### Security, identity and governance
+
+Who gets in, what may run, and what happens when a server drifts.
+
+| Use case | Audience | Length | Status |
+|---|---|---|---|
+| [Identity: one place to say who gets in](identity/idm/README.md) | Linux sysadmins, identity teams, security or audit | 20 min | **Draft** ([#162](https://github.com/ericcames/sales.demos-docs/issues/162)) |
+| [Policy as Code](policy-as-code/README.md) | Automation leads and change governance, platform engineers, security and compliance | 20 min (+5 optional) | **Draft** ([#841](https://github.com/ericcames/sales.demos/issues/841)) |
+| [Drift Remediation — AI proposes, you approve](drift-remediation/README.md) | Automation leads and security teams | 15 min | **Draft** ([#133](https://github.com/ericcames/sales.demos-docs/issues/133)) |
+
+### Automation platform
+
+What sits around AAP: workflows, content, AI access and monitoring.
+
+| Use case | Audience | Length | Status |
+|---|---|---|---|
+| [Automation Orchestrator](automation-orchestrator/README.md) | Platform engineers and automation leads | 20 min | **Ready** |
+| [Private Automation Hub — ClickOps vs. configuration-as-code](private-automation-hub/README.md) | Sysadmins and automation leads | 30 min | **Draft** ([#68](https://github.com/ericcames/sales.demos/issues/68)) |
+| [MCP Servers — Agentic Automation with Governance](mcp-servers/README.md) | Platform engineers and automation leads | 20 min | **Draft** ([#153](https://github.com/ericcames/sales.demos/issues/153)) |
+| [Observability — Grafana Cloud](observability/grafana/README.md) | Platform engineers, SREs and automation leads | 20 min | **Ready** ([#82](https://github.com/ericcames/sales.demos-docs/issues/82)) |
 
 ---
 
@@ -103,6 +129,7 @@ an example, not in a screenshot. Demo-platform hostnames
 1. `cp -r docs/demos/_template docs/demos/<use-case>`
 2. Write `run-sheet.md` first — it forces the arc into a shape that fits the
    slot. Everything else is easier afterwards.
-3. Add a row to the table above.
+3. Add a row to the matching table above. This page is the only one that tracks
+   status.
 4. If the demo produces an artifact that can be rendered offline, render it and
    commit it to `docs/images/` alongside the script that regenerates it.

@@ -5,7 +5,23 @@ Talk tracks, run sheets, architecture guides, and design plans for the
 
 ## For pre-sales engineers
 
-Pick a demo from the **Demos** tab above. Each one has:
+### Who is in the room?
+
+| They are | Start with | Then, if there is time |
+|---|---|---|
+| **Linux administrators** | [OpenShift Virtualization](demos/virtualization/openshift-virtualization/README.md) | [Identity](demos/identity/idm/README.md), [Drift Remediation](demos/drift-remediation/README.md) |
+| **Windows administrators** | [OpenShift Virtualization, Windows run sheet](demos/virtualization/openshift-virtualization/run-sheet-windows.md) | [Identity with Active Directory](demos/identity/idm/README.md) |
+| **Cloud and platform engineers** | [Terraform and Ansible, together](demos/virtualization/terraform/README.md) | [Observability](demos/observability/grafana/README.md) |
+| **Network teams** | [F5 Load Balancer](demos/network/f5/README.md) | [Palo Alto Firewall](demos/network/panos/README.md) |
+| **Security and compliance** | [Policy as Code](demos/policy-as-code/README.md) | [Drift Remediation](demos/drift-remediation/README.md), [Palo Alto Firewall](demos/network/panos/README.md) |
+| **Automation leads** | [Automation Orchestrator](demos/automation-orchestrator/README.md) | [Private Automation Hub](demos/private-automation-hub/README.md), [MCP Servers](demos/mcp-servers/README.md) |
+| **Edge and remote sites** | [Single Node OpenShift](demos/edge-sno/README.md) | |
+
+Some demos are still drafts. The [demo list](demos/README.md#use-cases) shows the
+length and status of all of them.
+
+### What each demo has
+
 
 - **Run sheet** — the page you hold while presenting (minute markers, exact
   commands, recovery moves)
@@ -23,8 +39,8 @@ We develop on **Ansible Product Demos**, a catalog item in the Red Hat Demo
 Platform.
 [See which tile to order](reference/environments.md#where-sandbox-and-demo-come-from).
 
-The **Design Plans** tab has the engineering plans behind each use case — the
-research, the decisions, and the phase plan.
+The [Design Plans](plan/README.md) tab has the engineering plans behind each use
+case — the research, the decisions, and the phase plan.
 
 The **Image Factory** tab covers where the hardened RHEL and Windows images
 come from, the compliance evidence behind them, and

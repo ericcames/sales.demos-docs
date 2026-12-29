@@ -201,6 +201,7 @@ nav:
           - image.builder.pipeline: reference/history/image-builder-pipeline.md
           - sales.demos-docs: reference/history/sales-demos-docs.md
   - Design Plans:
+      - Overview: plan/README.md
       - OpenShift Virtualization: plan/ocpvirt-demo-plan.md
       - Private Automation Hub: plan/pah-plan.md
       - Grafana Cloud: plan/grafana-plan.md
