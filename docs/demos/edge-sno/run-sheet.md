@@ -2,7 +2,7 @@
 
 **This is the page you hold while building.** Three phases, from bare hardware
 to the same OCP Virt demo that runs on RHDP. Once the environment is up,
-present from the [OCP Virt run sheet](../openshift-virtualization/run-sheet.md).
+present from the [OCP Virt run sheet](../virtualization/openshift-virtualization/run-sheet.md).
 
 | | |
 |---|---|

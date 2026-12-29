@@ -14,7 +14,7 @@ readers, different lifecycles.
 
 | Use case | Audience | Length | Status |
 |---|---|---|---|
-| [OpenShift Virtualization](openshift-virtualization/README.md) | Linux / platform sysadmins | 30 min | **Ready** |
+| [OpenShift Virtualization](virtualization/openshift-virtualization/README.md) | Linux / platform sysadmins | 30 min | **Ready** |
 | [Private Automation Hub — ClickOps vs. configuration-as-code](private-automation-hub/README.md) | Sysadmins and automation leads | 30 min | **Draft** ([#68](https://github.com/ericcames/sales.demos/issues/68)) |
 | [MCP Servers — Agentic Automation with Governance](mcp-servers/README.md) | Platform engineers and automation leads | 20 min | **Draft** ([#153](https://github.com/ericcames/sales.demos/issues/153)) |
 | [Automation Orchestrator](automation-orchestrator/README.md) | Platform engineers and automation leads | 20 min | **Ready** |
@@ -23,7 +23,7 @@ readers, different lifecycles.
 | [Observability — Grafana Cloud](observability/grafana/README.md) | Platform engineers, SREs and automation leads | 20 min | **Ready** ([#82](https://github.com/ericcames/sales.demos-docs/issues/82)) |
 | [Policy as Code](policy-as-code/README.md) | Automation leads and change governance, platform engineers, security and compliance | 20 min (+5 optional) | **Draft** ([#841](https://github.com/ericcames/sales.demos/issues/841)) |
 | [Identity: one place to say who gets in](identity/idm/README.md) | Linux sysadmins, identity teams, security or audit | 20 min | **Draft** ([#162](https://github.com/ericcames/sales.demos-docs/issues/162)) |
-| [Terraform and Ansible, together](terraform/README.md) | Platform and cloud engineers who use Terraform; automation leads | 20 min | **Draft** ([#142](https://github.com/ericcames/sales.demos-docs/issues/142)) |
+| [Terraform and Ansible, together](virtualization/terraform/README.md) | Platform and cloud engineers who use Terraform; automation leads | 20 min | **Draft** ([#142](https://github.com/ericcames/sales.demos-docs/issues/142)) |
 | [F5: patch servers with the app staying up](network/f5/README.md) | Network and load balancer teams, Linux sysadmins, change approvers | 20 min | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)) |
 | [Palo Alto: firewall changes that ask first, attackers blocked in seconds](network/panos/README.md) | Network security, security operations, change approvers | 20 min | **Draft** ([#156](https://github.com/ericcames/sales.demos-docs/issues/156)) |
 

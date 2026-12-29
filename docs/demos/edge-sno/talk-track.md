@@ -1,7 +1,7 @@
 # Talk track — Edge / Single Node OpenShift
 
 **This is the story behind the kit, not a script.** The OCP Virt demo has its
-own [talk track](../openshift-virtualization/talk-track.md) for the customer
+own [talk track](../virtualization/openshift-virtualization/talk-track.md) for the customer
 session. This document is about why bare metal matters and what it proves that
 RHDP cannot.
 
@@ -130,7 +130,7 @@ point — launch the workflow and let it prove itself.
 
 **Transition to the OCP Virt talk track.** From here, the session is the
 standard OCP Virt demo. Switch to the
-[OCP Virt talk track](../openshift-virtualization/talk-track.md#beat-1-cold-open-on-the-destination-03).
+[OCP Virt talk track](../virtualization/openshift-virtualization/talk-track.md#beat-1-cold-open-on-the-destination-03).
 
 ---
 

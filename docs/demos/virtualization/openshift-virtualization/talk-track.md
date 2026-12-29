@@ -51,10 +51,10 @@ number instead of listening.
 
 Open on the finished page. Say nothing about how it got there.
 
-![The demo page, served by a real guest](../../images/demo-page-live.png)
+![The demo page, served by a real guest](../../../images/demo-page-live.png)
 
 > *A genuine capture — this page was served by a running VM over the Route.
-> There is also a [rendered copy](../../images/demo-page.png), produced from the
+> There is also a [rendered copy](../../../images/demo-page.png), produced from the
 > same template by `utilities/render-demo-assets.py`, which is what keeps this
 > talk track working when no cluster is available. Use the live one when you
 > have it.*
@@ -117,7 +117,7 @@ what makes it land.
 
 ## Beat 3 · The interface is one question (6–8)
 
-![The launch survey — the entire interface a requester sees](../../images/aap-survey.png)
+![The launch survey — the entire interface a requester sees](../../../images/aap-survey.png)
 
 | Question | Variable | Choices | Default |
 |---|---|---|---|
@@ -158,13 +158,13 @@ skeptical sysadmin starts actually listening.
 **Start from empty.** Show the namespace with nothing in it — this is the "before"
 that makes everything after it mean something:
 
-![The demo namespace before the run — no VirtualMachines found](../../images/ocp-vms-before.png)
+![The demo namespace before the run — no VirtualMachines found](../../../images/ocp-vms-before.png)
 
 > **"That's the project the VM is going to land in. Nothing in it. Watch."**
 
 Then the workflow, mid-run:
 
-![The workflow running — provision in progress, 43 seconds elapsed](../../images/aap-workflow-running.png)
+![The workflow running — provision in progress, 43 seconds elapsed](../../../images/aap-workflow-running.png)
 
 Five nodes, chained left to right, each one gated on the previous succeeding.
 Name them, then slow down for three specific points. **Resist the urge to
@@ -178,7 +178,7 @@ narrate every task** — you are teaching three ideas, not reading a playbook.
 
 **Open the URL now, in front of them.** This is what you get:
 
-![The Route before the web server exists — Application is not available](../../images/route-503.png)
+![The Route before the web server exists — Application is not available](../../../images/route-503.png)
 
 > **"The moment Terraform finishes, that URL exists — the hostname resolves,
 > the route is live, TLS terminates. And there's nothing behind it, because
@@ -251,7 +251,7 @@ enough times to find the sharp edges.
 
 ### And the same namespace, after
 
-![The demo namespace after the run — one VM, Running](../../images/ocp-vms-after.png)
+![The demo namespace after the run — one VM, Running](../../../images/ocp-vms-after.png)
 
 > *A `large` run, captured when that tier was still spelled `large-2cpu-6gb` on
 > screen, so the name differs from the survey shot above — they are two different
@@ -277,7 +277,7 @@ precise and worth having ready:
 
 You have them, from an actual run, so use them rather than rounding:
 
-![The controller's job list for a complete run](../../images/aap-job-timings.png)
+![The controller's job list for a complete run](../../../images/aap-job-timings.png)
 
 | Node | Duration |
 |---|---|
@@ -592,7 +592,7 @@ Every claim in this track is checkable in the repo. If you get pushed on one:
 | The sixteenth is ours — a UAC setting put back | `terraform/ocpvirt/main.tf`, sysprep unattend `FirstLogonCommands` order 2 |
 | The percentage is over checked controls, not the benchmark | `playbooks/roles/windows_compliance/templates/report.html.j2`, and `summary.json`'s `controls_checked` |
 | Windows page: two logos, no Microsoft mark | `playbooks/roles/windows_configure/files/logos/SOURCE.md` |
-| Windows was blocked on the golden image, and no longer is | `sales.demos/ROADMAP.md`, [project history](../../reference/history/sales-demos.md), sales.demos issues #3, #234, #257, #340 |
+| Windows was blocked on the golden image, and no longer is | `sales.demos/ROADMAP.md`, [project history](../../../reference/history/sales-demos.md), sales.demos issues #3, #234, #257, #340 |
 | Windows takes 12–28 min cold, Linux ~9 min | [`timings.md`](timings.md) — workflow jobs 79, 530 and 587; `docs/plan/ocpvirt-demo-plan.md` → Windows demo performance budget (workflow job 433) |
 | ~5–6½ min of it is sysprep first boot, and cannot be shortened | [`timings.md`](timings.md) — 301.9s, workflow job 79 node 2; plan doc Finding 2 — 6m 30s, and 26.7s against an already-booted guest |
 | A Windows clone reaches Running in ~36 seconds | same, and #340's verification notes |

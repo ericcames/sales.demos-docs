@@ -19,19 +19,19 @@ required. The narrative behind each beat, with the actual words, is in
    thumbnail for the full-size image:
 
    1. The destination
-      <br>[![The demo page served by a real guest](../../images/demo-page-live.png){ width="320" }](../../images/demo-page-live.png)
+      <br>[![The demo page served by a real guest](../../../images/demo-page-live.png){ width="320" }](../../../images/demo-page-live.png)
    2. The interface
-      <br>[![The launch survey](../../images/aap-survey.png){ width="320" }](../../images/aap-survey.png)
+      <br>[![The launch survey](../../../images/aap-survey.png){ width="320" }](../../../images/aap-survey.png)
    3. The pair
-      <br>[![The demo namespace before the run](../../images/ocp-vms-before.png){ width="320" }](../../images/ocp-vms-before.png)
-      [![The demo namespace after the run](../../images/ocp-vms-after.png){ width="320" }](../../images/ocp-vms-after.png)
+      <br>[![The demo namespace before the run](../../../images/ocp-vms-before.png){ width="320" }](../../../images/ocp-vms-before.png)
+      [![The demo namespace after the run](../../../images/ocp-vms-after.png){ width="320" }](../../../images/ocp-vms-after.png)
    4. The chain
-      <br>[![The workflow visualizer, provision in progress](../../images/aap-workflow-running.png){ width="320" }](../../images/aap-workflow-running.png)
+      <br>[![The workflow visualizer, provision in progress](../../../images/aap-workflow-running.png){ width="320" }](../../../images/aap-workflow-running.png)
    5. The URL live and correctly serving nothing yet
-      <br>[![The Route before the web server exists — Application is not available](../../images/route-503.png){ width="320" }](../../images/route-503.png)
+      <br>[![The Route before the web server exists — Application is not available](../../../images/route-503.png){ width="320" }](../../../images/route-503.png)
    6. The evidence
-      <br>[![The controller's job list for a complete run](../../images/aap-job-timings.png){ width="320" }](../../images/aap-job-timings.png)
-   7. `docs/demos/openshift-virtualization/talk-track.md` — for the banners
+      <br>[![The controller's job list for a complete run](../../../images/aap-job-timings.png){ width="320" }](../../../images/aap-job-timings.png)
+   7. `docs/demos/virtualization/openshift-virtualization/talk-track.md` — for the banners
    8. `https://github.com/ericcames/sales.demos` — the close
 2. Have this run sheet on a second screen if you have one.
 3. Decide your close before you begin — see **Landing it** at the bottom.
@@ -350,7 +350,7 @@ There is a **second, complete chain**, same shape as the Linux one:
 first-boot after sysprep** (301.9 seconds on 2026-09-15, 6 minutes 30 seconds on
 2026-09-08), before Ansible can reach the guest at all — specialize, oobeSystem,
 and standing up the WinRM listener. No amount of automation shortens it. The full
-budget is in [`docs/plan/ocpvirt-demo-plan.md`](../../plan/ocpvirt-demo-plan.md)
+budget is in [`docs/plan/ocpvirt-demo-plan.md`](../../../plan/ocpvirt-demo-plan.md)
 → *Windows demo performance budget*.
 
 **So treat it exactly like the Linux workflow, only more so: launch it first,
@@ -453,7 +453,7 @@ If you have a warm environment, three beats change:
 page is badged, and a pill sits in the masthead after login — green `SANDBOX`,
 red `DEMO`:
 
-![The badged sign-in page](../../images/aap-login-badged.png)
+![The badged sign-in page](../../../images/aap-login-badged.png)
 
 Green is the one you break. Red is the one the customer is watching.
 

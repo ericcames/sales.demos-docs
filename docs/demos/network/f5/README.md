@@ -79,7 +79,7 @@ usually happens in the handover between them.
 
 - [F5 Daily Demo notes](https://docs.google.com/document/d/19b-xM5MQUJJrZdHrcdb0mbUHfa5e77OP-ulEi56pHkY/edit?tab=t.0)
   (Google Doc, **Red Hat employees only**)
-- [Terraform and Ansible, together](../../terraform/README.md): how the servers get
+- [Terraform and Ansible, together](../../virtualization/terraform/README.md): how the servers get
   built
 - [Policy as Code](../../policy-as-code/README.md): rules on who can change what,
   and when
