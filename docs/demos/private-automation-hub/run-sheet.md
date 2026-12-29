@@ -213,8 +213,9 @@ ansible-playbook playbooks/curate_hub.yml -i inventory --limit sandbox \
 Volunteer all of it. Do not wait to be asked.
 
 - **The sync is not instant.** 4.4 minutes measured for all 276 collections; longer on a cold cluster.
-- **The token expires** after 30 days of non-use — and it fails *quietly*. It
-  authenticates and returns zero collections. Green run, empty hub.
+- **The token expires** after 30 days of non-use. The hub's sync then fails
+  while the automation that started it can still look green. Our playbook checks
+  the token first and stops.
 - **The window only widens.** Re-running raises the floor for future syncs; it
   does not remove what is already there.
 - **No signing.** `signed_only: false`. Configurable, not configured here.
@@ -256,7 +257,7 @@ runs the preflight first.
 | It breaks | Do this |
 |---|---|
 | Sync is slow / still running | Skip to beat 4's re-run. The `changed=0` and convergence moves need no sync |
-| Hub empty, run green | The offline token expired. Say so out loud — it is on your honest-bits list anyway |
+| Hub empty, repositories show **Sync status: Failed** | Most likely the offline token expired. Say so out loud — it is on your honest-bits list anyway |
 | Re-run shows unexpected `changed` | Someone edited the UI. **This is the demo.** Show it converging |
 | No environment at all | Present from [`architecture.md`](architecture.md) and the committed `hub/` files. The `git diff` half needs no cluster |
 

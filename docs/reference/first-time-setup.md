@@ -120,7 +120,9 @@ bash utilities/install-hub-token-keepalive.sh
 ```
 
 See [Hub token keepalive](hub-token-keepalive.md) for how it works, how to
-test it, and troubleshooting.
+test it, and troubleshooting. When you need a new token later, follow
+[Replace the token](hub-token-keepalive.md#replace-the-token): more than one
+place holds a copy.
 
 !!! danger "Never create a project-local `ansible.cfg`"
     Ansible picks one cfg file and does not merge. A local one shadows

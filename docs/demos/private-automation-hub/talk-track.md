@@ -271,10 +271,11 @@ the highest-value ninety seconds in the session.
 > day before, because four minutes of progress bar is four minutes you are not
 > talking."
 >
-> "Two — that Red Hat token expires, and it fails *quietly*. It does not throw an
-> auth error. It authenticates, returns zero collections, and leaves you a green
-> run and an empty hub. I know that because it expired on me while I was building
-> this. That is why the playbook now refuses to start without checking it."
+> "Two — that Red Hat token expires if nobody uses it for thirty days, and it
+> fails *quietly*. The hub's sync fails, but the automation that started it can
+> still show green over an empty hub. I know that because it expired on me while
+> I was building this. That is why the playbook now checks the token with Red Hat
+> before it starts."
 >
 > "Three — the version window only ever tightens going forward. It bounds what
 > arrives; it does not go back and delete what is already there."

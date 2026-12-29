@@ -21,10 +21,10 @@ Three practical consequences worth saying out loud:
 
 - **The one that syncs your hub is not the one your users present to it.** Token
   1 points outward, token 2 points inward.
-- **Token 1 fails quietly.** When it expires it does not return an auth error —
-  it authenticates, returns zero collections, and leaves you a green run and an
-  empty hub. Both `playbooks/sync_hub.yml` and
-  `utilities/refresh-hub-requirements.py` assert on it for exactly this reason.
+- **Token 1 fails quietly.** When it expires, the hub's sync task fails, but
+  the run that started it can still finish green over an empty hub.
+  `playbooks/sync_hub.yml` checks the token with Red Hat SSO first for exactly
+  this reason.
 - **You never needed token 3.** Most people assume syncing community content
   requires a Galaxy account. It does not.
 

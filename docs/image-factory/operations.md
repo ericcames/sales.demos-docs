@@ -47,11 +47,12 @@ Three Actions secrets power the scheduled rebuild:
 
 | Secret | Source | Rotate when |
 |---|---|---|
-| `RH_OFFLINE_TOKEN` | `~/.ansible.cfg`, `[galaxy_server.rh_certified]` | The token expires — 401s in scheduled runs |
+| `RH_OFFLINE_TOKEN` | `~/.ansible.cfg`, `[galaxy_server.rh_certified]` | **Every time you replace the token in `~/.ansible.cfg`**, because that invalidates this copy. Scheduled runs then fail with HTTP 400 from Red Hat SSO |
 | `QUAY_USERNAME` | Quay.io username | The account changes |
 | `QUAY_PASSWORD` | Quay.io password or robot account token | The password changes |
 
-**A new Red Hat token:** console.redhat.com → Automation Hub → Connect to Hub →
+**A new Red Hat token** (full checklist:
+[Replace the token](../reference/hub-token-keepalive.md#replace-the-token)): console.redhat.com → Automation Hub → Connect to Hub →
 API token. Update `~/.ansible.cfg` locally **first**, then sync it up — that file
 is the one authoritative copy, shared with everything else that talks to
 Automation Hub.
