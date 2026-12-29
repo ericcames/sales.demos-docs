@@ -15,8 +15,7 @@ someone changes the firewall by hand, and AAP finds it and puts it back.
 
 The firewall playbooks build on Mark Lowcher's
 [panos](https://gitlab.com/mlowcher/panos) examples and the original
-[Palo Alto daily demo](https://github.com/ericcames/aap.dailydemo.Panos), now
-archived.
+Palo Alto daily demo, now retired.
 
 ---
 
