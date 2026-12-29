@@ -208,27 +208,56 @@ the plist. The log stays.
 ## Replace the token
 
 Do this when the token is rejected, or when you think it has been exposed.
-Loading a new token invalidates the old one, so every copy has to change.
 
-1. Load a new token at
+1. **If the old token may have been exposed, revoke it first**, on your
+   [Red Hat account's Applications page](https://sso.redhat.com/auth/realms/redhat-external/account/#/applications).
+   The Automation Hub client is `cloud-services`. Don't count on a new token
+   cancelling the old one: Red Hat's documentation doesn't say that it does.
+   Revoking may cancel every token you hold for that client.
+2. Load a new token at
    <https://console.redhat.com/ansible/automation-hub/token>.
-2. Put it in `~/.ansible.cfg`, in **both** `[galaxy_server.rh_certified]` and
+3. Put it in `~/.ansible.cfg`, in **both** `[galaxy_server.rh_certified]` and
    `[galaxy_server.rh_validated]`.
-3. Check it:
+4. Check it:
 
     ```bash
     bash utilities/check-hub-token.sh
     ```
 
-4. If you maintain the image factory, update its `RH_OFFLINE_TOKEN` Actions
+5. If you maintain the image factory, update its `RH_OFFLINE_TOKEN` Actions
    secret with the command in
    [Image factory operations](../image-factory/operations.md#secrets). Nothing
    warns you if you skip this: the next scheduled image build fails.
-5. For each running environment, run
+6. For each running environment, run
    [`/pah-sync`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/pah-sync/SKILL.md).
    Its Private Automation Hub keeps the old token until then.
 
 The keepalive needs no change. It reads `~/.ansible.cfg` on every run.
+
+---
+
+## Customer Portal token (optional)
+
+The same daily job can keep a Customer Portal API token alive. It comes from
+<https://access.redhat.com/management/api>, uses the SSO client `rhsm-api`, and
+has the same 30-day limit. No sales.demos playbook needs one, so skip this
+unless you use it for something else
+([ericcames/sales.demos#1063](https://github.com/ericcames/sales.demos/issues/1063)).
+
+Add it to `playbooks/group_vars/all/secrets.yml` as a top-level key:
+
+```yaml
+rhsm_offline_token: "<your token>"
+```
+
+Then check it:
+
+```bash
+bash utilities/check-rhsm-token.sh
+```
+
+The job reads it from the vault on each run, and logs to
+`~/ansible-logs/rhsm-token-keepalive.log`. Without the key, the job skips it.
 
 ---
 

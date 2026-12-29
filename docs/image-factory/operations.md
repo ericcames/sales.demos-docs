@@ -47,7 +47,7 @@ Three Actions secrets power the scheduled rebuild:
 
 | Secret | Source | Rotate when |
 |---|---|---|
-| `RH_OFFLINE_TOKEN` | `~/.ansible.cfg`, `[galaxy_server.rh_certified]` | **Every time you replace the token in `~/.ansible.cfg`**, because that invalidates this copy. Scheduled runs then fail with HTTP 400 from Red Hat SSO |
+| `RH_OFFLINE_TOKEN` | `~/.ansible.cfg`, `[galaxy_server.rh_certified]` | **Every time you replace the token in `~/.ansible.cfg`.** Once the old token is revoked or expires, scheduled runs fail with HTTP 400 from Red Hat SSO |
 | `QUAY_USERNAME` | Quay.io username | The account changes |
 | `QUAY_PASSWORD` | Quay.io password or robot account token | The password changes |
 
