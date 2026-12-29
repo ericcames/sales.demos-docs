@@ -31,7 +31,7 @@ flowchart TB
 
     subgraph OUT["Publish"]
         SCAN --> DJ["data.json"]
-        QC --> CD1["quay.io/…/rhel9-cis-l1-golden<br/><i>public</i>"]
+        QC --> CD1["quay.io/…/rhel9-cis-l1-golden<br/>quay.io/…/rhel10-cis-l1-golden<br/><i>public</i>"]
         VCD -->|"gates the label"| CD2["quay.io/…/win2k22-cis-l1-golden<br/><i>private</i>"]
         ABI --> USB["local ISO → USB<br/><i>never published</i>"]
     end
@@ -106,7 +106,7 @@ form:
 | Label | Example | Purpose |
 |---|---|---|
 | `com.redhat.cis.pipeline` | `image-builder-pipeline` | Provenance |
-| `com.redhat.cis.os` | `rhel9`, `windows-2022` | OS identifier |
+| `com.redhat.cis.os` | `rhel9`, `rhel10`, `windows-2022` | OS identifier |
 | `com.redhat.cis.level` | `L1`, or `none` | CIS benchmark level |
 | `com.redhat.cis.compose-id` | Image Builder compose UUID | Traceability (RHEL only) |
 | `org.opencontainers.image.created` | ISO 8601 | Build date |

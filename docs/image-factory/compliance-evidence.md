@@ -54,6 +54,14 @@ and both are visible.
 The five remaining failures, their severities and their written rationale are in
 [RHEL 9](rhel9.md#the-five-failures-are-documented-not-hidden).
 
+## RHEL 10 — the same scanner, on the image itself
+
+There is no RHEL 10 AMI, so the containerDisk was booted and scanned directly.
+Tag `20261228-2126` scored **97.95** (287 pass, 6 fail) on the same formula. That scan
+was run by hand on that one tag: the monthly rebuild does not scan what it
+publishes. The failures and their reasons are in
+[RHEL 10](rhel10.md#what-was-measured).
+
 ## Windows 2022 — read off the disk, by something that refuses to guess
 
 OpenSCAP ships no Windows agent, so there is no score to quote. The evidence is
@@ -126,8 +134,8 @@ that is merely present can be silently wrong.
 
 Volunteered, because they come up:
 
-**The factory does not scan the containerDisk lineage.** The RHEL
-containerDisk inherits the same CIS profile and packages as the scanned AMI,
+**The factory does not scan the containerDisks it publishes each month.** The
+RHEL 9 containerDisk inherits the same CIS profile and packages as the scanned AMI,
 applied by Image Builder at compose time, but the factory runs no separate
 OpenSCAP pass on it and has no gate. The 98.07 belongs to the AMI lineage. Say
 so. The consumer fills part of the gap: the demo scans every clone it boots, so
@@ -148,5 +156,6 @@ environment runs another. Quote which layer you mean.
 ## Related
 
 - [RHEL 9](rhel9.md) — the scanner path in detail
+- [RHEL 10](rhel10.md) — scanned as a containerDisk
 - [Windows](windows.md) — the offline verification path, and the four controls that had to be disabled
 - [SNO installer](sno-kit.md) — where the honest number is 186 of 188

@@ -8,9 +8,9 @@ see the producer repo's `dev-workflow` skill.
 
 ## The scheduled rebuild
 
-The RHEL 9 CIS L1 containerDisk rebuilds **automatically on the 1st of every
+The RHEL 9 and RHEL 10 CIS L1 containerDisks rebuild **automatically on the 1st of every
 month at 06:00 UTC**, via `.github/workflows/containerdisk-rebuild.yml`. This is
-what keeps it current with RHEL errata and CIS benchmark updates without anyone
+what keeps them current with RHEL errata and CIS benchmark updates without anyone
 remembering.
 
 To trigger an ad-hoc rebuild:
@@ -18,7 +18,7 @@ To trigger an ad-hoc rebuild:
 === "CLI"
 
     ```bash
-    gh workflow run "Rebuild RHEL 9 CIS containerDisk"
+    gh workflow run containerdisk-rebuild.yml
 
     # check status
     gh run list --workflow=containerdisk-rebuild.yml --limit 5
@@ -29,8 +29,10 @@ To trigger an ad-hoc rebuild:
 
 === "GitHub UI"
 
-    Actions tab → **Rebuild RHEL 9 CIS containerDisk** → Run workflow → select
+    Actions tab → **Rebuild RHEL CIS containerDisks** → Run workflow → select
     `main` → Run workflow.
+
+Both versions build side by side, and one failing does not stop the other.
 
 **Expected duration: 20–35 minutes** — Image Builder compose 15–25 min, qcow2
 download 2–5 min, `podman build` and push 3–5 min.
@@ -90,6 +92,7 @@ hardening level the disk does not have — see
 | Image | Visibility | Why |
 |---|---|---|
 | `rhel9-cis-l1-golden` | **Public** | Freely redistributable; consumers pull it with no pull secret |
+| `rhel10-cis-l1-golden` | **Public** | The same |
 | `win2k22-cis-l1-golden` | **Private** | Microsoft licensing prohibits public redistribution of Windows media |
 
 The private repository is entitled through an Unlimited Repositories

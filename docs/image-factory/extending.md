@@ -10,7 +10,7 @@ which is which, including where a variable change turns into a code change.
 
 Any image in this factory is a point in **OS × benchmark × target**:
 
-- **OS** — RHEL 9 today, RHEL 8/10 planned, Windows Server 2022, and the
+- **OS** — RHEL 9 and RHEL 10 today, RHEL 8 planned, Windows Server 2022, and the
   Ubuntu/Rocky/Amazon Linux family on the roadmap
 - **Benchmark** — CIS Level 1 today; CIS L2 and STIG are sibling profiles
 - **Target** — an AWS AMI, an OpenShift Virtualization containerDisk, or a
@@ -21,7 +21,7 @@ Any image in this factory is a point in **OS × benchmark × target**:
 | Axis | Where it is set today | Adding one is |
 |---|---|---|
 | **OS** — RHEL, AMI path | A `platform_config` dict in `build_cis_image.yml`, selected by the `TARGET_PLATFORM` env var and asserted against the dict's keys | **A variable change** — add a dict entry |
-| **OS** — containerDisk path | **Hardcoded.** `distribution: "rhel-9"`, the output directory and the default Quay repo are literals in `build_cis_containerdisk.yml` | **A code change.** This is the real gap |
+| **OS** — RHEL, containerDisk path | `rhel_major` in `build_cis_containerdisk.yml`: `9` or `10`. The repository, output directory and label follow from it | **A dict entry** in `image_customizations`, for the packages and services that version needs |
 | **OS** — Windows | `roles/requirements.yml` pins the `windows_2022_cis` role; the build is a single large playbook | **A code change** — a new role and a new branch |
 | **Benchmark** — RHEL | `cis_profile: xccdf_org.ssgproject.content_profile_cis_server_l1`, a play variable in both build playbooks | **One string.** L2 and STIG are sibling profile IDs — but not yet exposed as a knob |
 | **Benchmark** — Windows | `playbooks/vars/cis_profile.yml` sets `win22cis_l1_ms_gpo: true`, with the L2, domain-controller and user variants present and `false` | **A flag flip**, plus a fresh exception review |
@@ -42,19 +42,16 @@ close. What is *not* close is the exempt list: exemptions are specific to an OS,
 a benchmark and a target, and a new combination needs its own curated set with
 written reasons. That is analyst work, not plumbing.
 
-**The OS axis is the one that is blocked**, and on something small: the
-containerDisk playbook hardcoded what the AMI playbook parameterised. The AMI
-path can already take RHEL 8 by adding a dict entry; the containerDisk path
-cannot, because the distribution, the output path and the destination repository
-are literals. **Fixing that is the highest-leverage change in the factory**, and
-it unblocks every RHEL-family OS for the target the demos actually use.
+**The OS axis is a small entry for RHEL and real work for anything else.**
+[RHEL 10](rhel10.md) was added to the containerDisk playbook as one variable and
+a short list of packages and services. What took the time was reading its scan:
+a new benchmark brings new rules, and each failure needs a fix or a reason.
 
 !!! tip "If you are asked this in a meeting"
     "Adding VMware or Azure is a configuration change. Adding CIS L2 is a
-    profile string plus an exemption review. Adding RHEL 8 is a configuration
-    change for AWS and a small refactor for OpenShift Virtualization — we
-    parameterised one path and not the other, and we know exactly which line it
-    is." That answer is more convincing than a claim of total generality, and it
+    profile string plus an exemption review. Adding a RHEL version is a
+    configuration change plus reading its scan. We did it for RHEL 10." That
+    answer is more convincing than a claim of total generality, and it
     is true.
 
 ## Adding a new OS
@@ -64,10 +61,11 @@ Image Builder distribution, image type and architecture, then run with
 `TARGET_PLATFORM` set to it. Curate an exempt list for it; do not inherit
 RHEL 9's.
 
-**A RHEL-family OS, containerDisk target** — first parameterise
-`build_cis_containerdisk.yml`, which currently hardcodes three things. The
-cleanest shape mirrors the AMI playbook: the same `platform_config` dict, with
-the Quay repository and output directory derived from the selected entry.
+**A RHEL version, containerDisk target** — add an entry to
+`image_customizations` in `build_cis_containerdisk.yml`, allow the version in
+the check at the top, and run with `-e rhel_major=<n>`. Then boot the result and
+scan it before publishing the repository. Add it to the matrix in
+`containerdisk-rebuild.yml` for the monthly rebuild.
 
 **A non-RHEL Linux** (Ubuntu, Rocky, Amazon Linux) — Image Builder does not
 build these, so the compose stage has no equivalent. It needs a different build
@@ -119,11 +117,11 @@ Not a roadmap — the things a reader would otherwise discover the hard way.
 
 | Gap | Impact |
 |---|---|
-| `build_cis_containerdisk.yml` is RHEL-9-only in code | Blocks the OS axis for the target the demos actually use |
+| RHEL 10 is a containerDisk only | No AMI and no policy data, and `sales.demos` does not use it yet |
 | The CIS profile is not exposed as a variable on the RHEL path | L2 is a one-line edit rather than a parameter |
-| **Windows has no scheduled rebuild** | The RHEL image refreshes monthly; the Windows image only moves when someone runs it. Windows security updates land on a monthly cadence too |
+| **Windows has no scheduled rebuild** | The RHEL images refresh monthly; the Windows image only moves when someone runs it. Windows security updates land on a monthly cadence too |
 | One Windows SKU | Standard/GUI only. Datacenter and Core are not built, though the WIM parser that would select them already exists |
-| The containerDisk lineage is not independently scanned | Its compliance is inherited from the profile, not measured. See [Compliance evidence](compliance-evidence.md) |
+| The monthly containerDisk rebuilds are not scanned | A new tag's compliance comes from the profile until someone scans it. See [Compliance evidence](compliance-evidence.md) |
 
 ## Related
 

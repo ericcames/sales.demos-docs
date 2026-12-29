@@ -116,7 +116,7 @@ with nobody remembering to do it. It is also the **only** scheduled build in the
 repo — see [Extending it](extending.md) for why, and what that means for Windows.
 
 ```bash
-gh workflow run "Rebuild RHEL 9 CIS containerDisk"
+gh workflow run containerdisk-rebuild.yml
 gh run list --workflow=containerdisk-rebuild.yml --limit 5
 ```
 
@@ -165,6 +165,6 @@ consume it directly.
 
 ## Where it goes next
 
-RHEL 8, RHEL 10 and CIS L2 are all roadmap items, and the AMI path is genuinely
-parameterised for the first of them — but the containerDisk path is not.
-[Extending it](extending.md) names exactly which line blocks which.
+[RHEL 10](rhel10.md) is published as a containerDisk, built by the same
+playbook. RHEL 8, a RHEL 10 AMI and CIS L2 are still roadmap items.
+[Extending it](extending.md) says what each one takes.
