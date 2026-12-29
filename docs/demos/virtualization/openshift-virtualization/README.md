@@ -1,31 +1,32 @@
 # Demo: OpenShift Virtualization
 
-**Start here.** A customer-facing demo showing a RHEL 9 virtual machine
-provisioned by Terraform onto OpenShift Virtualization, registered, configured,
-patched and published — one button, about nine minutes, and torn down on a
-schedule that night.
+**Start here.** A customer-facing demo showing a Linux or Windows virtual machine
+built by Terraform on OpenShift Virtualization, then patched, configured, checked
+and published — one button, and torn down on a schedule that night. RHEL 9 takes
+about nine minutes, and Windows Server 2022 takes 12 to 28.
 
 | | |
 |---|---|
 | **Length** | 30 minutes (25 + 5 for questions) |
-| **Audience** | Linux and platform sysadmins who want to run their estate with AAP |
+| **Audience** | Linux and Windows administrators, and platform teams, who want to run their estate with AAP |
 | **Reader** | The Ansible pre-sales engineer presenting it |
-| **Needs a live environment?** | **No** — every artifact is committed |
-| **Status** | Ready to present |
+| **Needs a live environment?** | **Linux: no** — every artifact is committed. **Windows: yes**, until its screenshots are captured |
+| **Status** | Linux: ready to present. Windows: **Draft**, not rehearsed yet |
 
 ---
 
-## The four documents
+## The documents
 
 | File | Read it when |
 |---|---|
-| [`run-sheet.md`](run-sheet.md) | **While presenting.** Minute markers, what is on screen, exact commands, recovery moves |
+| [`run-sheet.md`](run-sheet.md) | **While presenting to Linux administrators.** Minute markers, what is on screen, exact commands, recovery moves |
+| [`run-sheet-windows.md`](run-sheet-windows.md) | **While presenting to Windows administrators.** Planned around the longer build, with a live compliance break and fix |
 | [`talk-track.md`](talk-track.md) | **While rehearsing.** The narrative and the actual words, beat by beat, with the rendered assets embedded |
 | [`architecture.md`](architecture.md) | **When asked "how does that work".** The workflow graph, the object inventory, the timing table |
 | [`objections.md`](objections.md) | **Before you go in.** What this audience asks, answered from the code — including the honest "no" answers |
 
-Present from the run sheet. Rehearse from the talk track. The other two are
-reference.
+Present from the run sheet for your audience. Rehearse from the talk track, which
+follows the Linux build. The rest is reference.
 
 ---
 
@@ -49,6 +50,10 @@ a workflow in Ansible Automation Platform does the rest:
    machine is genuinely reachable rather than that the tasks ran. What lands on
    the Facts tab is in
    [Facts and drift](../../../reference/facts-and-drift.md).
+
+**On Windows, step 2 is Patch instead of Register.** The image has nothing to
+register, so it goes straight to Windows Update. The other four steps are the same,
+with IIS as the web server.
 
 That night, a scheduled teardown destroys the VM and deregisters it — while
 deliberately preserving the expensive things.
@@ -179,10 +184,10 @@ Two things, in order:
 
 ```bash
 /sales-demos-verify-env   # proves the environment is warm — builds and times a real VM
-/sales-demos-provision    # or launch "Linux Day 1 - 0 Workflow" in AAP
+/sales-demos-provision    # or launch "Linux Day 1 - 0 Workflow" or "Windows Day 1 - 0 Workflow" in AAP
 ```
 
-Then read [Running it live](run-sheet.md#running-it-live) in the run sheet — it
+For Linux, then read [Running it live](run-sheet.md#running-it-live) in the run sheet — it
 changes three beats and nothing else, and it tells you when to cut back to the
 screenshot rather than debug with an audience.
 

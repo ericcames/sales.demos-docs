@@ -145,7 +145,8 @@ nav:
       - Overview: demos/virtualization/README.md
       - OpenShift Virtualization:
           - Overview: demos/virtualization/openshift-virtualization/README.md
-          - Run Sheet: demos/virtualization/openshift-virtualization/run-sheet.md
+          - Run Sheet (Linux): demos/virtualization/openshift-virtualization/run-sheet.md
+          - Run Sheet (Windows): demos/virtualization/openshift-virtualization/run-sheet-windows.md
           - Talk Track: demos/virtualization/openshift-virtualization/talk-track.md
           - Architecture: demos/virtualization/openshift-virtualization/architecture.md
           - Objections: demos/virtualization/openshift-virtualization/objections.md

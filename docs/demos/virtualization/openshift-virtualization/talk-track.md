@@ -1,6 +1,8 @@
 # Talk track — OpenShift Virtualization
 
-**Rehearse from this. Present from [`run-sheet.md`](run-sheet.md).**
+**Rehearse from this. Present from [`run-sheet.md`](run-sheet.md)**, or from
+[`run-sheet-windows.md`](run-sheet-windows.md) for Windows administrators. The beats
+below follow the Linux build; the argument is the same for both.
 
 This is the narrative layer: what to say, why each beat is in the deck, and how
 to get from one to the next. Text in blockquotes is meant to be said more or
@@ -17,7 +19,7 @@ works with no cluster.
 **You are the pre-sales engineer.** Every document in this folder is written to
 you.
 
-**They are a sysadmin** — Linux or platform, ten years in, currently running
+**They are a sysadmin** — Linux, Windows or platform, ten years in, currently running
 VMware or a mixed estate, and they have automated things before. Probably with
 shell scripts, possibly with Ansible already, and they have been burned by an
 automation someone else wrote and left.
