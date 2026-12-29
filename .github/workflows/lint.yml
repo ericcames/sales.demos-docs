@@ -19,7 +19,21 @@ jobs:
           python-version: "3.x"
       - run: pip install -r requirements.txt
       - name: Build site
-        run: mkdocs build
+        run: mkdocs build --strict
+
+  # Internal links only. The external check hits about 200 URLs, and a gate that
+  # fails because another site had a bad minute gets ignored (#114). Run that one
+  # by hand with /docs-check.
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install -r requirements.txt
+      - name: Internal links resolve on the built site
+        run: python3 utilities/check-links.py
 
   secret-guard:
     runs-on: ubuntu-latest

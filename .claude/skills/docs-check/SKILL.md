@@ -1,13 +1,13 @@
 ---
 name: docs-check
-description: "Run site quality checks that CI does not — strict mkdocs build, links resolved against the published site, dead external URLs, and the Python-Markdown heading trap. TRIGGER when: the user asks to check, lint, or validate the docs site, wants to find broken links, asks why a page TOC is wrong, or is about to push a docs change and wants a pre-merge check. SKIP: if the user wants to build and serve the site locally for reading — just run mkdocs serve."
+description: "Run the full site quality check — strict mkdocs build, links resolved against the published site, dead external URLs, and the Python-Markdown heading trap. TRIGGER when: the user asks to check, lint, or validate the docs site, wants to find broken links, asks why a page TOC is wrong, or is about to push a docs change and wants a pre-merge check. SKIP: if the user wants to build and serve the site locally for reading — just run mkdocs serve."
 ---
 
 # docs-check
 
-Run four site quality checks that CI currently does not enforce. CI runs
-`mkdocs build` without `--strict` and checks no links. This skill fills
-that gap.
+Run four site quality checks. CI enforces the first two on every PR: the strict
+build and internal links. Dead external URLs and the heading trap are checked
+only here.
 
 Takes about **30 seconds** for a full run.
 
