@@ -95,7 +95,7 @@ be adapted, but it has not been done.
 
 For the AAP side, the credentials story is the same as the OCP Virt demo:
 vault-encrypted `secrets.yml`, local only, never tracked. See
-[OCP Virt objections](../openshift-virtualization/objections.md) for that answer.
+[OCP Virt objections](../virtualization/openshift-virtualization/objections.md) for that answer.
 
 ---
 

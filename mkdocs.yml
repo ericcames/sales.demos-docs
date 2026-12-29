@@ -37,6 +37,20 @@ theme:
 
 plugins:
   - search
+  # Pages that moved in #184. Run sheets are bookmarked, so old addresses must work.
+  - redirects:
+      redirect_maps:
+        demos/openshift-virtualization/README.md: demos/virtualization/openshift-virtualization/README.md
+        demos/openshift-virtualization/run-sheet.md: demos/virtualization/openshift-virtualization/run-sheet.md
+        demos/openshift-virtualization/talk-track.md: demos/virtualization/openshift-virtualization/talk-track.md
+        demos/openshift-virtualization/architecture.md: demos/virtualization/openshift-virtualization/architecture.md
+        demos/openshift-virtualization/objections.md: demos/virtualization/openshift-virtualization/objections.md
+        demos/openshift-virtualization/timings.md: demos/virtualization/openshift-virtualization/timings.md
+        demos/terraform/README.md: demos/virtualization/terraform/README.md
+        demos/terraform/run-sheet.md: demos/virtualization/terraform/run-sheet.md
+        demos/terraform/talk-track.md: demos/virtualization/terraform/talk-track.md
+        demos/terraform/architecture.md: demos/virtualization/terraform/architecture.md
+        demos/terraform/objections.md: demos/virtualization/terraform/objections.md
 
 markdown_extensions:
   - tables
@@ -64,13 +78,6 @@ nav:
   - Home: index.md
   - Demos:
       - Overview: demos/README.md
-      - OpenShift Virtualization:
-          - Overview: demos/openshift-virtualization/README.md
-          - Run Sheet: demos/openshift-virtualization/run-sheet.md
-          - Talk Track: demos/openshift-virtualization/talk-track.md
-          - Architecture: demos/openshift-virtualization/architecture.md
-          - Objections: demos/openshift-virtualization/objections.md
-          - Timings: demos/openshift-virtualization/timings.md
       - Private Automation Hub:
           - Overview: demos/private-automation-hub/README.md
           - Run Sheet: demos/private-automation-hub/run-sheet.md
@@ -134,13 +141,23 @@ nav:
               - Usage and Cost: demos/observability/grafana/usage-and-cost.md
               - Rebuild from Zero: demos/observability/grafana/rebuild.md
               - Objections: demos/observability/grafana/objections.md
-  - Terraform:
-      - Overview: demos/terraform/README.md
-      - Run Sheet: demos/terraform/run-sheet.md
-      - Talk Track: demos/terraform/talk-track.md
-      - Architecture: demos/terraform/architecture.md
-      - Objections: demos/terraform/objections.md
+  - Virtualization and Cloud:
+      - Overview: demos/virtualization/README.md
+      - OpenShift Virtualization:
+          - Overview: demos/virtualization/openshift-virtualization/README.md
+          - Run Sheet: demos/virtualization/openshift-virtualization/run-sheet.md
+          - Talk Track: demos/virtualization/openshift-virtualization/talk-track.md
+          - Architecture: demos/virtualization/openshift-virtualization/architecture.md
+          - Objections: demos/virtualization/openshift-virtualization/objections.md
+          - Timings: demos/virtualization/openshift-virtualization/timings.md
+      - Terraform and Ansible:
+          - Overview: demos/virtualization/terraform/README.md
+          - Run Sheet: demos/virtualization/terraform/run-sheet.md
+          - Talk Track: demos/virtualization/terraform/talk-track.md
+          - Architecture: demos/virtualization/terraform/architecture.md
+          - Objections: demos/virtualization/terraform/objections.md
   - Network:
+      - Overview: demos/network/README.md
       - F5 Load Balancer:
           - Overview: demos/network/f5/README.md
           - Run Sheet: demos/network/f5/run-sheet.md

@@ -4,7 +4,7 @@ Reference for the presenter: what exists, what builds what, and how long each
 part takes.
 
 This describes the demo as it is *shown*. For **why** it is built this way, read
-the [`ocpvirt-demo-plan`](../../plan/ocpvirt-demo-plan.md) and the comments at
+the [`ocpvirt-demo-plan`](../../../plan/ocpvirt-demo-plan.md) and the comments at
 the top of each `backend.tf`. Those comments are unusually thorough.
 
 Links are pinned to commit `8f6b405` of `ericcames/sales.demos`.
@@ -94,7 +94,7 @@ Source:
 |---|---|---|
 | **Creates** | KubeVirt `VirtualMachine`, headless Service, web Route, Cockpit Route (Linux) | Its own VPC, internet gateway, subnet, route table, security group, EC2 instance |
 | **Why its own network** | n/a | An RHDP AWS open environment has no default VPC. One VPC per state, so a teardown removes everything it made |
-| **Image** | CIS L1 golden images from [the image factory](../../image-factory/README.md) | Red Hat RHEL 9 hourly (`Hourly2`) AMI; Amazon's Windows Server 2022. **Not** CIS hardened |
+| **Image** | CIS L1 golden images from [the image factory](../../../image-factory/README.md) | Red Hat RHEL 9 hourly (`Hourly2`) AMI; Amazon's Windows Server 2022. **Not** CIS hardened |
 | **Network exposure** | Inside the cluster; only Routes are exposed | Public address. Linux: SSH key-only, no password, Cockpit closed. Windows: WinRM only from AAP's address, RDP only from `rdp_from` |
 | **Providers** | `hashicorp/kubernetes` (`kubernetes_manifest`) | `hashicorp/aws` |
 | **State key** (`secret_suffix`) | `<env>-<os>-<role>` | `<env>-aws-<os>-<role>` |

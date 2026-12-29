@@ -14,7 +14,7 @@ as `5 Check`, which is what the template was called at the time; it is now
 `5 Check and Gather Facts` and does more, so those figures are not a current
 measurement of it. Renaming the rows would make each table claim a template that
 did not exist when the stopwatch ran. See
-[Facts and drift](../../reference/facts-and-drift.md) for what the step does now.
+[Facts and drift](../../../reference/facts-and-drift.md) for what the step does now.
 
 ---
 
@@ -94,7 +94,7 @@ reach the guest at all. That wait is the floor of any Windows cold build.
 
 **Configure did not reboot.** Installing IIS took 88.1s and reported
 `reboot_required: False`, so the reboot task was skipped. The 12-minute reboot in
-the [performance budget](../../plan/ocpvirt-demo-plan.md) did not recur.
+the [performance budget](../../../plan/ocpvirt-demo-plan.md) did not recur.
 
 The compliance scan returned **28 of 28** controls compliant.
 

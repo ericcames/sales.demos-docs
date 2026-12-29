@@ -99,9 +99,9 @@ you can.
 
 - [OpenShift Virtualization](../openshift-virtualization/README.md): the full
   demo this Provision step belongs to
-- [Drift Remediation: OpenShift or AWS](../drift-remediation/architecture.md#openshift-or-aws):
+- [Drift Remediation: OpenShift or AWS](../../drift-remediation/architecture.md#openshift-or-aws):
   the same servers used in another demo
-- [Execution Environment](../../reference/execution-environment.md): why a
+- [Execution Environment](../../../reference/execution-environment.md): why a
   custom EE exists at all (it carries the terraform binary)
-- [`ocpvirt-demo-plan`](../../plan/ocpvirt-demo-plan.md): why the automation is
+- [`ocpvirt-demo-plan`](../../../plan/ocpvirt-demo-plan.md): why the automation is
   built this way

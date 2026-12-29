@@ -747,7 +747,7 @@ Do not re-open it without new information about the sysprep floor.
 > sysprep wait plus the scan alone is 6 minutes. What changed is the expectation:
 > ~15m 40s was a projection, and one measured cold build has now come in under
 > it. Measured cold builds span 12–28 minutes. Every run is in
-> [`timings.md`](../demos/openshift-virtualization/timings.md).
+> [`timings.md`](../demos/virtualization/openshift-virtualization/timings.md).
 
 ### What each proposed change is actually worth
 

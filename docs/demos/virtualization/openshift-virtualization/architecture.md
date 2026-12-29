@@ -5,7 +5,7 @@ part takes. Use it to answer "how does that actually work" without guessing.
 
 This describes the demo as it is *shown*. For **why** it is built this way — the
 research, the constraints, the decisions and the ones that were reversed — read
-[`docs/plan/ocpvirt-demo-plan.md`](../../plan/ocpvirt-demo-plan.md).
+[`docs/plan/ocpvirt-demo-plan.md`](../../../plan/ocpvirt-demo-plan.md).
 
 ---
 
@@ -35,7 +35,7 @@ flowchart TD
 
 As the controller draws it, mid-run:
 
-![The workflow visualizer, provision in progress](../../images/aap-workflow-running.png)
+![The workflow visualizer, provision in progress](../../../images/aap-workflow-running.png)
 
 The diagram above is a simplification: the real graph is left to right and
 carries an explicit `Start` node, with each edge labelled `Run on success`.
@@ -61,7 +61,7 @@ run-it-by-hand path.
 
 ## The survey
 
-![The launch survey](../../images/aap-survey.png)
+![The launch survey](../../../images/aap-survey.png)
 
 | Question | Variable | Choices | Default |
 |---|---|---|---|
@@ -247,7 +247,7 @@ collections a laptop installs — so both entry points resolve identical code.
 
 ### One real workflow run, node by node
 
-![The controller's job list for a complete run](../../images/aap-job-timings.png)
+![The controller's job list for a complete run](../../../images/aap-job-timings.png)
 
 Measured, not estimated — this is workflow job 225, start to finish:
 
@@ -269,13 +269,13 @@ Use `Check and Gather Facts` at 5 seconds when someone asks whether the
 verification step is real: it logs in, curates the facts into AAP's database and
 publishes them to the guest, and that is all it needs to do. What it puts on the
 Facts tab, and what it will not tell you, is in
-[Facts and drift](../../reference/facts-and-drift.md).
+[Facts and drift](../../../reference/facts-and-drift.md).
 
 ### Everything else
 
 | Step | Time |
 |---|---|
-| Bare environment → demo-ready | ~70 min, [stage by stage](../../reference/new-environment.md#how-long-it-takes) |
+| Bare environment → demo-ready | ~70 min, [stage by stage](../../../reference/new-environment.md#how-long-it-takes) |
 | Install OpenShift Virtualization | ~4 min |
 | Readiness proof (`prepare_env.yml`) | ~2 min |
 | `terraform apply` returns | ~10 s |
@@ -323,7 +323,7 @@ build in `image.builder.pipeline` applies the `ansible-lockdown/Windows-2022-CIS
 role, then runs `sysprep /generalize /oobe /shutdown`. How that build works, the
 four CIS controls it has to disable to survive its own run, and the gate that
 decides whether the image may claim a compliance level, are all in
-[Image Factory → Windows](../../image-factory/windows.md).
+[Image Factory → Windows](../../../image-factory/windows.md).
 
 > **The hardening half of that sentence is demonstrable again, and this page
 > once stated the opposite.** It read that a clone scored 9 of 27 (33%) and that

@@ -62,7 +62,7 @@ For the customer who wants to do this themselves, rather than clone our repos.
 | [`objections.md`](objections.md) | **Before you go in.** What this audience asks, answered from what the kit really does |
 
 Build from the run sheet. Present the OCP Virt demo from its own
-[run sheet](../openshift-virtualization/run-sheet.md) once the environment is up.
+[run sheet](../virtualization/openshift-virtualization/run-sheet.md) once the environment is up.
 
 For how the installer ISO itself is produced — the Day 0 manifests, the CIS
 posture of stock RHCOS, and why the kit is not published to a registry — see
@@ -144,7 +144,7 @@ with exact commands.
 
 ## Related
 
-- [OpenShift Virtualization demo](../openshift-virtualization/README.md) — the
+- [OpenShift Virtualization demo](../virtualization/openshift-virtualization/README.md) — the
   demo you run once the environment is up
 - [`../../plan/ocpvirt-demo-plan.md`](../../plan/ocpvirt-demo-plan.md) — why the
   OCP Virt automation is built this way

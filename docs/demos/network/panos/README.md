@@ -78,5 +78,5 @@ leaves a record.
   network demo
 - [Drift Remediation](../../drift-remediation/README.md): the same idea on a Linux
   server, with AI proposing the fix
-- [Terraform and Ansible, together](../../terraform/README.md): how the servers get
+- [Terraform and Ansible, together](../../virtualization/terraform/README.md): how the servers get
   built

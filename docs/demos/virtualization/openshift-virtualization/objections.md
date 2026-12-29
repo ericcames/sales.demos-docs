@@ -41,7 +41,7 @@ conversation with its own tooling, and offer to bring the right person.
 
 Then offer the real next step: a multi-node environment where it can be shown.
 The single-node constraint is recorded in
-[`docs/plan/ocpvirt-demo-plan.md`](../../plan/ocpvirt-demo-plan.md) → Constraints.
+[`docs/plan/ocpvirt-demo-plan.md`](../../../plan/ocpvirt-demo-plan.md) → Constraints.
 
 ### The follow-up: "then why does it say `LiveMigratable=True`?"
 
