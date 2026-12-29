@@ -184,6 +184,7 @@ nav:
       - Operations: image-factory/operations.md
   - Reference:
       - Overview: reference/README.md
+      - Start Here: reference/start-here.md
       - First-Time Setup: reference/first-time-setup.md
       - Hub Token Keepalive: reference/hub-token-keepalive.md
       - Environments: reference/environments.md
