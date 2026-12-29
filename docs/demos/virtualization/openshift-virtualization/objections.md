@@ -119,12 +119,12 @@ they saw an audit, the next conversation is worse.
 This one deserves a careful, specific answer — it is the question that decides
 whether they trust the whole thing.
 
-> **"There's exactly one secrets file and it's encrypted with Ansible Vault. It
-> is committed — deliberately — because an encrypted file in git is easier to
-> keep in step across machines than a file everybody has a slightly different
-> copy of. The password isn't in the repo; it lives outside it on the operator's
-> machine. And at run time the platform supplies it through a Vault credential,
-> so the job can decrypt it and nobody has to have it on their laptop."**
+> **"Not in the repo. There's exactly one secrets file, it's encrypted with
+> Ansible Vault, and it stays on the operator's machine. Git ignores it. What the
+> repo does hold is an example file with the same shape and no real values, so
+> anyone can clone this and fill in their own. In the platform, credentials are
+> credential objects: a job gets them at run time, and the person who launches it
+> never sees them."**
 >
 > **"Anything that isn't a credential — hostnames, usernames, namespaces — is in
 > plaintext on purpose, so you can read the configuration without decrypting
@@ -136,9 +136,13 @@ readable is what lets the encrypted file hold credentials only.
 
 Worth adding, because it is a genuinely good design story:
 
-> **"There's a check in CI that fails the build if that file is ever committed
-> unencrypted. It's tracked rather than ignored, so the check is what protects
-> it — a `.gitignore` rule would just hide the file instead of verifying it."**
+> **"There's a check on every pull request that fails if that file is ever
+> committed, even by someone who forces it past the ignore rule."**
+
+Source:
+[`check-no-secrets.sh`](https://github.com/ericcames/sales.demos/blob/f6b4b791291365d547c1173489f391b69420d4ee/utilities/check-no-secrets.sh)
+and
+[why the file is not tracked](../../../reference/conventions-rationale.md#why-secretsyml-is-untracked-and-in-all).
 
 ---
 
