@@ -150,6 +150,8 @@ nav:
           - Architecture: demos/virtualization/openshift-virtualization/architecture.md
           - Objections: demos/virtualization/openshift-virtualization/objections.md
           - Timings: demos/virtualization/openshift-virtualization/timings.md
+      - AWS: demos/virtualization/aws.md
+      - Azure: demos/virtualization/azure.md
       - Terraform and Ansible:
           - Overview: demos/virtualization/terraform/README.md
           - Run Sheet: demos/virtualization/terraform/run-sheet.md

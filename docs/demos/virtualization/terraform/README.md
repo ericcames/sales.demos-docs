@@ -1,9 +1,9 @@
 # Demo: Terraform and Ansible, together
 
-**Start here.** A customer picks "OpenShift" or "AWS" from a dropdown in AAP and
+**Start here.** A customer picks OpenShift, AWS or Azure from a list in AAP and
 watches one workflow build a server with Terraform, then register, configure,
-scan and verify it with Ansible. The same button builds the same machine on
-either platform. On AWS the whole thing takes about ten minutes.
+scan and verify it with Ansible. The same button builds the same size
+of machine on each platform. On AWS or Azure the whole thing takes about ten minutes.
 
 | | |
 |---|---|
@@ -11,7 +11,7 @@ either platform. On AWS the whole thing takes about ten minutes.
 | **Audience** | Platform engineers, cloud and infrastructure teams who already use Terraform, and the automation leads who have to make Terraform and Ansible teams work together |
 | **Reader** | The Ansible pre-sales engineer presenting it |
 | **Needs a live environment?** | **Best live**, with an RHDP order that includes an AWS environment. Every beat also works from the code and the timing tables below |
-| **Status** | **Draft** ([#142](https://github.com/ericcames/sales.demos-docs/issues/142)). The automation runs end to end on sandbox on both platforms, measured 2026-12-22/23. The spoken track has not been rehearsed |
+| **Status** | **Draft** ([#142](https://github.com/ericcames/sales.demos-docs/issues/142)). The automation runs end to end on sandbox on all three platforms, measured 2026-12-22 to 2026-12-26. The spoken track has not been rehearsed |
 
 ---
 
@@ -36,8 +36,8 @@ reference.
    (`web` / `db` / `app`) and how many.
 2. The first node, **`Linux Day 1 - 1 Provision`**, runs `terraform apply`
    inside AAP's execution environment. On OpenShift it creates a KubeVirt VM; on
-   AWS it creates a VPC, a security group and an EC2 instance. It takes about a
-   minute on either.
+   AWS it creates a VPC, a security group and an EC2 instance; on Azure, a
+   network, a security group and a VM. It takes about a minute, or two on Azure.
 3. The same job reads Terraform's outputs and adds the new server to an AAP
    inventory. Terraform never has to know Ansible exists.
 4. The rest of the workflow is ordinary Ansible: register, configure the web
@@ -63,7 +63,8 @@ Everything a live run would show is backed by something you can open:
 - **The modules are public.**
   [`terraform/ocpvirt`](https://github.com/ericcames/sales.demos/tree/main/terraform/ocpvirt)
   and [`terraform/aws`](https://github.com/ericcames/sales.demos/tree/main/terraform/aws).
-  The two `tiers.yaml` files fit on one screen side by side.
+  [`terraform/azure`](https://github.com/ericcames/sales.demos/tree/main/terraform/azure)
+  is the third. The `tiers.yaml` files fit on one screen side by side.
 - **The AAP objects are code.** The Provision template, its survey and the
   workflow are in
   [`controller_templates.yml`](https://github.com/ericcames/sales.demos/blob/main/inventory/group_vars/aap/controller_templates.yml)
@@ -97,6 +98,8 @@ you can.
 
 ## Related
 
+- [AWS](../aws.md) and [Azure](../azure.md): what each one needs, signing in, and
+  teardown
 - [OpenShift Virtualization](../openshift-virtualization/README.md): the full
   demo this Provision step belongs to
 - [Drift Remediation: OpenShift or AWS](../../drift-remediation/architecture.md#openshift-or-aws):

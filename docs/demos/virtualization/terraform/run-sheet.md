@@ -8,7 +8,7 @@ that, present from this.
 |---|---|
 | **Length** | 20 minutes (15 + 5 for questions) |
 | **Audience** | Platform and cloud engineers who use Terraform; automation leads |
-| **Needs an environment?** | Best live: a set-up environment whose RHDP order includes AWS. Works from the code if not |
+| **Needs an environment?** | Best live: a set-up environment whose RHDP order includes AWS or Azure. Works from the code if not |
 | **Assets** | The AAP UI, the OpenShift console, and two GitHub tabs |
 
 ---
@@ -18,7 +18,8 @@ that, present from this.
 **The day before:** launch `Linux Day 1 - 0 Workflow` with only `aws` picked and
 let it finish. Its Provision job should end in about a minute. Then tear it
 down (`Linux Day 1 - Teardown`, `hypervisor=aws`). If this fails, present
-OpenShift-only and mention AWS from the code.
+OpenShift-only and mention AWS from the code. Azure works the same way with
+`azure`, but its Provision step takes about two minutes.
 
 **Tabs, in order:**
 
@@ -40,7 +41,7 @@ OpenShift-only and mention AWS from the code.
 | 0–3 | The wrong question | Template list |
 | 3–8 | Terraform inside AAP | Survey, then the Provision job log (AWS) |
 | 8–11 | Better together | Workflow graph |
-| 11–14 | One catalog, two clouds | Second launch (`ocpvirt`), the two `tiers.yaml` |
+| 11–14 | One catalog, any platform | Second launch (`ocpvirt`), the two `tiers.yaml` |
 | 14–16 | State with no extra infra | `sales-demos-tfstate` Secrets and Leases |
 | 16–18 | The honest bits | Nothing. Look at them |
 | 18–20 | Close | One question |
@@ -94,7 +95,7 @@ Point at the Provision node, then the four after it.
 
 ---
 
-## 11–14 · One catalog, two clouds
+## 11–14 · One catalog, any platform
 
 Relaunch the workflow with only **`ocpvirt`** picked, same other answers. (Or pick
 both in the first launch and open the second Provision job here.)
@@ -102,11 +103,12 @@ both in the first launch and open the second Provision job here.)
 Switch to the two `tiers.yaml` tabs:
 
 > **"'Large' is four CPUs and sixteen gig on both. Same names too: `web-lnx-1`
-> on both platforms."**
+> on both platforms. Azure is the third choice on that list, and it works the same
+> way."**
 
 Say the caveat yourself:
 
-> **"Two modules, not one. What's shared is the contract."**
+> **"One module per platform, not one for all. What's shared is the contract."**
 
 ---
 
@@ -133,11 +135,11 @@ the Windows admin password.
 
 Say all three:
 
-1. AWS state lives in the cluster. Lose the cluster first and you clean AWS up
+1. AWS and Azure state lives in the cluster. Lose the cluster first and you clean them up
    by hand (everything is tagged).
 2. AAP runs the Terraform CLI. It does not use Terraform Cloud workspaces or
    policy.
-3. AWS images are stock, not the hardened golden images.
+3. AWS and Azure images are stock, not the hardened golden images.
 
 ---
 
@@ -161,7 +163,7 @@ Say all three:
 |---|---|
 | Terraform inside AAP | Real Provision job log, about a minute |
 | Better together | Real workflow graph; leave it running |
-| One catalog, two clouds | A second launch on `ocpvirt`. Its Provision step overlaps beat 5, which is when the Lease has a holder |
+| One catalog, any platform | A second launch on `ocpvirt`. Its Provision step overlaps beat 5, which is when the Lease has a holder |
 | State | Real Secrets and Leases |
 
 The whole AWS workflow takes about 9½ minutes and the OpenShift one about 13,
@@ -183,8 +185,8 @@ front of them. Cut to the code tabs and carry on.
 ### After the meeting
 
 **Tear down AWS:** `Linux Day 1 - Teardown` with `hypervisor=aws` and the same
-`vm_role`. It costs money until it is gone, and the nightly AWS sweep is not yet
-proven ([architecture.md](architecture.md#what-does-not-work-yet)).
+`vm_role`. It costs money until it is gone. The nightly sweep is a backstop, not the
+plan. See [Tear it down](../aws.md#tear-it-down).
 
 ---
 

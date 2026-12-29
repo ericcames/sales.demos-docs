@@ -121,18 +121,18 @@ Source:
 
 **No, and say so first.**
 
-> **"No, it's two modules, one per platform. What they share is the contract:
+> **"No, it's one module per platform. What they share is the contract:
 > the same three sizes, the same naming scheme, the same outputs. That's what
-> lets one survey and one Ansible workflow sit in front of both."**
+> lets one survey and one Ansible workflow sit in front of all three."**
 
 ---
 
-## "Are the AWS servers hardened like the OpenShift ones?"
+## "Are the AWS and Azure servers hardened like the OpenShift ones?"
 
 **No.**
 
 > **"Not yet. On OpenShift we boot CIS L1 golden images from our own image
-> factory. On AWS we use Red Hat's and Microsoft's stock images. Same size and
+> factory. On AWS and Azure we use the vendors' stock images. Same size and
 > name, but not the same baseline. We picked the AWS region Red Hat's Image
 > Builder publishes to, so a hardened AMI could be launched without copying
 > it. That's the plan, and it isn't done."**
@@ -155,9 +155,9 @@ Do not give a date.
 
 > **"On OpenShift, nothing extra: the VMs use cluster capacity you already have,
 > and a memory budget is checked before anything is built. On AWS, a large
-> server is a `t3.xlarge` plus a small disk, billed while it exists. Teardown is
-> one job template, and there's a nightly sweep. That sweep hasn't yet been
-> seen removing a real instance, so tear down by hand after a demo."**
+> server is a `t3.xlarge` plus a small disk; on Azure, a `Standard_B4ms`. Both are
+> billed while they exist. Teardown is one job template, and a nightly sweep
+> catches anything left behind."**
 
 ---
 
@@ -193,5 +193,5 @@ Do not give a date.
 - "Ansible replaces Terraform." It doesn't, and the room will stop listening.
 - "AWS is faster." The end-to-end gap comes from steps after Terraform. See
   [the timing table](architecture.md#timing).
-- "It's multi-cloud." It's two modules behind one contract.
-- Any date for hardened AWS images or a Terraform Cloud integration.
+- "It's one multi-cloud module." It's a module per platform behind one contract.
+- Any date for hardened AWS or Azure images or a Terraform Cloud integration.
