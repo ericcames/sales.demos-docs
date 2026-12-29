@@ -14,7 +14,7 @@ readers, different lifecycles.
 
 | Use case | Audience | Length | Status |
 |---|---|---|---|
-| [OpenShift Virtualization](virtualization/openshift-virtualization/README.md) | Linux / platform sysadmins | 30 min | **Ready** |
+| [OpenShift Virtualization](virtualization/openshift-virtualization/README.md) | Linux and Windows administrators, platform teams | 30 min | Linux: **Ready**. Windows: **Draft** ([#192](https://github.com/ericcames/sales.demos-docs/issues/192)) |
 | [Private Automation Hub — ClickOps vs. configuration-as-code](private-automation-hub/README.md) | Sysadmins and automation leads | 30 min | **Draft** ([#68](https://github.com/ericcames/sales.demos/issues/68)) |
 | [MCP Servers — Agentic Automation with Governance](mcp-servers/README.md) | Platform engineers and automation leads | 20 min | **Draft** ([#153](https://github.com/ericcames/sales.demos/issues/153)) |
 | [Automation Orchestrator](automation-orchestrator/README.md) | Platform engineers and automation leads | 20 min | **Ready** |

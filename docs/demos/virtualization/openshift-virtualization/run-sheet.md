@@ -2,12 +2,13 @@
 
 **This is the page you hold while presenting.** Thirty minutes, no cluster
 required. The narrative behind each beat, with the actual words, is in
-[`talk-track.md`](talk-track.md) — rehearse from that, present from this.
+[`talk-track.md`](talk-track.md) — rehearse from that, present from this. **Windows administrators in the room?** Use
+the [Windows run sheet](run-sheet-windows.md).
 
 | | |
 |---|---|
 | **Length** | 30 minutes (25 + 5 for questions) |
-| **Audience** | Linux/platform sysadmins who want to run their estate with AAP |
+| **Audience** | Linux administrators and platform teams who want to run their estate with AAP |
 | **Needs an environment?** | **No.** Every artifact below is in this repo |
 | **Assets** | Eight images in `docs/images/`, the two banners and `facts.json` in [`talk-track.md`](talk-track.md), the Mermaid graph in [`architecture.md`](architecture.md) |
 
@@ -324,101 +325,19 @@ than answering well.
 - **No live migration in this demo.** The lab cluster is a single node. CNV does
   live migration; this environment cannot show it. *"I'd rather tell you that
   than show you a slide about it."*
-- **No live migration in this demo** (see above) is the only capability gap
-  left in this list. **Windows used to be the second one and is not any more** —
-  see the section below.
-
-### Windows, if you are asked
-
-**You can show it now, and this run sheet told you not to until #340.** The old
-advice was "show the provisioning, not the guest, and do not open the console",
-because a generalized image ignored the answer file we handed it and stopped at
-the Windows OOBE screen. Three stacked bugs, all fixed and verified.
-
-There is a **second, complete chain**, same shape as the Linux one:
-
-```
-1 Provision → 2 Patch → 3 Configure → 4 Compliance Scan → 5 Check and Gather Facts
-```
-
-#### It takes 12 to 28 minutes, and you must launch it before you start talking
-
-**Windows is not Linux's 9 minutes and never will be.** Measured on sandbox:
-**12 to 28 minutes** for a cold build — 12 minutes on the rebuilt sandbox
-(2026-09-15), 25 to 28 on the earlier one (2026-09-09). Every run is in
-[`timings.md`](timings.md). About **5 to 6½ minutes of that is Windows
-first-boot after sysprep** (301.9 seconds on 2026-09-15, 6 minutes 30 seconds on
-2026-09-08), before Ansible can reach the guest at all — specialize, oobeSystem,
-and standing up the WinRM listener. No amount of automation shortens it. The full
-budget is in [`docs/plan/ocpvirt-demo-plan.md`](../../../plan/ocpvirt-demo-plan.md)
-→ *Windows demo performance budget*.
-
-**So treat it exactly like the Linux workflow, only more so: launch it first,
-then do the cold open while it runs.** Twelve minutes or more of talking is a
-lot, so plan for it rather than discovering it live:
-
-- The sysprep wait is **good material, not dead air**. It is the one moment where
-  "this is a real Windows Server doing a real first boot from a generalized
-  image" is visible, and it is worth saying so instead of apologising for it.
-- If you only have ten minutes, **run against a guest that already exists** and
-  launch `Windows Day 1 - Repair` instead — same steps, no sysprep, about
-  **7 minutes**. You lose only the provisioning beat.
-- If you want the provisioning beat *and* the short demo, do both: show a clone
-  starting (about **36 seconds** to `Running`) as its own moment, and run Repair
-  against the guest you built earlier.
-
-**The one difference is worth calling out rather than glossing**, because a
-Windows admin in the room will notice it:
-
-> **"On Linux, step 2 registers the guest to the Red Hat CDN — that image ships
-> with no repositories at all, so nothing installs until it does. Windows has
-> nothing to register; the golden image is complete. So step 2 is patching
-> instead. Same slot, same job: get the machine entitled to content before you
-> ask it to do anything."**
-
-**The payoff is identical** — a Route that returns 503 until IIS serves, then
-200. `web_url` resolves per-OS, so it is the same one command either way.
-
-
-> ### The Windows compliance report is now safe to show
->
-> A clone of `win2k22-cis-l1-golden:20260908-1853` scores **27 of 27 controls
-> compliant (100%)** — 0 non-compliant, 0 not configured. The hardening is real,
-> it survives `sysprep /generalize`, and the guest carries it.
->
-> Getting here took fixing four defects of one shape — a status trusted instead
-> of the artifact measured (#364, image.builder.pipeline#92, #377, #382). **The
-> node that surfaced all of it is this one**, which is worth saying out loud if
-> anyone asks why the number moved.
->
-> The last of them is the reason you may have seen **26 of 27 (96%)**: the
-> report checked rule `18.9.20.1.1` at a registry path missing both `NT` and
-> `\Printers`, so it read "not configured" on every machine. The guest was
-> always 27 of 27 — **the report was wrong, not the image**. That same wrong
-> path had shipped in three separate readers and survived two fixes.
-
-**The compliance node is where the Windows story gets better than the Linux
-one.** There is no OpenSCAP for Windows, so it does not pretend to scan: it
-reads controls back off the running guest and reports what the image
-deliberately *does not* apply as documented exceptions, each with the file and
-the decision behind it.
-
-> **"Sixteen exceptions, and every one has a name against it. Fifteen are the
-> image factory's — controls that would sever the very connection doing the
-> hardening. The sixteenth is ours: we put a UAC setting back so automation can
-> log in at all. That's on the report, in front of you, rather than in
-> somebody's head."**
-
-That usually lands better than a green tick, because it is the conversation a
-security team actually wants to have.
-
-**Do not claim the percentage is an audit.** It is over the controls the report
-checks, and the report says so in words next to the number. If someone presses,
-that honesty is the point — hand them `summary.json`.
-
 - **`config.yml` always reports `changed`.** AAP returns one setting as
   `$encrypted$` on every read, so Ansible can never see it as converged. Known,
   cosmetic, documented.
+
+### If someone asks about Windows
+
+> **"Yes. There's a second workflow with the same five steps, building Windows Server
+> 2022 from our own hardened image."**
+
+One step differs: Linux registers with Red Hat, and Windows runs Windows Update
+instead. The longer answer is in
+[`objections.md`](objections.md#does-this-do-windows). If Windows administrators are
+in the room, present from the [Windows run sheet](run-sheet-windows.md).
 
 ---
 
