@@ -69,7 +69,7 @@ What is not obvious from the graph:
 | VM size tier | `vm_size_tier` | `small`, `medium`, `large` | `large` |
 | Workload role | `vm_role` | `web`, `db`, `app` | `web` |
 | How many VMs, on each hypervisor | `vm_count` | 1–2 | 1 |
-| RDP from (Windows only) | `rdp_from` | an IP address, or empty | empty (RDP closed) |
+| Remote Desktop from (AWS and Azure only) | `rdp_from` | an IP address, or empty | empty (RDP closed) |
 
 Deliberately **absent**:
 

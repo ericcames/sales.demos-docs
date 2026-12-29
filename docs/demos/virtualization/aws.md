@@ -53,7 +53,7 @@ and pick `aws` under **Hypervisors**. Pick more than one and they build side by 
 
 - **Windows is built from AAP only.** Its remote management port opens to AAP's
   address and nothing else, so a build from a laptop stops with a message.
-- **For Remote Desktop, fill in "RDP from"** with your own address, from
+- **For Remote Desktop, fill in "Remote Desktop from"** with your own address, from
   <https://checkip.amazonaws.com>. Left empty, Remote Desktop stays closed. To change
   it later, launch `Windows Day 1 - 1 Provision` again with the new address. The
   server is not rebuilt.
@@ -77,7 +77,7 @@ The server's name is its public EC2 name, and AAP uses the same one.
 |---|---|---|
 | **Web page** | `http://<server name>` | no sign-in |
 | **Linux** | SSH, with the demo key only. No password is set | `cloud-user` |
-| **Windows** | Remote Desktop, from the address in "RDP from" | `cloud-user`, with the environment's `windows_admin_password` |
+| **Windows** | Remote Desktop, from the address in "Remote Desktop from" | `cloud-user`, with the environment's `windows_admin_password` |
 
 The page is plain `http`, and there is no Cockpit link. Both are different from
 OpenShift.
