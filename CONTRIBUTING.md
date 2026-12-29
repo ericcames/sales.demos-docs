@@ -62,9 +62,9 @@ earned it so far.
    links the branch back to the decision without anyone reading `git log`.
 3. **One concern per PR.** Group by shared root cause, not item count. The test:
    would you revert these together? Then ship them together.
-4. Run `mkdocs build` — it must be clean.
-5. **Check every link you added.** CI does not. Relative paths must resolve in
-   the tree; external URLs must return 200. This has bitten before. Run
+4. Run `mkdocs build --strict` — it must be clean.
+5. **Check every link you added.** CI checks internal links only; external
+   URLs must return 200, and nothing but you checks that. This has bitten before. Run
    [`/docs-check`](.claude/skills/docs-check/SKILL.md) rather than doing it by
    hand — it checks both, plus the strict build and the `- #N` heading trap, in
    about 30 seconds.
@@ -84,22 +84,23 @@ This used to be justified by "there is one collaborator", and that stopped being
 true (#20). @mlowcher61 co-owns every path in `.github/CODEOWNERS`, so an
 approval requirement is now possible where it once would have deadlocked — it is
 still not wanted, for the reason above. CODEOWNERS **requests** review here and
-does not gate: `require_code_owner_reviews` is `false`. Both CI checks below must pass, and PR
+does not gate: `require_code_owner_reviews` is `false`. All CI checks below must pass, and PR
 conversations must be resolved.
 
 ## CI checks
 
-Two required checks on every PR ([`.github/workflows/lint.yml`](.github/workflows/lint.yml)):
+Three required checks on every PR ([`.github/workflows/lint.yml`](.github/workflows/lint.yml)):
 
 | Check | What it does |
 |---|---|
-| `mkdocs-build` | Runs `mkdocs build`. Catches a broken nav entry, bad YAML, or a missing page. |
+| `mkdocs-build` | Runs `mkdocs build --strict`. Catches a broken nav entry, bad YAML, a missing page, or any build warning. |
+| `link-check` | [`utilities/check-links.py`](utilities/check-links.py) — every internal link must resolve on the built site. External URLs are not checked. |
 | `secret-guard` | [`utilities/check-no-secrets.sh`](utilities/check-no-secrets.sh) — scans tracked files for bearer tokens, private keys, AWS access keys and GitHub tokens. |
 
 The site deploys to GitHub Pages on push to `main`
 ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)). **Nothing else
-deploys from CI**, and neither check reads prose — a green run means the site
-compiled and no credential is tracked. It says nothing about whether a claim is
+deploys from CI**, and no check reads prose — a green run means the site
+compiled, its internal links resolve, and no credential is tracked. It says nothing about whether a claim is
 true. That is what the source table at the end of each talk track is for.
 
 ## Worktrees

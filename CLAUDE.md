@@ -70,11 +70,13 @@ Re-check `git branch --show-current` immediately before `git add` and
 
 ## CI checks
 
-Two required checks on every PR (`.github/workflows/lint.yml`):
+Three required checks on every PR (`.github/workflows/lint.yml`):
 
-1. **`mkdocs-build`** — builds the site with `mkdocs build`, verifying the
-   site compiles without errors.
-2. **`secret-guard`** — scans tracked files for bearer tokens, private keys,
+1. **`mkdocs-build`** — builds the site with `mkdocs build --strict`, so a
+   warning fails the build.
+2. **`link-check`** — runs `utilities/check-links.py`: every internal link must
+   resolve on the built site. External URLs are not checked; run `/docs-check`.
+3. **`secret-guard`** — scans tracked files for bearer tokens, private keys,
    AWS keys, and GitHub tokens.
 
 The site deploys to GitHub Pages on push to `main`

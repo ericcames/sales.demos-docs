@@ -50,8 +50,9 @@ Leave it running, and it reloads on save. Ctrl-C stops it.
 
 One-time, if you do not already have it: `pip install --user -r requirements.txt`.
 
-CI runs two required checks on every PR — `mkdocs-build` and `secret-guard` —
-and both must be clean before a PR merges. Neither one reads prose.
+CI runs three required checks on every PR — `mkdocs-build`, `link-check` and
+`secret-guard` — and all must be clean before a PR merges. None of them reads
+prose.
 
 🤝 **Changing the automation and the words together?** Every claim in a talk
 track is sourced back to a file in
@@ -86,11 +87,10 @@ follow and why there are two layers rather than one. Read it before writing.
 
 | Skill | Does |
 |---|---|
-| [`/docs-check`](.claude/skills/docs-check/SKILL.md) | The four site checks CI does not run — strict build, broken relative links, dead external URLs, and the `- #N` heading trap |
+| [`/docs-check`](.claude/skills/docs-check/SKILL.md) | Four site checks in one run — strict build, broken internal links, dead external URLs, and the `- #N` heading trap. CI runs only the first two |
 
-About 30 seconds for a full run. CI builds the site and scans for secrets;
-it does not check a single link, which is why this exists. Run it before you
-open a PR.
+About 30 seconds for a full run. Nothing in CI checks external URLs or
+the heading trap, so run it before you open a PR.
 
 ## 📁 What's here
 
