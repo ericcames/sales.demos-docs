@@ -13,8 +13,10 @@ bash utilities/install-hub-token-keepalive.sh
 ```
 
 It **stores no token.** It reads `~/.ansible.cfg` each time it runs, so a token
-you rotate is picked up with nothing to update. It interrupts you only when
-the token is actually dead.
+you replace is picked up with nothing to update. It interrupts you when the
+token is dead, or when it has gone 10 days without a successful refresh.
+
+To put a new token in place, see [Replace the token](#replace-the-token).
 
 | Script | Does |
 |---|---|
@@ -34,7 +36,9 @@ flowchart LR
     S --> R{exit code}
     R -->|"0 live"| L[log line]
     R -->|"1 rejected / missing"| N[log line +<br/>desktop notification]
-    R -->|"2 SSO unreachable"| L
+    R -->|"2 SSO unreachable"| W["retry for<br/>10 minutes"]
+    W -->|"still unreachable"| L
+    W -->|"and no success<br/>for 10+ days"| N
 ```
 
 `check-hub-token.sh` asks Red Hat SSO to exchange the offline token for a
@@ -49,8 +53,14 @@ The job reacts to the three exit codes differently, on purpose:
 - **Rejected (exit 1):** sends a desktop notification. A dead token can only
   be replaced through a browser login, so the goal is to find out the same
   day.
-- **Unreachable (exit 2):** writes a log line only. A laptop being offline is
-  normal, and a daily run gets about 30 more chances before the token lapses.
+- **Unreachable (exit 2):** retries for about 10 minutes, then writes a log
+  line. It notifies you only when the last success is 10 or more days old,
+  because a laptop being offline for a day is normal.
+
+The retry matters because a missed run fires as the laptop wakes, when the
+network may not be up yet. Before it existed, one laptop went 21 days without a
+successful refresh and nothing said so
+([ericcames/sales.demos#1059](https://github.com/ericcames/sales.demos/issues/1059)).
 
 ### Why not cron
 
@@ -195,6 +205,33 @@ the plist. The log stays.
 
 ---
 
+## Replace the token
+
+Do this when the token is rejected, or when you think it has been exposed.
+Loading a new token invalidates the old one, so every copy has to change.
+
+1. Load a new token at
+   <https://console.redhat.com/ansible/automation-hub/token>.
+2. Put it in `~/.ansible.cfg`, in **both** `[galaxy_server.rh_certified]` and
+   `[galaxy_server.rh_validated]`.
+3. Check it:
+
+    ```bash
+    bash utilities/check-hub-token.sh
+    ```
+
+4. If you maintain the image factory, update its `RH_OFFLINE_TOKEN` Actions
+   secret with the command in
+   [Image factory operations](../image-factory/operations.md#secrets). Nothing
+   warns you if you skip this: the next scheduled image build fails.
+5. For each running environment, run
+   [`/pah-sync`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/pah-sync/SKILL.md).
+   Its Private Automation Hub keeps the old token until then.
+
+The keepalive needs no change. It reads `~/.ansible.cfg` on every run.
+
+---
+
 ## What gets installed
 
 | | Fedora | macOS |
@@ -213,7 +250,8 @@ the plist. The log stays.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Notification **Automation Hub token is dead** | Red Hat SSO rejected the token. It expired, or it was revoked | Load a new one at <https://console.redhat.com/ansible/automation-hub/token>, replace it in **both** `[rh_certified]` and `[rh_validated]`, then run `bash utilities/check-hub-token.sh` |
+| Notification **Automation Hub token is dead** | Red Hat SSO rejected the token. It expired, or it was revoked | Follow [Replace the token](#replace-the-token) |
+| Notification **Automation Hub token not refreshed for N days** | Every run for 10 or more days found Red Hat SSO unreachable | Connect to a network and run `bash utilities/hub-token-keepalive.sh` |
 | `rc=2 ❌ could not reach Red Hat SSO` in the log | Offline, VPN, or a proxy | Nothing to do if it's occasional. If every line says `rc=2`, the token isn't being used: run the check by hand from a working network |
 | macOS: `rc=1` in the log but no pop-up | **Script Editor** isn't allowed to send notifications | System Settings → Notifications → Script Editor → Allow notifications |
 | macOS: `Operation not permitted` in `hub-token-keepalive.launchd.log` | The checkout is in `~/Documents`, `~/Desktop` or `~/Downloads`, which macOS privacy controls block for launchd jobs | Move the checkout (for example to `~/git-repos/`), then reinstall |

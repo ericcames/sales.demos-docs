@@ -73,17 +73,19 @@ a syncing one.
 
 ## "What happens when that Red Hat token expires?"
 
-It fails quietly, which is worse than failing loudly, so it is worth knowing the
-signature: the sync **authenticates fine and returns zero collections**. Green
-run, empty hub.
+The hub's sync fails, and the hub stays empty. The trap is that the automation
+that started the sync can still finish green, because the error is recorded in
+the hub's own task list. So our sync playbook checks the token with Red Hat
+first and stops with a clear message if it is rejected.
 
 Offline tokens die after 30 days of non-use and are invalidated the moment you
 regenerate one on the portal. The error, when you dig it out of Pulp, is
 `invalid_grant: Offline user session not found`.
 
-**This happened during the build of this demo**, which is why both the playbook
-and the refresh script assert on the token before doing anything, and why the
-refusal message names the console URL.
+**This happened during the build of this demo**, which is why that check exists
+and why the refusal message names the console URL. A
+[daily keepalive](../../reference/hub-token-keepalive.md) now stops the token
+going unused in the first place.
 
 ---
 
