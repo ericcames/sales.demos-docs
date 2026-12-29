@@ -78,8 +78,7 @@ that started the sync can still finish green, because the error is recorded in
 the hub's own task list. So our sync playbook checks the token with Red Hat
 first and stops with a clear message if it is rejected.
 
-Offline tokens die after 30 days of non-use and are invalidated the moment you
-regenerate one on the portal. The error, when you dig it out of Pulp, is
+Offline tokens die after 30 days of non-use, or when you revoke them. The error, when you dig it out of Pulp, is
 `invalid_grant: Offline user session not found`.
 
 **This happened during the build of this demo**, which is why that check exists
