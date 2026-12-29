@@ -26,7 +26,7 @@ flowchart TD
     A --> R
     Z --> R
     R --> M["<b>Provision Summary</b><br/><i>what was built, and where</i>"]
-    M --> G["<b>Register</b><br/><i>Red Hat CDN; skipped on AWS</i>"]
+    M --> G["<b>Register</b><br/><i>Red Hat CDN; skipped on AWS and Azure</i>"]
     G --> C["<b>Configure</b><br/><i>web server and demo page</i>"]
     C --> X["<b>Compliance Scan</b>"]
     X --> K["<b>Check and Gather Facts</b><br/><i>the page really serves</i>"]
@@ -42,8 +42,8 @@ What is not obvious from the graph:
 - **Terraform is only the first step.** Everything after the Provision steps is
   ordinary Ansible against an inventory host. None of it knows which
   hypervisor built the machine, except where it has to (the next point).
-- **Register is skipped on AWS.** The EC2 image is Red Hat's hourly
-  marketplace image. Its repositories come from Red Hat Update Infrastructure
+- **Register is skipped on AWS and Azure.** Both use Red Hat's hourly
+  image. Its repositories come from Red Hat Update Infrastructure
   (RHUI) and it has no subscription to attach
   ([`register_linux_vm.yml`](https://github.com/ericcames/sales.demos/blob/8f6b4051d049dc0e531df9758d0b3634abaf28c2/playbooks/register_linux_vm.yml)).
   Most of the end-to-end time difference comes from this and the steps after
@@ -88,7 +88,11 @@ Source:
 
 ---
 
-## The two modules side by side
+## The modules side by side
+
+OpenShift and AWS in detail. `terraform/azure` follows the AWS pattern: its own
+network, a public address, the vendor's image, and the state key
+`<env>-azure-<os>-<role>`. What differs is on the [Azure page](../azure.md).
 
 | | `terraform/ocpvirt` | `terraform/aws` |
 |---|---|---|
@@ -108,11 +112,11 @@ Source:
 | Names: `<role>-<lnx\|win>-<n>`, e.g. `web-lnx-1` | [`ocpvirt/locals.tf`](https://github.com/ericcames/sales.demos/blob/8f6b4051d049dc0e531df9758d0b3634abaf28c2/terraform/ocpvirt/locals.tf), [`aws/main.tf`](https://github.com/ericcames/sales.demos/blob/8f6b4051d049dc0e531df9758d0b3634abaf28c2/terraform/aws/main.tf) |
 | Outputs: both produce `linux_inventory`, `windows_inventory`, `web_urls` and the other facts the shared tasks read | [`tasks/terraform_aws.yml`](https://github.com/ericcames/sales.demos/blob/8f6b4051d049dc0e531df9758d0b3634abaf28c2/playbooks/tasks/terraform_aws.yml) (header) |
 
-| Tier | OpenShift (`sd1.*`) | AWS |
-|---|---|---|
-| `small` | 2 vCPU / 4 GiB, 30 GiB | `t3.medium`, 30 GiB |
-| `medium` | 2 vCPU / 8 GiB, 30 GiB | `t3.large`, 30 GiB |
-| `large` | 4 vCPU / 16 GiB, 50 GiB | `t3.xlarge`, 50 GiB |
+| Tier | OpenShift (`sd1.*`) | AWS | Azure |
+|---|---|---|---|
+| `small` | 2 vCPU / 4 GiB, 30 GiB | `t3.medium`, 30 GiB | `Standard_B2s`, 64 GiB |
+| `medium` | 2 vCPU / 8 GiB, 30 GiB | `t3.large`, 30 GiB | `Standard_B2ms`, 64 GiB |
+| `large` | 4 vCPU / 16 GiB, 50 GiB | `t3.xlarge`, 50 GiB | `Standard_B4ms`, 64 GiB |
 
 ---
 
@@ -149,9 +153,9 @@ Source:
 | Job template (Terraform) | `Linux Day 1 - 1 Provision`, `Windows Day 1 - 1 Provision` |
 | Job template (Terraform destroy) | `Linux Day 1 - Teardown`, `Windows Day 1 - Teardown` |
 | Execution environment | `Sales Demos - OCP Virt EE`. It carries terraform `1.15.8`, downloaded from HashiCorp and checked against its SHA-256 |
-| Credentials | `Sales Demos - AWS`, `Sales Demos - Env Secrets` |
+| Credentials | `Sales Demos - AWS`, `Sales Demos - Azure`, `Sales Demos - Env Secrets` |
 | Inventory | `Sales Demo VMs` (Terraform's outputs land here), `Sales Demo VMs - Control` (teardown runs here) |
-| Schedules | `Linux/Windows Day 1 - Nightly teardown` and `Nightly AWS teardown`, at 6 PM and 10 PM America/Phoenix |
+| Schedules | `Linux/Windows Day 1 - Nightly teardown` `Nightly AWS teardown` and `Nightly Azure teardown`, in the early evening with a later safety net on sandbox (America/Phoenix) |
 
 ---
 
@@ -179,7 +183,11 @@ it is unproven. Quote "about a minute" and not a specific number.
 | Linux | 13m 14s, 13m 35s | 9m 24s, 9m 27s |
 | Windows | 15m 31s | 9m 09s |
 
-**The difference is not Terraform.** Provision takes about a minute on both.
+**Azure**, measured 2026-12-24: the Terraform step took 1m 57s for Linux and about
+4 minutes for Windows. The whole workflow took 10 to 12 minutes for either. Job
+numbers are on the [Azure page](../azure.md#how-long-it-takes).
+
+**The difference is not Terraform.** Provision takes about a minute on OpenShift and AWS.
 The end-to-end gap comes from the steps after it, such as the Red Hat CDN
 registration that AWS skips. Do not present this as "AWS is faster".
 
@@ -190,15 +198,11 @@ registration that AWS skips. Do not present this as "AWS is faster".
 
 ## What does not work yet
 
-- **The nightly AWS sweep is unproven.** It has fired on sandbox (job 60,
-  2026-12-23 05:30 UTC), but it finished in 6s with nothing to destroy. No
-  scheduled run has removed a real EC2 instance yet. Tear AWS down by hand
-  after a demo.
 - **One AWS teardown failed** (job 38) before a later one succeeded. A failed
   run can leave paid resources behind until it is re-run.
-- **AWS images are not the golden images.** See the module table above.
+- **AWS and Azure images are not the golden images.** See the module table above.
 - **State depends on the cluster.** If the RHDP OpenShift environment expires
-  before the AWS one, the state goes with it. Find the leftovers by the tag
+  before the AWS or Azure one, the state goes with it. Find the leftovers by the tag
   `sales-demos:managed-by=terraform` and remove them by hand.
 
 ---
@@ -211,6 +215,6 @@ different role initialises an empty state and destroys nothing.
 
 | Destroyed | Preserved |
 |---|---|
-| The VMs or EC2 instances, and on AWS the VPC, subnet, gateway, route table and security group | The `sales-demos-tfstate` namespace and its state Secrets |
+| The servers, and on AWS or Azure the network built for them | The `sales-demos-tfstate` namespace and its state Secrets |
 | The hosts in `Sales Demo VMs` | The job templates, workflow, credentials and EE |
 | | Other roles' servers: each role has its own state |

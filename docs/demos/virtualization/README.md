@@ -10,6 +10,7 @@ the same Ansible content configures, scans and checks it.
 |---|---|
 | The life of a virtual machine: build, patch, scan, tear down | [OpenShift Virtualization](openshift-virtualization/README.md) |
 | Terraform and Ansible working together, on more than one platform | [Terraform and Ansible, together](terraform/README.md) |
+| How to build on a public cloud, and what to watch for | [AWS](aws.md), [Azure](azure.md) |
 
 Length and status are in the [demo list](../README.md#use-cases).
 

@@ -132,7 +132,7 @@ room for **two large, four medium or eight small** demo VMs.
 
 ## What Terraform builds
 
-The same Provision step can also build on AWS. For that side-by-side story, and
+The same Provision step can also build on [AWS](../aws.md) and [Azure](../azure.md). For that side-by-side story, and
 for where Terraform's state lives, see the
 [Terraform talk track](../terraform/architecture.md).
 

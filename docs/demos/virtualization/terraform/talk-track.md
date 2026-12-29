@@ -33,7 +33,7 @@ Three delivery notes:
   room and the argument together.
 - **Let them read the Terraform.** It is ordinary HCL. A Terraform user who
   sees a normal module, not a wrapper or a fork, relaxes.
-- **Do not oversell the cross-cloud part.** The two modules are two modules.
+- **Do not oversell the cross-cloud part.** Each platform has its own module.
   What is shared is the *contract* (sizes and names), not the code. Say so
   before they spot it.
 
@@ -116,7 +116,7 @@ into Terraform) that Ansible removes, without criticising Terraform.
 
 ---
 
-## Beat 4 · One catalog, two clouds (11–14)
+## Beat 4 · One catalog, any platform (11–14)
 
 On screen: launch the same workflow again with only `ocpvirt` picked. While it
 runs, open the two `tiers.yaml` files side by side.
@@ -125,11 +125,11 @@ runs, open the two `tiers.yaml` files side by side.
 > machine on OpenShift. 'Large' means four CPUs and sixteen gig on both
 > platforms. That's written down once per platform, and the names line up. The
 > server comes out as `web-lnx-1` on both, and the same Ansible content runs
-> on it."**
+> on it. Azure is the third choice on that list, and it works the same way."**
 
 Be first to the caveat:
 
-> **"To be clear, these are two Terraform modules, one per platform. I'm not
+> **"To be clear, this is one Terraform module per platform. I'm not
 > claiming one module runs everywhere. What's shared is the contract: the
 > sizes, the names, the survey. That's what lets the rest of the workflow not
 > care where the machine is."**
@@ -168,12 +168,12 @@ technical moment in the demo.
 
 ## Beat 6 · The honest bits (16–18)
 
-> **"Three things. First, the AWS state lives in the OpenShift cluster. If the
-> cluster disappears before the AWS servers do, the state goes with it, and
+> **"Three things. First, the AWS and Azure state lives in the OpenShift
+> cluster. If the cluster disappears before the servers do, the state goes with it, and
 > you clean up by hand. Every resource is tagged so you can find it. Second,
 > AAP runs the Terraform CLI directly. It is not using Terraform Cloud's
 > workspaces or policy features, so if you depend on those, that's a different
-> integration. Third, the AWS images are the stock Red Hat and Microsoft
+> integration. Third, on AWS and Azure we use the vendors' own
 > images, not the hardened golden images we use on OpenShift. Same size, same
 > name, not the same baseline yet."**
 
@@ -219,4 +219,5 @@ Links are pinned to commit `8f6b405` of `ericcames/sales.demos`.
 | State is keyed by environment, (provider,) OS and role | [`tasks/terraform_ocpvirt.yml`](https://github.com/ericcames/sales.demos/blob/8f6b4051d049dc0e531df9758d0b3634abaf28c2/playbooks/tasks/terraform_ocpvirt.yml) (ericcames/sales.demos#301, ericcames/sales.demos#389), [`tasks/aws_terraform_init.yml`](https://github.com/ericcames/sales.demos/blob/8f6b4051d049dc0e531df9758d0b3634abaf28c2/playbooks/tasks/aws_terraform_init.yml) |
 | Losing the cluster loses the AWS state; resources are tagged | [`terraform/aws/backend.tf`](https://github.com/ericcames/sales.demos/blob/8f6b4051d049dc0e531df9758d0b3634abaf28c2/terraform/aws/backend.tf), [`terraform/aws/providers.tf`](https://github.com/ericcames/sales.demos/blob/8f6b4051d049dc0e531df9758d0b3634abaf28c2/terraform/aws/providers.tf) |
 | AWS images are stock Red Hat / Microsoft, not CIS hardened | [`terraform/aws/main.tf`](https://github.com/ericcames/sales.demos/blob/8f6b4051d049dc0e531df9758d0b3634abaf28c2/terraform/aws/main.tf) (the `image` local and the comment under it) |
-| Terraform finishes in about a minute | Measured. See [architecture.md § Timing](architecture.md#timing) |
+| Azure is a third choice, with the same sizes and names | [`terraform/azure`](https://github.com/ericcames/sales.demos/tree/f6b4b791291365d547c1173489f391b69420d4ee/terraform/azure), [`controller_workflows.yml`](https://github.com/ericcames/sales.demos/blob/f6b4b791291365d547c1173489f391b69420d4ee/inventory/group_vars/aap/controller_workflows.yml) |
+| Terraform finishes in about a minute on OpenShift and AWS | Measured. See [architecture.md § Timing](architecture.md#timing) |
