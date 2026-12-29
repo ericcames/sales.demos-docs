@@ -12,6 +12,7 @@ is the front door; these pages are the detail behind it.
 
 | Page | Read it when |
 |---|---|
+| [Start here](start-here.md) | You are new, and want to know what to do first |
 | [First-time setup](first-time-setup.md) | You are setting up a new machine to use this repo, or a prerequisite check is failing |
 | [Hub token keepalive](hub-token-keepalive.md) | You want the Automation Hub token to stop expiring, on Fedora or macOS |
 | [Environments](environments.md) | You need to know which cluster you are on, or why the sign-in logo is badged |

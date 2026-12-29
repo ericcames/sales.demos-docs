@@ -31,9 +31,8 @@ length and status of all of them.
 
 ## For builders
 
-New to the code? Start at the repo's
-[🚀 Getting started](https://github.com/ericcames/sales.demos#-getting-started),
-then [First-time setup](reference/first-time-setup.md).
+New here? [Start here](reference/start-here.md) covers your first day, how a change
+gets made, and the rules that matter.
 
 We develop on **Ansible Product Demos**, a catalog item in the Red Hat Demo
 Platform.
