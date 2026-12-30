@@ -29,6 +29,7 @@ Change network devices, with a record of who approved it. [Section overview](net
 
 | Use case | Audience | Length | Status |
 |---|---|---|---|
+| [F5: start with jobs that change nothing](network/f5-read-only/README.md) | Network and load balancer engineers new to automation | 30 min | **Draft** ([#198](https://github.com/ericcames/sales.demos-docs/issues/198)) |
 | [F5: patch servers with the app staying up](network/f5/README.md) | Network and load balancer teams, Linux sysadmins, change approvers | 20 min | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)) |
 | [Palo Alto: firewall changes that ask first, attackers blocked in seconds](network/panos/README.md) | Network security, security operations, change approvers | 20 min | **Draft** ([#156](https://github.com/ericcames/sales.demos-docs/issues/156)) |
 

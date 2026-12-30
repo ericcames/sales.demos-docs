@@ -161,6 +161,7 @@ nav:
           - Objections: demos/virtualization/terraform/objections.md
   - Network:
       - Overview: demos/network/README.md
+      - "F5: Start Read-Only": demos/network/f5-read-only/README.md
       - F5 Load Balancer:
           - Overview: demos/network/f5/README.md
           - Run Sheet: demos/network/f5/run-sheet.md

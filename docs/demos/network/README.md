@@ -1,10 +1,11 @@
 # Network
 
 Demos where Ansible changes network devices, and shows who approved the change.
-Both run on AWS.
+The F5 and Palo Alto demos run on AWS.
 
 | Demo | What it shows |
 |---|---|
+| [F5: start read-only](f5-read-only/README.md) | A slide deck for a network team new to automation. Every job only reads the BIG-IP |
 | [F5 Load Balancer](f5/README.md) | Two web servers behind a BIG-IP. Ansible patches the servers while the app stays up |
 | [Palo Alto Firewall](panos/README.md) | A web server behind a firewall. Access changes ask for approval first, and an attacker's address is blocked in seconds |
 
