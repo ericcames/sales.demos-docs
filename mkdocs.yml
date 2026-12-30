@@ -78,102 +78,104 @@ nav:
   - Home: index.md
   - Demos:
       - Overview: demos/README.md
-      - Private Automation Hub:
-          - Overview: demos/private-automation-hub/README.md
-          - Run Sheet: demos/private-automation-hub/run-sheet.md
-          - Talk Track: demos/private-automation-hub/talk-track.md
-          - Architecture: demos/private-automation-hub/architecture.md
-          - Objections: demos/private-automation-hub/objections.md
-          - ClickOps Walkthrough: demos/private-automation-hub/clickops.md
-      - MCP Servers:
-          - Overview: demos/mcp-servers/README.md
-          - Run Sheet: demos/mcp-servers/run-sheet.md
-          - Talk Track: demos/mcp-servers/talk-track.md
-          - Architecture: demos/mcp-servers/architecture.md
-          - Objections: demos/mcp-servers/objections.md
-          - Building a Server: demos/mcp-servers/building-a-server.md
-          - Server Inventory: demos/mcp-servers/server-inventory.md
-          - ServiceNow: demos/mcp-servers/servicenow.md
-      - Automation Orchestrator:
-          - Overview: demos/automation-orchestrator/README.md
-          - Run Sheet: demos/automation-orchestrator/run-sheet.md
-          - Talk Track: demos/automation-orchestrator/talk-track.md
-          - Build Guide: demos/automation-orchestrator/build-guide.md
-          - Architecture: demos/automation-orchestrator/architecture.md
-          - Troubleshooting: demos/automation-orchestrator/troubleshooting.md
-          - Objections: demos/automation-orchestrator/objections.md
-      - Drift Remediation:
-          - Overview: demos/drift-remediation/README.md
-          - Run Sheet: demos/drift-remediation/run-sheet.md
-          - Talk Track: demos/drift-remediation/talk-track.md
-          - Architecture: demos/drift-remediation/architecture.md
-          - Objections: demos/drift-remediation/objections.md
-      - Policy as Code:
-          - Overview: demos/policy-as-code/README.md
-          - Run Sheet: demos/policy-as-code/run-sheet.md
-          - Talk Track: demos/policy-as-code/talk-track.md
-          - Architecture: demos/policy-as-code/architecture.md
-          - Objections: demos/policy-as-code/objections.md
-      - Identity:
-          - Overview: demos/identity/README.md
-          - IdM and Active Directory:
-              - Overview: demos/identity/idm/README.md
-              - Run Sheet: demos/identity/idm/run-sheet.md
-              - Talk Track: demos/identity/idm/talk-track.md
-              - Architecture: demos/identity/idm/architecture.md
-              - Objections: demos/identity/idm/objections.md
-      - Edge / Single Node OpenShift:
-          - Overview: demos/edge-sno/README.md
-          - Run Sheet: demos/edge-sno/run-sheet.md
-          - Talk Track: demos/edge-sno/talk-track.md
-          - Architecture: demos/edge-sno/architecture.md
-          - Objections: demos/edge-sno/objections.md
-      - Observability:
-          - Overview: demos/observability/README.md
-          - Grafana Cloud:
-              - Overview: demos/observability/grafana/README.md
-              - Grafana 101: demos/observability/grafana/grafana-101.md
-              - Run Sheet: demos/observability/grafana/run-sheet.md
-              - Talk Track: demos/observability/grafana/talk-track.md
-              - Playbooks: demos/observability/grafana/playbooks.md
-              - MCP Server: demos/observability/grafana/mcp-server.md
-              - Architecture: demos/observability/grafana/architecture.md
-              - Usage and Cost: demos/observability/grafana/usage-and-cost.md
-              - Rebuild from Zero: demos/observability/grafana/rebuild.md
-              - Objections: demos/observability/grafana/objections.md
-  - Virtualization and Cloud:
-      - Overview: demos/virtualization/README.md
-      - OpenShift Virtualization:
-          - Overview: demos/virtualization/openshift-virtualization/README.md
-          - Run Sheet (Linux): demos/virtualization/openshift-virtualization/run-sheet.md
-          - Run Sheet (Windows): demos/virtualization/openshift-virtualization/run-sheet-windows.md
-          - Talk Track: demos/virtualization/openshift-virtualization/talk-track.md
-          - Architecture: demos/virtualization/openshift-virtualization/architecture.md
-          - Objections: demos/virtualization/openshift-virtualization/objections.md
-          - Timings: demos/virtualization/openshift-virtualization/timings.md
-      - AWS: demos/virtualization/aws.md
-      - Azure: demos/virtualization/azure.md
-      - Terraform and Ansible:
-          - Overview: demos/virtualization/terraform/README.md
-          - Run Sheet: demos/virtualization/terraform/run-sheet.md
-          - Talk Track: demos/virtualization/terraform/talk-track.md
-          - Architecture: demos/virtualization/terraform/architecture.md
-          - Objections: demos/virtualization/terraform/objections.md
-  - Network:
-      - Overview: demos/network/README.md
-      - "F5: Start Read-Only": demos/network/f5-read-only/README.md
-      - F5 Load Balancer:
-          - Overview: demos/network/f5/README.md
-          - Run Sheet: demos/network/f5/run-sheet.md
-          - Talk Track: demos/network/f5/talk-track.md
-          - Architecture: demos/network/f5/architecture.md
-          - Objections: demos/network/f5/objections.md
-      - Palo Alto Firewall:
-          - Overview: demos/network/panos/README.md
-          - Run Sheet: demos/network/panos/run-sheet.md
-          - Talk Track: demos/network/panos/talk-track.md
-          - Architecture: demos/network/panos/architecture.md
-          - Objections: demos/network/panos/objections.md
+      - Virtualization and Cloud:
+          - Overview: demos/virtualization/README.md
+          - OpenShift Virtualization:
+              - Overview: demos/virtualization/openshift-virtualization/README.md
+              - Run Sheet (Linux): demos/virtualization/openshift-virtualization/run-sheet.md
+              - Run Sheet (Windows): demos/virtualization/openshift-virtualization/run-sheet-windows.md
+              - Talk Track: demos/virtualization/openshift-virtualization/talk-track.md
+              - Architecture: demos/virtualization/openshift-virtualization/architecture.md
+              - Objections: demos/virtualization/openshift-virtualization/objections.md
+              - Timings: demos/virtualization/openshift-virtualization/timings.md
+          - AWS: demos/virtualization/aws.md
+          - Azure: demos/virtualization/azure.md
+          - Terraform and Ansible:
+              - Overview: demos/virtualization/terraform/README.md
+              - Run Sheet: demos/virtualization/terraform/run-sheet.md
+              - Talk Track: demos/virtualization/terraform/talk-track.md
+              - Architecture: demos/virtualization/terraform/architecture.md
+              - Objections: demos/virtualization/terraform/objections.md
+          - Edge / Single Node OpenShift:
+              - Overview: demos/edge-sno/README.md
+              - Run Sheet: demos/edge-sno/run-sheet.md
+              - Talk Track: demos/edge-sno/talk-track.md
+              - Architecture: demos/edge-sno/architecture.md
+              - Objections: demos/edge-sno/objections.md
+      - Network:
+          - Overview: demos/network/README.md
+          - "F5: Start Read-Only": demos/network/f5-read-only/README.md
+          - F5 Load Balancer:
+              - Overview: demos/network/f5/README.md
+              - Run Sheet: demos/network/f5/run-sheet.md
+              - Talk Track: demos/network/f5/talk-track.md
+              - Architecture: demos/network/f5/architecture.md
+              - Objections: demos/network/f5/objections.md
+          - Palo Alto Firewall:
+              - Overview: demos/network/panos/README.md
+              - Run Sheet: demos/network/panos/run-sheet.md
+              - Talk Track: demos/network/panos/talk-track.md
+              - Architecture: demos/network/panos/architecture.md
+              - Objections: demos/network/panos/objections.md
+      - Security, Identity and Governance:
+          - Identity:
+              - Overview: demos/identity/README.md
+              - IdM and Active Directory:
+                  - Overview: demos/identity/idm/README.md
+                  - Run Sheet: demos/identity/idm/run-sheet.md
+                  - Talk Track: demos/identity/idm/talk-track.md
+                  - Architecture: demos/identity/idm/architecture.md
+                  - Objections: demos/identity/idm/objections.md
+          - Policy as Code:
+              - Overview: demos/policy-as-code/README.md
+              - Run Sheet: demos/policy-as-code/run-sheet.md
+              - Talk Track: demos/policy-as-code/talk-track.md
+              - Architecture: demos/policy-as-code/architecture.md
+              - Objections: demos/policy-as-code/objections.md
+          - Drift Remediation:
+              - Overview: demos/drift-remediation/README.md
+              - Run Sheet: demos/drift-remediation/run-sheet.md
+              - Talk Track: demos/drift-remediation/talk-track.md
+              - Architecture: demos/drift-remediation/architecture.md
+              - Objections: demos/drift-remediation/objections.md
+      - Automation Platform:
+          - Automation Orchestrator:
+              - Overview: demos/automation-orchestrator/README.md
+              - Run Sheet: demos/automation-orchestrator/run-sheet.md
+              - Talk Track: demos/automation-orchestrator/talk-track.md
+              - Build Guide: demos/automation-orchestrator/build-guide.md
+              - Architecture: demos/automation-orchestrator/architecture.md
+              - Troubleshooting: demos/automation-orchestrator/troubleshooting.md
+              - Objections: demos/automation-orchestrator/objections.md
+          - Private Automation Hub:
+              - Overview: demos/private-automation-hub/README.md
+              - Run Sheet: demos/private-automation-hub/run-sheet.md
+              - Talk Track: demos/private-automation-hub/talk-track.md
+              - Architecture: demos/private-automation-hub/architecture.md
+              - Objections: demos/private-automation-hub/objections.md
+              - ClickOps Walkthrough: demos/private-automation-hub/clickops.md
+          - MCP Servers:
+              - Overview: demos/mcp-servers/README.md
+              - Run Sheet: demos/mcp-servers/run-sheet.md
+              - Talk Track: demos/mcp-servers/talk-track.md
+              - Architecture: demos/mcp-servers/architecture.md
+              - Objections: demos/mcp-servers/objections.md
+              - Building a Server: demos/mcp-servers/building-a-server.md
+              - Server Inventory: demos/mcp-servers/server-inventory.md
+              - ServiceNow: demos/mcp-servers/servicenow.md
+          - Observability:
+              - Overview: demos/observability/README.md
+              - Grafana Cloud:
+                  - Overview: demos/observability/grafana/README.md
+                  - Grafana 101: demos/observability/grafana/grafana-101.md
+                  - Run Sheet: demos/observability/grafana/run-sheet.md
+                  - Talk Track: demos/observability/grafana/talk-track.md
+                  - Playbooks: demos/observability/grafana/playbooks.md
+                  - MCP Server: demos/observability/grafana/mcp-server.md
+                  - Architecture: demos/observability/grafana/architecture.md
+                  - Usage and Cost: demos/observability/grafana/usage-and-cost.md
+                  - Rebuild from Zero: demos/observability/grafana/rebuild.md
+                  - Objections: demos/observability/grafana/objections.md
   - Image Factory:
       - Overview: image-factory/README.md
       - Architecture: image-factory/architecture.md
