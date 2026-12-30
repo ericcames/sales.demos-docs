@@ -30,6 +30,12 @@ F5 daily demo, now retired.
 Present from the run sheet. Rehearse from the talk track. The other two are
 reference.
 
+### Slides
+
+| Deck | Use it when |
+|---|---|
+| [Intro: read-only first](slides/read-only-intro.md) | **Before this demo, with a network team new to automation.** Four jobs that only read the BIG-IP, then this demo as the next step |
+
 ---
 
 ## The 60-second version
