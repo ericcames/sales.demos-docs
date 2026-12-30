@@ -121,6 +121,8 @@ nav:
               - Talk Track: demos/network/panos/talk-track.md
               - Architecture: demos/network/panos/architecture.md
               - Objections: demos/network/panos/objections.md
+              - Slides:
+                  - "Intro: Read-Only First": demos/network/panos/slides/read-only-intro.md
       - Security, Identity and Governance:
           - Identity:
               - Overview: demos/identity/README.md
