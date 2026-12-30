@@ -22,7 +22,8 @@ section {
   color: var(--ink);
   background: #FFFFFF;
   padding: 110px 70px 60px 70px;
-  justify-content: flex-start;
+  /* Explicit: content starts under the masthead on every slide, not centred. */
+  display: flex; flex-direction: column; justify-content: flex-start;
 }
 section::after { /* page number */
   font-family: 'Red Hat Text', sans-serif; font-size: 16px; color: var(--muted);
@@ -114,3 +115,13 @@ code { font-family: 'Red Hat Mono', monospace; background: var(--panel); padding
 .node.aap b { color: #fff; }
 .node.cred { border-color: var(--rh-red); }
 .arrow { font-size: 34px; color: var(--rh-red); font-weight: 700; }
+
+/* Real screenshot with a caption (#204) */
+.screenshot { margin: 0; }
+.screenshot img { width: 100%; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: block; }
+.screenshot figcaption { font-size: 16px; color: var(--muted); margin-top: 8px; }
+.stack { display: flex; flex-direction: column; gap: 18px; }
+.badge { white-space: nowrap; }
+.job .bar { gap: 12px; }
+.lede { font-size: 22px; margin: 0 0 14px 0; }
+.lede .badge { vertical-align: middle; margin-right: 10px; }
