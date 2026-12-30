@@ -1,4 +1,4 @@
-# F5: start with jobs that change nothing
+# Intro: start with jobs that change nothing
 
 **Start here.** A 30-minute introduction for a network team that is wary of
 automation touching its load balancer. Every job in it only reads the BIG-IP.
@@ -13,15 +13,15 @@ change anything.
 | **Needs a live environment?** | For the live half. The slides stand alone |
 | **Status** | **Draft** ([#198](https://github.com/ericcames/sales.demos-docs/issues/198)). Screenshots are placeholders, and two of the four jobs are proposed, not built |
 
-[Present the slides](slides.html){ .md-button .md-button--primary }
-[Download for Google Slides](slides.pptx){ .md-button }
+[Present the slides](read-only-intro.html){ .md-button .md-button--primary }
+[Download for Google Slides](read-only-intro.pptx){ .md-button }
 
 In the browser, press **F** for full screen and **P** for the presenter view
 with speaker notes. In Google Slides, choose **File → Import slides** and pick
 the downloaded file. Each slide arrives as an image, so change the deck by
 editing its source, not in Slides.
 
-<iframe src="slides.html" title="F5: start with jobs that change nothing — slides" style="width: 100%; aspect-ratio: 16 / 9; border: 1px solid #d2d2d2;" loading="lazy"></iframe>
+<iframe src="../read-only-intro.html" title="F5: start with jobs that change nothing — slides" style="width: 100%; aspect-ratio: 16 / 9; border: 1px solid #d2d2d2;" loading="lazy"></iframe>
 
 ---
 
@@ -43,7 +43,7 @@ editing its source, not in Slides.
     | `F5 Day 2 - Audit` | NTP, syslog, banner, version and certificates against a standard | Proposed |
 
 5. **What's next.** App as code and rolling patching, in the
-   [F5 patching demo](../f5/README.md).
+   [F5 patching demo](../README.md).
 
 **What the demo is actually about** is trust. Every job ends with
 `changed=0`, and the team sees that for itself before automation ever asks for
@@ -54,11 +54,11 @@ write access.
 ## Changing the slides
 
 The deck's source is
-[`slides/f5-read-only.md`](https://github.com/ericcames/sales.demos-docs/blob/main/slides/f5-read-only.md),
+[`read-only-intro.marp.md`](https://github.com/ericcames/sales.demos-docs/blob/main/docs/demos/network/f5/slides/read-only-intro.marp.md),
 styled by the shared AAP theme in
-[`slides/theme/aap.css`](https://github.com/ericcames/sales.demos-docs/blob/main/slides/theme/aap.css).
+[`utilities/slides/aap.css`](https://github.com/ericcames/sales.demos-docs/blob/main/utilities/slides/aap.css).
 After editing either, re-render and commit the results:
 
 ```bash
-utilities/render-slides.sh f5-read-only
+utilities/render-slides.sh docs/demos/network/f5/slides/read-only-intro.marp.md
 ```

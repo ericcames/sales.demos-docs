@@ -73,6 +73,9 @@ markdown_extensions:
 # by URL and indexable.
 exclude_docs: |
   demos/_template/
+  # Slide deck sources (#202). The rendered .html and .pptx beside each one are
+  # what the site serves; utilities/render-slides.sh builds them.
+  *.marp.md
 
 nav:
   - Home: index.md
@@ -104,13 +107,14 @@ nav:
               - Objections: demos/edge-sno/objections.md
       - Network:
           - Overview: demos/network/README.md
-          - "F5: Start Read-Only": demos/network/f5-read-only/README.md
           - F5 Load Balancer:
               - Overview: demos/network/f5/README.md
               - Run Sheet: demos/network/f5/run-sheet.md
               - Talk Track: demos/network/f5/talk-track.md
               - Architecture: demos/network/f5/architecture.md
               - Objections: demos/network/f5/objections.md
+              - Slides:
+                  - "Intro: Read-Only First": demos/network/f5/slides/read-only-intro.md
           - Palo Alto Firewall:
               - Overview: demos/network/panos/README.md
               - Run Sheet: demos/network/panos/run-sheet.md
