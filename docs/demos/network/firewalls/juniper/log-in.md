@@ -17,5 +17,7 @@ ssh -p 2424 admin@<lab_fqdn>
 | `show ospf neighbor` | The Cisco device it shares routes with. `Full` is good |
 | `exit` | Leaves |
 
+![rtr3 answering show version](../../../../images/netlab-rtr3-show-version.png)
+
 The commands look different from Cisco's and Arista's. **That difference is the
 reason for the demo**: one playbook, whichever command line the device has.
