@@ -3,8 +3,8 @@
 All four devices use the user `admin` and the same password. It's in your vault
 file as `netlab_password`. Neither way below shows it on screen.
 
-Run these on your laptop, in your `sales.demos` folder. On another environment,
-change `sandbox` to its name.
+Run these on your laptop. If your `sales.demos` folder is somewhere else, change
+the `cd` line. On another environment, change `sandbox` to its name.
 
 ## Copy it to the clipboard
 
@@ -13,6 +13,7 @@ Best for a demo: paste it when `ssh` asks.
 === "Fedora"
 
     ```bash
+    cd ~/git-repos/sales.demos
     ansible-vault view playbooks/group_vars/all/secrets.yml \
       --vault-id sales.demos@~/secrets/.vault_pass_sales_demos \
       | python3 -c "import sys,yaml; print(yaml.safe_load(sys.stdin)['env_secrets']['sandbox']['netlab_password'], end='')" \
@@ -22,6 +23,7 @@ Best for a demo: paste it when `ssh` asks.
 === "Mac"
 
     ```bash
+    cd ~/git-repos/sales.demos
     ansible-vault view playbooks/group_vars/all/secrets.yml \
       --vault-id sales.demos@~/secrets/.vault_pass_sales_demos \
       | python3 -c "import sys,yaml; print(yaml.safe_load(sys.stdin)['env_secrets']['sandbox']['netlab_password'], end='')" \
@@ -40,6 +42,7 @@ Best for logging in several times: nothing to paste. It needs `sshpass`
 (`sudo dnf install sshpass` on Fedora).
 
 ```bash
+cd ~/git-repos/sales.demos
 export SSHPASS="$(ansible-vault view playbooks/group_vars/all/secrets.yml \
   --vault-id sales.demos@~/secrets/.vault_pass_sales_demos \
   | python3 -c "import sys,yaml; print(yaml.safe_load(sys.stdin)['env_secrets']['sandbox']['netlab_password'], end='')")"
@@ -60,6 +63,7 @@ it. Close the window or run `unset SSHPASS` to forget it.
 | Symptom | Do this |
 |---|---|
 | `REMOTE HOST IDENTIFICATION HAS CHANGED`, or `sshpass` stops without a message | The device may have a new identity since the lab was restarted or rebuilt. Run `ssh-keygen -R '[<lab_fqdn>]:2322'` with the port you're using, then log in again |
+| `Unable to read source file` | You're not in your `sales.demos` folder. Fix the `cd` line and run it again |
 | `KeyError: 'netlab_password'` | Your vault file has no lab password yet. See [If you want to run it live](README.md#if-you-want-to-run-it-live) |
 | The password is refused | The device is still starting. Cisco is slowest, at about four minutes |
 | The login hangs | The lab is stopped, or your laptop's address changed. See the [run sheet](run-sheet.md#recovery-moves) |
