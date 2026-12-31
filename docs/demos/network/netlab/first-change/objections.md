@@ -28,8 +28,8 @@ was asked, and say "it doesn't do that" first when it doesn't.
 
 ## "Does it work with ServiceNow?"
 
-> **"Yes, Ansible has a supported collection for it. It isn't connected in this
-> lab, so the two incident steps only show where it goes."**
+> **"Yes, you just saw it. Ansible has a supported collection for it. And if
+> ServiceNow is down, the repair still runs."**
 
 ---
 
@@ -58,4 +58,5 @@ was asked, and say "it doesn't do that" first when it doesn't.
 
 - **"Self-healing."** A person approved it, and that is the selling point.
 - **"All your devices."** It covers two vendors here.
-- **"It opened a ticket."** It did not. It said what it would record.
+- **"It follows your change process."** It opened an incident. A change request
+  would be a different step.

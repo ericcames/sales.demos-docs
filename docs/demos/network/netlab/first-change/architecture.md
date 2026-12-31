@@ -32,12 +32,22 @@ flowchart LR
     A["Check"] --> B{"Drift?"}
     B -->|no| Z["Done, nobody asked"]
     B -->|yes| O["Open<br/>incident"] --> Y["<b>Approval</b>"]
-    Y -->|rejected| X["Nothing changes"]
+    Y -->|rejected| X["Nothing is sent.<br/>Incident stays open"]
     Y -->|approved| F["Fix"] --> P["Prove"] --> K["Close<br/>incident"] --> G["Backup"]
 ```
 
 **Prove** is the same check again, set to fail if the device still differs. So the
 incident closes only when the device matches.
+
+### The ServiceNow incident
+
+- It needs `servicenow_host`, `servicenow_username` and `servicenow_password` in
+  the encrypted secrets file. **Without them the incident steps skip.**
+- If ServiceNow does not answer, the step says so and the repair goes on.
+- The instance is shared, so every incident carries a marker, and
+  [the playbook](https://github.com/ericcames/sales.demos/blob/4968e2f8b2daf0e0f50f3afcf84a33da314a1da7/playbooks/netlab_incident.yml)
+  refuses to change one without it.
+- It is filed under Network, for the group *Ansible West Tigers*.
 
 ---
 
@@ -57,7 +67,7 @@ incident closes only when the device matches.
 | Workflow, in Automation Orchestrator | `Network Lab Day 2 - Fix Drift (as code)` |
 | Job templates that only read | `Network Lab Day 2 - Check Standards`, `- Prove Standards` |
 | Job templates that change a device | `Network Lab Day 2 - Set Banner`, `- Fix Standards` |
-| Incident steps | `Network Lab Day 2 - Open Incident`, `- Close Incident` |
+| Incident steps | `Network Lab Day 2 - Open Incident`, `- Close Incident`, `- Note Rejection` |
 
 ---
 
@@ -78,8 +88,8 @@ Measured on sandbox, 2026-12-31.
 ## What does not work yet
 
 - **The Juniper (`rtr3`) is not covered.** The check says so each time.
-- **ServiceNow is not connected.** The incident steps say what they would record
-  ([sales.demos#243](https://github.com/ericcames/sales.demos/issues/243)).
+- **ServiceNow gets an incident, not a change request.** Requests and the CMDB are
+  separate work ([sales.demos#243](https://github.com/ericcames/sales.demos/issues/243)).
 - **Nothing starts the workflow by itself**
   ([sales.demos#1084](https://github.com/ericcames/sales.demos/issues/1084)).
 - **Changes do not survive a stop.** The devices always start from their original
