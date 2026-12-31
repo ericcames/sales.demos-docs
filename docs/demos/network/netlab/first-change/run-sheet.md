@@ -20,8 +20,9 @@
 3. **Launch `Network Lab Day 2 - Check Standards`.** The last line should say
    *Checked 3, 0 with drift*.
 4. **Launch `Network Lab Day 2 - Backup` once.** The last beat compares with it.
-5. **Check Automation Orchestrator.** Sign in **with AAP**, as the person who will
-   approve. Open **`Network Lab Day 2 - Fix Drift (as code)`** and run it once.
+5. **Check Automation Orchestrator.** In a **private window**, click **Log in with
+   Ansible Automation Platform** and sign in as `admin`. The button uses whoever is
+   already signed in to AAP, and only that `admin` can approve. Open **`Network Lab Day 2 - Fix Drift (as code)`** and run it once.
    With no drift it stops after the check and asks nobody. That proves the
    connection works.
 
@@ -93,7 +94,10 @@ On `rtr1`, `show running-config | include ntp` proves nothing changed.
 ## 7–9 · The first change
 
 Launch **`Network Lab Day 2 - Set Banner`** and keep the suggested text. Then open
-a new terminal and log in to `rtr1`. The message is there.
+a new terminal and log in to `rtr1`. The message names the device, says who may use
+it, shows your line, and says how to ask for a change.
+
+![The login message on rtr1: the device name, authorized users only, the line from the survey, and how to ask for a change](../../../../images/netlab-rtr1-login-message.png)
 
 > **"That's the first thing we've changed. Run it again and it does nothing,
 > because it's already right."**
@@ -135,7 +139,8 @@ Leave `target_host` as `rtr1`.
 | A job stays **pending** | The lab is stopped. Launch **`Network Lab Day 1 - Start`** |
 | Check Standards finds nothing after your change | You did not type `end`, or you typed the standard address. Look at `show running-config \| include ntp` |
 | The workflow stops after the check | There is no drift. Break it again, then rerun |
-| You cannot approve | You signed in to Automation Orchestrator without AAP. Sign out, and choose AAP |
+| **Approve** is grey | You used the local account. Open a private window and sign in with AAP as `admin` |
+| *Authentication failed* after the AAP button | The browser is signed in to AAP as a directory user. Use a private window, as `admin` |
 | Anything else in Automation Orchestrator | Launch **`Network Lab Day 2 - Fix Standards`** in AAP with the limit `rtr1`. Same fix, without the approval. Say that |
 
 ### After the meeting

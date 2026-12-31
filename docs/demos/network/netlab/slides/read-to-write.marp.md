@@ -242,18 +242,10 @@ Run it twice and the second run does nothing, because it's already right.
 </div>
 </div>
 </div>
-<div>
-
-```text
-Managed by Ansible.
-Changes made by hand will be found.
-
-rtr1#
-```
-
-<p class="small">What the next person to log in sees.</p>
-
-</div>
+<figure class="screenshot">
+<img src="../../../../images/netlab-rtr1-login-message.png" alt="The login message on rtr1">
+<figcaption>What the next person to log in sees</figcaption>
+</figure>
 </div>
 
 ---
