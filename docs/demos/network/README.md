@@ -13,13 +13,13 @@ The Network Lab runs on Azure, the other two on AWS.
 
 | Page | What it is |
 |---|---|
-| [Cisco](routers/README.md) | `rtr1` in the Network Lab: what a router is, and how to log in |
+| [Cisco](routers/cisco/README.md) | `rtr1` in the Network Lab: what a router is, and how to log in |
 
 ## Switches
 
 | Page | What it is |
 |---|---|
-| [Arista](switches/README.md) | `rtr2` and `rtr4` in the Network Lab |
+| [Arista](switches/arista/README.md) | `rtr2` and `rtr4` in the Network Lab |
 
 ## Firewalls
 
