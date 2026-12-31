@@ -99,13 +99,30 @@ On `rtr1`, `show running-config | include ntp` proves nothing changed.
 ## 7–9 · The first change
 
 Launch **`Network Lab Day 2 - Set Banner`** and keep the suggested text. Then open
-a new terminal and log in to `rtr1`. The message names the device, says who may use
-it, shows your line, and says how to ask for a change.
+a new terminal and log in to `rtr1`. The message says who may use the device,
+shows your line, and says how to ask for a change:
 
-![The login message on rtr1: the device name, authorized users only, the line from the survey, and how to ask for a change](../../../../images/netlab-rtr1-login-message.png)
+```text
+Network Lab
+
+AUTHORIZED USERS ONLY
+If you were not given access to this device, log out now.
+Activity on this device may be recorded.
+
+Managed by Ansible. Changes made by hand will be found.
+
+Need a change? Ask the network team to run it from
+Ansible Automation Platform.
+```
 
 > **"That's the first thing we've changed. Run it again and it does nothing,
 > because it's already right."**
+
+**Got a minute to spare?** Launch it again and change the limit from `rtr1` to
+`network`. All four devices get the same message. Log in to `rtr3`, the Juniper,
+to show it.
+
+> **"Same message, three vendors, one job. I never typed a Juniper command."**
 
 ---
 

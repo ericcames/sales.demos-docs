@@ -56,6 +56,7 @@ incident closes only when the device matches.
 | Question | Variable | Default |
 |---|---|---|
 | Which device (the workflow) | `target_host` | `rtr1`. Also `rtr2` and `rtr4` |
+| Which devices (Set Banner) | the limit | `rtr1`. `network` is all four |
 | Your line in the login message (Set Banner) | `banner_text` | *Managed by Ansible. Changes made by hand will be found.* |
 
 ---
