@@ -12,7 +12,7 @@ Talk tracks, run sheets, architecture guides, and design plans for the
 | **Linux administrators** | [OpenShift Virtualization](demos/virtualization/openshift-virtualization/README.md) | [Identity](demos/identity/idm/README.md), [Drift Remediation](demos/drift-remediation/README.md) |
 | **Windows administrators** | [OpenShift Virtualization, Windows run sheet](demos/virtualization/openshift-virtualization/run-sheet-windows.md) | [Identity with Active Directory](demos/identity/idm/README.md) |
 | **Cloud and platform engineers** | [Terraform and Ansible, together](demos/virtualization/terraform/README.md) | [Observability](demos/observability/grafana/README.md) |
-| **Network teams** | [F5 Load Balancer](demos/network/load-balancers/f5/README.md) | [Palo Alto Firewall](demos/network/firewalls/panos/README.md) |
+| **Network teams** | [Network Lab](demos/network/netlab/README.md) | [F5 Load Balancer](demos/network/load-balancers/f5/README.md), [Palo Alto Firewall](demos/network/firewalls/panos/README.md) |
 | **Security and compliance** | [Policy as Code](demos/policy-as-code/README.md) | [Drift Remediation](demos/drift-remediation/README.md), [Palo Alto Firewall](demos/network/firewalls/panos/README.md) |
 | **Automation leads** | [Automation Orchestrator](demos/automation-orchestrator/README.md) | [Private Automation Hub](demos/private-automation-hub/README.md), [MCP Servers](demos/mcp-servers/README.md) |
 | **Edge and remote sites** | [Single Node OpenShift](demos/edge-sno/README.md) | |
