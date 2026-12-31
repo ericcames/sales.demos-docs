@@ -52,8 +52,10 @@ Then put `sshpass -e` in front of any login:
 
 ```bash
 sshpass -e ssh -o PubkeyAuthentication=no -o StrictHostKeyChecking=accept-new \
-  -p 2322 admin@<lab_fqdn>
+  -o ServerAliveInterval=30 -p 2322 admin@<lab_fqdn>
 ```
+
+`ServerAliveInterval=30` stops a quiet login from freezing.
 
 Only this terminal window has the password, along with anything you start from
 it. Close the window or run `unset SSHPASS` to forget it.
@@ -66,4 +68,5 @@ it. Close the window or run `unset SSHPASS` to forget it.
 | `Unable to read source file` | You're not in your `sales.demos` folder. Fix the `cd` line and run it again |
 | `KeyError: 'netlab_password'` | Your vault file has no lab password yet. See [If you want to run it live](README.md#if-you-want-to-run-it-live) |
 | The password is refused | The device is still starting. Cisco is slowest, at about four minutes |
-| The login hangs | The lab is stopped, or your laptop's address changed. See the [run sheet](run-sheet.md#recovery-moves) |
+| An open login freezes and ignores typing | The connection dropped while it was idle. Press Enter, type `~.`, and log in again |
+| A new login hangs | The lab is stopped, or your laptop's address changed. See the [run sheet](run-sheet.md#recovery-moves) |

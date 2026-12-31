@@ -7,7 +7,7 @@ night, and `Network Lab Day 1 - Start` in AAP brings it back in about 4 minutes.
 [Get the password](../../netlab/password.md) first.
 
 ```bash
-ssh -p 2424 admin@<lab_fqdn>
+ssh -o ServerAliveInterval=30 -p 2424 admin@<lab_fqdn>
 ```
 
 | Type | It shows |

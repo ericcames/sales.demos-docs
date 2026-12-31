@@ -26,6 +26,9 @@
    With no drift it stops after the check and asks nobody. That proves the
    connection works.
 
+**Just before you start,** press Enter in the `rtr1` terminal. If it is frozen or
+logged out, log in again. The router may drop you after ten quiet minutes.
+
 **Tabs, in order:**
 
 1. AAP → **Templates**, filtered to `Network Lab Day 2`
@@ -137,6 +140,7 @@ Leave `target_host` as `rtr1`.
 | Symptom | Move |
 |---|---|
 | A job stays **pending** | The lab is stopped. Launch **`Network Lab Day 1 - Start`** |
+| An open terminal **freezes** | The idle connection dropped. Press Enter, type `~.`, and log in again |
 | Check Standards finds nothing after your change | You did not type `end`, or you typed the standard address. Look at `show running-config \| include ntp` |
 | The workflow stops after the check | There is no drift. Break it again, then rerun |
 | **Approve** is grey | You used the local account. Open a private window and sign in with AAP as `admin` |
