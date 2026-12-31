@@ -35,7 +35,8 @@ logged out, log in again. The router may drop you after ten quiet minutes.
 1. AAP → **Templates**, filtered to `Network Lab Day 2`
 2. A terminal, logged in to `rtr1`
 3. Automation Orchestrator, on the workflow
-4. The backup repository's commit list on GitHub
+4. ServiceNow, on the incident list, newest first
+5. The backup repository's commit list on GitHub
 
 ---
 
@@ -114,13 +115,16 @@ In Automation Orchestrator, run **`Network Lab Day 2 - Fix Drift (as code)`**.
 Leave `target_host` as `rtr1`.
 
 1. **Check** finds the change, and the condition sends it on.
-2. **Open incident** says what it would record. ServiceNow is not connected yet.
-   Say so.
-3. **The approval** shows the device and the commands. Read them aloud, then
-   approve.
+2. **Open incident** creates a ticket. Refresh ServiceNow and open it: the device,
+   the commands, and a link to the job.
+3. **The approval** shows the device, the commands and the incident number. Read
+   them aloud, then approve.
 4. **Fix** sends those commands. **Prove** checks again, and would fail if the
    router still differed.
-5. **Backup** saves the result. Refresh the commit list and open the newest one.
+5. **Close incident** resolves the ticket. Refresh it and show the closing note.
+6. **Backup** saves the result. Refresh the commit list and open the newest one.
+
+![Fix Drift waiting for approval, with the device, the commands and the incident number](../../../../images/netlab-fix-drift-approval.png)
 
 > **"Nobody typed on the router. A person still said yes. And there's a record of
 > both."**
@@ -146,6 +150,7 @@ Leave `target_host` as `rtr1`.
 | The workflow stops after the check | There is no drift. Break it again, then rerun |
 | **Approve** is grey | You used the local account. Sign out, and sign in with AAP as an [approver](#who-can-approve) |
 | *Authentication failed* after the AAP button | You are signed in to AAP as a directory user, and this environment does not allow that yet. Use a private window, as the AAP `admin` |
+| No incident opens | The repair goes on without it, and the approval says *No incident was opened*. Carry on, and say ServiceNow did not answer |
 | Anything else in Automation Orchestrator | Launch **`Network Lab Day 2 - Fix Standards`** in AAP with the limit `rtr1`. Same fix, without the approval. Say that |
 
 ### Who can approve
@@ -160,5 +165,7 @@ Directory users, such as those from IdM, can sign in only where AAP's
 `ALLOW_OAUTH2_FOR_EXTERNAL_USERS` setting is on. Today that is sandbox.
 
 ### After the meeting
+
+If you rejected a run, resolve its incident. The ServiceNow instance is shared.
 
 Launch **`Network Lab Day 1 - Stop`**. The devices forget everything you did.

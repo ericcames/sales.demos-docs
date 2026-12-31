@@ -279,19 +279,19 @@ Run it twice and the second run does nothing, because it's already right.
 <div>
 
 - **No drift?** It stops, and nobody is asked
-- **Rejected?** Nothing changes
+- **Rejected?** Nothing is sent, and the ticket stays open
 
 </div>
 <div>
 
 - **Fix didn't work?** The run fails and says so
-- An incident step sits on each side, ready for your ticket system
+- **ServiceNow** gets an incident first, and it closes only after the proof
 
 </div>
 </div>
 
 <!--
-Speaker: ServiceNow is not connected in this lab. Say so. Automation Orchestrator runs this workflow.
+Speaker: Automation Orchestrator runs this workflow. It is an incident, not a change request. Say so if asked.
 -->
 
 ---
@@ -300,14 +300,14 @@ Speaker: ServiceNow is not connected in this lab. Say so. Automation Orchestrato
 
 <br>
 
-> **Network lead: rtr1 differs from the time server standard. Approve sending these commands to it?**
+> **Network lead: rtr1 differs from the time server standard. Approve sending these commands to it? (Incident INC0011705)**
 >
 > `ntp server vrf clab-mgmt 172.20.20.1`
 > `no ntp server vrf clab-mgmt 203.0.113.9`
 
 <br>
 
-<p class="big">Not "trust me". The device, and the exact commands.</p>
+<p class="big">Not "trust me". The device, the exact commands, and the ticket.</p>
 
 ---
 
@@ -336,7 +336,7 @@ Logging, access lists and interfaces work the same way. Only the standard change
 <div class="cols-3">
 <div class="card now"><h3>✓ Read</h3>Facts, report, backup</div>
 <div class="card now"><h3>✓ Change</h3>Check a standard, fix it after approval, prove it</div>
-<div class="card"><h3>Grow</h3>Your devices, your standards, your ticket system. Then let a change start the check itself.</div>
+<div class="card"><h3>Grow</h3>Your devices, your standards, your approvers. Then let a change start the check itself.</div>
 </div>
 
 <br>

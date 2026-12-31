@@ -67,16 +67,23 @@ engineer can review. That is where trust starts.
 
 > **"It checked, it found the Friday change, and now it's stopped. It's waiting for
 > a person. Here's the device, here are the commands. Same two lines you just
-> read."**
+> read. And it's already opened the ticket."**
 
 Approve. While it runs:
 
 > **"It sends those commands and nothing else. Then it checks again, because
 > 'the job was green' isn't proof. The router matching the standard is proof."**
 
-Open the commit:
+Open the incident, then the commit:
 
-> **"And that's your record. What it was, what it is now, and when."**
+> **"The ticket's resolved, and nobody typed it. It closed because the router
+> matched, not because somebody was tired of looking at it. And here's the change
+> itself: what it was, what it is now, and when."**
+
+If someone asks what happens when you say no:
+
+> **"Nothing is sent, and the ticket stays open with a note. The router's still
+> wrong, so somebody still owns it."**
 
 **Why this beat exists.** It answers the question they came with.
 
@@ -87,8 +94,8 @@ Open the commit:
 Say these before anyone asks:
 
 - **It covers time servers on the Cisco and Arista devices.** The Juniper is next.
-- **ServiceNow is not connected in this lab.** The incident steps show where it
-  goes.
+- **The ticket is an incident, not a change request.** Many teams would want a
+  change request here. The approval is in Automation Orchestrator.
 - **I started the workflow.** Starting it from the change itself comes later.
 
 ---
@@ -111,4 +118,4 @@ Links are pinned to commits of `ericcames/sales.demos`.
 | A second banner run changes nothing | [`netlab_banner.yml`](https://github.com/ericcames/sales.demos/blob/b77638f89bd24df741131162309356480892c1c6/playbooks/netlab_banner.yml) |
 | No drift, no approval, and a rejection changes nothing | [`ao_workflows.yml`](https://github.com/ericcames/sales.demos/blob/456e1329c1472d6b7d0750dce4cdbbe1fd5aaf6f/inventory/group_vars/aap/ao_workflows.yml) (`Network Lab Day 2 - Fix Drift (as code)`) |
 | Prove fails if the router still differs | [`netlab_standards.yml`](https://github.com/ericcames/sales.demos/blob/456e1329c1472d6b7d0750dce4cdbbe1fd5aaf6f/playbooks/netlab_standards.yml) ("Stop if a device still differs") |
-| ServiceNow is not connected | [`netlab_incident.yml`](https://github.com/ericcames/sales.demos/blob/456e1329c1472d6b7d0750dce4cdbbe1fd5aaf6f/playbooks/netlab_incident.yml) |
+| The incident opens with the commands, and is resolved only after the proof. A rejection leaves it open | [`netlab_incident.yml`](https://github.com/ericcames/sales.demos/blob/4968e2f8b2daf0e0f50f3afcf84a33da314a1da7/playbooks/netlab_incident.yml) |
