@@ -4,6 +4,7 @@ The [Network Lab](../../netlab/README.md) must be running. It is stopped every
 night, and `Network Lab Day 1 - Start` in AAP brings it back in about 4 minutes.
 
 `lab_fqdn` is on any host in AAP's `Network Lab` inventory. The user is `admin`.
+[Get the password](../../netlab/password.md) first.
 
 ```bash
 ssh -p 2424 admin@<lab_fqdn>

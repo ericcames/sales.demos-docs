@@ -23,7 +23,8 @@ in [`talk-track.md`](talk-track.md). Rehearse from that, present from this.
    with the address [checkip.amazonaws.com](https://checkip.amazonaws.com) shows.
 4. **Launch `Network Lab Day 2 - Backup` once.** This is the clean copy that Beat
    4 compares with.
-5. Put the router password somewhere you can paste it from, off screen.
+5. [Copy the router password to your clipboard](password.md#copy-it-to-the-clipboard).
+   It never shows on screen.
 
 **Demo in the evening?** On sandbox the lab stops at 6:20 PM and 10:20 PM Phoenix
 time. Turn off that schedule in AAP first.
