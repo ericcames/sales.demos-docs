@@ -37,8 +37,8 @@ time. Turn off that schedule in AAP first.
 4. AAP → **Topology View**
 
 ```bash
-ssh -p 2322 admin@<lab_fqdn>    # rtr1, Cisco
-ssh -p 2424 admin@<lab_fqdn>    # rtr3, Juniper
+ssh -o ServerAliveInterval=30 -p 2322 admin@<lab_fqdn>    # rtr1, Cisco
+ssh -o ServerAliveInterval=30 -p 2424 admin@<lab_fqdn>    # rtr3, Juniper
 ```
 
 ---
@@ -137,7 +137,8 @@ Show **Topology View**. Say all three:
 | Symptom | Move |
 |---|---|
 | A job stays **pending** | The lab is stopped. Launch **`Network Lab Day 1 - Start`** and talk through the architecture |
-| The terminal hangs | Your address changed. Launch **`Network Lab Day 1 - Set Laptop Address`** |
+| An open terminal **freezes** | The idle connection dropped. Press Enter, type `~.`, and log in again |
+| A new login **hangs** | Your address changed. Launch **`Network Lab Day 1 - Set Laptop Address`** |
 | The report page does not open | Launch **`Network Lab Day 2 - Report`** again. Its last line is the link |
 | Backup says nothing has changed | You did not type `end`, or the change was already there. Change the wording and launch again |
 | A device refuses the password | It is still starting. Cisco is slowest, at about four minutes |
