@@ -52,7 +52,7 @@ reference.
 4. Change a rule by hand on the firewall. **`Palo Alto Day 2 - 0 Undo a Manual
    Change`** shows exactly what changed, waits for approval, and undoes it.
 
-![The app, opened through the firewall](../../../images/panos-app-page.png)
+![The app, opened through the firewall](../../../../images/panos-app-page.png)
 
 *The app, opened through the firewall on 2026-12-25. The server behind it has no
 public address.*
@@ -80,9 +80,9 @@ leaves a record.
 
 ## Related
 
-- [F5: patch servers with the app staying up](../f5/README.md): the other
+- [F5: patch servers with the app staying up](../../load-balancers/f5/README.md): the other
   network demo
-- [Drift Remediation](../../drift-remediation/README.md): the same idea on a Linux
+- [Drift Remediation](../../../drift-remediation/README.md): the same idea on a Linux
   server, with AI proposing the fix
-- [Terraform and Ansible, together](../../virtualization/terraform/README.md): how the servers get
+- [Terraform and Ansible, together](../../../virtualization/terraform/README.md): how the servers get
   built

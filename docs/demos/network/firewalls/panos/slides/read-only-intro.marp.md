@@ -128,7 +128,7 @@ Speaker: Open AAP, filter templates by the read-only label. That list is today's
 <p class="lede"><span class="badge ro">Read-only</span><b>Palo Alto Day 2 - Gather Facts</b> · model, version, sessions, every zone, and every rule <b>with how often it was used</b>.</p>
 
 <figure class="screenshot">
-<img src="../../../../images/panos-security-rules.png" alt="The firewall's security rules">
+<img src="../../../../../images/panos-security-rules.png" alt="The firewall's security rules">
 <figcaption>The rules it reads, as the firewall shows them. A rule used 0 times is the one nobody can explain.</figcaption>
 </figure>
 
@@ -159,7 +159,7 @@ The web server has no public address. The only way in is through the firewall.
 </div>
 </div>
 <figure class="screenshot">
-<img src="../../../../images/panos-app-page.png" alt="The app, reached through the firewall">
+<img src="../../../../../images/panos-app-page.png" alt="The app, reached through the firewall">
 <figcaption>The app, reached through the firewall</figcaption>
 </figure>
 </div>

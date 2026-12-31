@@ -241,7 +241,7 @@ because the commit subjects here already read that way.
 | What changed, and when | `git log`, plus the closed issue and merged PR |
 | Why a convention exists | [sales.demos/CLAUDE.md](https://github.com/ericcames/sales.demos/blob/main/CLAUDE.md) |
 | What is planned | [ROADMAP.md](https://github.com/ericcames/sales.demos/blob/main/ROADMAP.md) |
-| What happened before 2026-09-10 | the [archive](../reference/history/README.md) in this repo |
+| What happened before 2026-09-10 | the [archive](history/README.md) in this repo |
 
 No per-PR artifact replaced it. Writing a decision record every merge would
 rename the work rather than retire it. Durable conventions come to `CLAUDE.md`,

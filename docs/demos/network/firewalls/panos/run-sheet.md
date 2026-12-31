@@ -67,7 +67,7 @@ and a question about usage data.
 
 Show the app. Then show the status page spinning.
 
-![The app, opened through the firewall](../../../images/panos-app-page.png)
+![The app, opened through the firewall](../../../../images/panos-app-page.png)
 
 > **"Same server, two pages. One has a firewall rule and one doesn't. How long
 > does it take to get the second one opened where you work?"**
@@ -86,7 +86,7 @@ Launch **`Palo Alto Day 2 - 0 Firewall Change Request`** and keep the defaults:
 
 It stops at **Firewall Change Approval**.
 
-![The change request waiting for a person, in AAP](../../../images/panos-approval.png)
+![The change request waiting for a person, in AAP](../../../../images/panos-approval.png)
 
 Open the first job's log and show who,
 where, why, and the one rule it will add.
@@ -97,12 +97,12 @@ where, why, and the one rule it will add.
 Approve it. The rule takes about a minute and a half to go in. **Fill it** by
 showing the workflow graph. Then refresh the status page.
 
-![The status page, now that a rule allows it](../../../images/panos-status-page.png)
+![The status page, now that a rule allows it](../../../../images/panos-status-page.png)
 
 On the firewall, refresh the rules and open the new one. Its description holds
 the reason.
 
-![The firewall's security rules, with the new one](../../../images/panos-security-rules.png)
+![The firewall's security rules, with the new one](../../../../images/panos-security-rules.png)
 
 ---
 

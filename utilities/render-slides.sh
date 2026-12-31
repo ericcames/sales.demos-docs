@@ -2,7 +2,7 @@
 # Render every slide deck under docs/ (#198, #202).
 #
 #   utilities/render-slides.sh                                      # every deck
-#   utilities/render-slides.sh docs/demos/network/f5/slides/read-only-intro.marp.md
+#   utilities/render-slides.sh docs/demos/network/load-balancers/f5/slides/read-only-intro.marp.md
 #
 # A deck is any docs/**/<name>.marp.md. It renders beside itself to:
 #   <name>.html  presented in the browser (F = full screen, P = presenter view)

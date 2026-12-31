@@ -54,11 +54,11 @@ write access.
 ## Changing the slides
 
 The deck's source is
-[`read-only-intro.marp.md`](https://github.com/ericcames/sales.demos-docs/blob/main/docs/demos/network/f5/slides/read-only-intro.marp.md),
+[`read-only-intro.marp.md`](https://github.com/ericcames/sales.demos-docs/blob/main/docs/demos/network/load-balancers/f5/slides/read-only-intro.marp.md),
 styled by the shared AAP theme in
 [`utilities/slides/aap.css`](https://github.com/ericcames/sales.demos-docs/blob/main/utilities/slides/aap.css).
 After editing either, re-render and commit the results:
 
 ```bash
-utilities/render-slides.sh docs/demos/network/f5/slides/read-only-intro.marp.md
+utilities/render-slides.sh docs/demos/network/load-balancers/f5/slides/read-only-intro.marp.md
 ```
