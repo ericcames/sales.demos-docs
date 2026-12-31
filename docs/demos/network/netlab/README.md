@@ -22,8 +22,8 @@ for a network team that is new to automation.
 
 | Name | Device | What it is |
 |---|---|---|
-| `rtr1` | Cisco C8000V | [A router](../routers/README.md): joins networks together |
-| `rtr2`, `rtr4` | Arista vEOS | [Data center switches](../switches/README.md), which can also route |
+| `rtr1` | Cisco C8000V | [A router](../routers/cisco/README.md): joins networks together |
+| `rtr2`, `rtr4` | Arista vEOS | [Data center switches](../switches/arista/README.md), which can also route |
 | `rtr3` | Juniper vSRX | [A firewall](../firewalls/juniper/README.md) that can also route, which is its job here |
 
 They are the vendors' own software, running as virtual machines on one Azure

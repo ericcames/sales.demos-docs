@@ -64,6 +64,9 @@ plugins:
         demos/network/f5/architecture.md: demos/network/load-balancers/f5/architecture.md
         demos/network/f5/objections.md: demos/network/load-balancers/f5/objections.md
         demos/network/f5/slides/read-only-intro.md: demos/network/load-balancers/f5/slides/read-only-intro.md
+        # One folder for each vendor (#210).
+        demos/network/routers/README.md: demos/network/routers/cisco/README.md
+        demos/network/switches/README.md: demos/network/switches/arista/README.md
 
 markdown_extensions:
   - tables
@@ -127,11 +130,17 @@ nav:
               - Architecture: demos/network/netlab/architecture.md
               - Objections: demos/network/netlab/objections.md
           - Routers:
-              - Cisco: demos/network/routers/README.md
+              - Cisco:
+                  - Overview: demos/network/routers/cisco/README.md
+                  - Log In: demos/network/routers/cisco/log-in.md
           - Switches:
-              - Arista: demos/network/switches/README.md
+              - Arista:
+                  - Overview: demos/network/switches/arista/README.md
+                  - Log In: demos/network/switches/arista/log-in.md
           - Firewalls:
-              - Juniper: demos/network/firewalls/juniper/README.md
+              - Juniper:
+                  - Overview: demos/network/firewalls/juniper/README.md
+                  - Log In: demos/network/firewalls/juniper/log-in.md
               - Palo Alto:
                   - Overview: demos/network/firewalls/panos/README.md
                   - Run Sheet: demos/network/firewalls/panos/run-sheet.md

@@ -12,23 +12,9 @@ routing is the job it has in the lab.
 For a demo about firewall *rules*, use
 [Palo Alto](../panos/README.md). Nothing here changes a Juniper security policy.
 
-## Log in from your laptop
+## Log in
 
-`lab_fqdn` is on any host in AAP's `Network Lab` inventory. The user is `admin`.
-
-```bash
-ssh -p 2424 admin@<lab_fqdn>
-```
-
-| Type | It shows |
-|---|---|
-| `show version` | Model and software version |
-| `show interfaces terse` | Every connection, its address, and whether it is up |
-| `show ospf neighbor` | The Cisco device it shares routes with. `Full` is good |
-| `exit` | Leaves |
-
-The commands look different from Cisco's and Arista's. **That difference is the
-reason for the demo**: one playbook, whichever command line the device has.
+[Log in from your laptop](log-in.md) to `rtr3`, with a few commands to try.
 
 ## How Ansible talks to it
 
