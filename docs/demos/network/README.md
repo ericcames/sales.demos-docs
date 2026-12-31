@@ -8,6 +8,7 @@ The Network Lab runs on Azure, the other two on AWS.
 | Demo | What it shows |
 |---|---|
 | [Network Lab](netlab/README.md) | Cisco, Arista and Juniper devices, one playbook. Read, report and back up, without changing anything |
+| [Your first network change](netlab/first-change/README.md) | The next step, in the same lab: a small change, then drift found and fixed after an approval |
 
 ## Routers
 

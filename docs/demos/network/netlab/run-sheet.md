@@ -15,7 +15,7 @@ in [`talk-track.md`](talk-track.md). Rehearse from that, present from this.
 ## Before you start (20 minutes ahead)
 
 1. **Wake the lab.** Launch **`Network Lab Day 1 - Start`** and wait for green,
-   about four minutes. Not built yet? Launch **`Network Lab Day 1 - 0 Workflow`** instead and allow
+   about five minutes. The last job ends with the link to the report page. Not built yet? Launch **`Network Lab Day 1 - 0 Workflow`** instead and allow
    half an hour.
 2. **Find the lab's address.** AAP → **Hosts** → `rtr1` → `lab_fqdn`.
 3. **Log in to rtr1 now**, so a changed laptop address surprises you here and
@@ -111,8 +111,8 @@ Show **Topology View**. Say all three:
 
 1. The devices are virtual. Real hardware has more ports, not a different
    command line.
-2. Nothing here changed a device from Ansible. That's the next demo, and it asks
-   for approval.
+2. Nothing here changed a device from Ansible. That's
+   [the next demo](first-change/README.md), and it asks for approval.
 3. The jobs ran on a small server next to the devices, not on AAP itself. That is
    how you'd reach a branch office.
 
@@ -138,7 +138,7 @@ Show **Topology View**. Say all three:
 |---|---|
 | A job stays **pending** | The lab is stopped. Launch **`Network Lab Day 1 - Start`** and talk through the architecture |
 | The terminal hangs | Your address changed. Launch **`Network Lab Day 1 - Set Laptop Address`** |
-| The report page does not open | Launch **`Network Lab Day 2 - Report`** again. The page does not survive a stop |
+| The report page does not open | Launch **`Network Lab Day 2 - Report`** again. Its last line is the link |
 | Backup says nothing has changed | You did not type `end`, or the change was already there. Change the wording and launch again |
 | A device refuses the password | It is still starting. Cisco is slowest, at about four minutes |
 

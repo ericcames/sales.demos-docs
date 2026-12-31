@@ -128,14 +128,15 @@ about four.
 
 ## What does not work yet
 
-- **Nothing changes a device.** There is no approval story here; use
-  [Palo Alto](../firewalls/panos/README.md) for that.
+- **Nothing in this demo changes a device.** For that, and for the approval, use
+  [Your first network change](first-change/README.md).
 - **A backup cannot be put back.**
 - **Changes do not survive a stop.** The devices always start from their original
   configurations.
 - **Juniper shows less detail on the report page** than the others. The module
   that reads it fails on this version, and the report falls back to the basics.
-- **The report page does not survive a stop.** Launch the report again.
+- **The report page does not survive a stop.** Start rebuilds it and ends with its
+  link.
 
 ---
 

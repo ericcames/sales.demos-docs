@@ -6,7 +6,8 @@ draws a report of the network, saves every configuration to git, and shows a
 change someone made by hand.
 
 **Nothing in this demo changes a device through Ansible.** It is the first step
-for a network team that is new to automation.
+for a network team that is new to automation. The
+[slides](slides/read-to-write.md) cover this demo and the next one.
 
 | | |
 |---|---|
@@ -74,9 +75,17 @@ This lab stands on other people's work. Please keep these links if you reuse it.
 | Project | What we use |
 |---|---|
 | [redhatautomation/containerlab_azure](https://gitlab.com/redhatautomation/containerlab_azure) | The network's layout, the starting configurations and the device images. Downloaded when the lab is built |
-| [network-automation/toolkit](https://github.com/network-automation/toolkit) (GPL-3.0) | The roles that read, back up and report on the devices. Downloaded when a job runs |
+| [network-automation/toolkit](https://github.com/network-automation/toolkit) (GPL-3.0) | The roles that read, back up and report on the devices. Downloaded from [our unchanged fork](https://github.com/ericcames/network-toolkit) when a job runs |
 | [rhpds/zt-network-automation-workshop](https://github.com/rhpds/zt-network-automation-workshop) (MIT, © 2025 Sean Cavanaugh) | How the devices restart with their server, and the fix for slow Cisco starts |
 | [containerlab](https://containerlab.dev) and [vrnetlab](https://github.com/hellt/vrnetlab) | What runs the devices |
+
+---
+
+## Next: your first change
+
+[Your first network change with Ansible](first-change/README.md) uses the same lab.
+It makes one small change, then finds a change made by hand and puts it back after
+an approval.
 
 ---
 
