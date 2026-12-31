@@ -18,5 +18,7 @@ ssh -p 2325 admin@<lab_fqdn>    # rtr4
 | `show lldp neighbors` | What is plugged in at the other end |
 | `exit` | Leaves |
 
+![rtr2 answering show version](../../../../images/netlab-rtr2-show-version.png)
+
 Many of the commands match Cisco's. That is on purpose: Arista made its command
 line familiar to people who already knew Cisco.
