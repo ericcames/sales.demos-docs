@@ -51,6 +51,19 @@ plugins:
         demos/terraform/talk-track.md: demos/virtualization/terraform/talk-track.md
         demos/terraform/architecture.md: demos/virtualization/terraform/architecture.md
         demos/terraform/objections.md: demos/virtualization/terraform/objections.md
+        # Grouped by kind of device (#207).
+        demos/network/panos/README.md: demos/network/firewalls/panos/README.md
+        demos/network/panos/run-sheet.md: demos/network/firewalls/panos/run-sheet.md
+        demos/network/panos/talk-track.md: demos/network/firewalls/panos/talk-track.md
+        demos/network/panos/architecture.md: demos/network/firewalls/panos/architecture.md
+        demos/network/panos/objections.md: demos/network/firewalls/panos/objections.md
+        demos/network/panos/slides/read-only-intro.md: demos/network/firewalls/panos/slides/read-only-intro.md
+        demos/network/f5/README.md: demos/network/load-balancers/f5/README.md
+        demos/network/f5/run-sheet.md: demos/network/load-balancers/f5/run-sheet.md
+        demos/network/f5/talk-track.md: demos/network/load-balancers/f5/talk-track.md
+        demos/network/f5/architecture.md: demos/network/load-balancers/f5/architecture.md
+        demos/network/f5/objections.md: demos/network/load-balancers/f5/objections.md
+        demos/network/f5/slides/read-only-intro.md: demos/network/load-balancers/f5/slides/read-only-intro.md
 
 markdown_extensions:
   - tables
@@ -107,22 +120,24 @@ nav:
               - Objections: demos/edge-sno/objections.md
       - Network:
           - Overview: demos/network/README.md
-          - F5 Load Balancer:
-              - Overview: demos/network/f5/README.md
-              - Run Sheet: demos/network/f5/run-sheet.md
-              - Talk Track: demos/network/f5/talk-track.md
-              - Architecture: demos/network/f5/architecture.md
-              - Objections: demos/network/f5/objections.md
-              - Slides:
-                  - "Intro: Read-Only First": demos/network/f5/slides/read-only-intro.md
-          - Palo Alto Firewall:
-              - Overview: demos/network/panos/README.md
-              - Run Sheet: demos/network/panos/run-sheet.md
-              - Talk Track: demos/network/panos/talk-track.md
-              - Architecture: demos/network/panos/architecture.md
-              - Objections: demos/network/panos/objections.md
-              - Slides:
-                  - "Intro: Read-Only First": demos/network/panos/slides/read-only-intro.md
+          - Firewalls:
+              - Palo Alto:
+                  - Overview: demos/network/firewalls/panos/README.md
+                  - Run Sheet: demos/network/firewalls/panos/run-sheet.md
+                  - Talk Track: demos/network/firewalls/panos/talk-track.md
+                  - Architecture: demos/network/firewalls/panos/architecture.md
+                  - Objections: demos/network/firewalls/panos/objections.md
+                  - Slides:
+                      - "Intro: Read-Only First": demos/network/firewalls/panos/slides/read-only-intro.md
+          - Load Balancers:
+              - F5:
+                  - Overview: demos/network/load-balancers/f5/README.md
+                  - Run Sheet: demos/network/load-balancers/f5/run-sheet.md
+                  - Talk Track: demos/network/load-balancers/f5/talk-track.md
+                  - Architecture: demos/network/load-balancers/f5/architecture.md
+                  - Objections: demos/network/load-balancers/f5/objections.md
+                  - Slides:
+                      - "Intro: Read-Only First": demos/network/load-balancers/f5/slides/read-only-intro.md
       - Security, Identity and Governance:
           - Identity:
               - Overview: demos/identity/README.md

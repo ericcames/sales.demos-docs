@@ -100,8 +100,8 @@ vm_role: web
 
 A nightly schedule is the backstop, at 6:30 PM for Linux and 6:45 PM for Windows
 (America/Phoenix). It has removed real servers on its own, on 2026-12-25 (jobs
-653 and 654). It keeps the [F5](../network/f5/README.md) and
-[Palo Alto](../network/panos/README.md) servers, which are stopped at night instead.
+653 and 654). It keeps the [F5](../network/load-balancers/f5/README.md) and
+[Palo Alto](../network/firewalls/panos/README.md) servers, which are stopped at night instead.
 
 **Tear AWS down before the OpenShift cluster expires.** Terraform's record of what it
 built is stored in the cluster. If that goes first, find the leftovers by the tag

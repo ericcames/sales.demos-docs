@@ -3,10 +3,19 @@
 Demos where Ansible changes network devices, and shows who approved the change.
 Both run on AWS.
 
+## Firewalls
+
 | Demo | What it shows |
 |---|---|
-| [F5 Load Balancer](f5/README.md) | Two web servers behind a BIG-IP. Ansible patches the servers while the app stays up |
-| [Palo Alto Firewall](panos/README.md) | A web server behind a firewall. Access changes ask for approval first, and an attacker's address is blocked in seconds |
+| [Palo Alto Firewall](firewalls/panos/README.md) | A web server behind a firewall. Access changes ask for approval first, and an attacker's address is blocked in seconds |
+
+## Load balancers
+
+| Demo | What it shows |
+|---|---|
+| [F5 Load Balancer](load-balancers/f5/README.md) | Two web servers behind a BIG-IP. Ansible patches the servers while the app stays up |
+
+## Before you build
 
 Length and status are in the [demo list](../README.md#use-cases).
 
