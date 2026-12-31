@@ -166,7 +166,7 @@ carry on.
 | `decide` fails | Say so: *"the AI's answer was refused, and nothing ran"*. Launch **Linux Day 2 - Fix SELinux** in AAP. Afterwards run the preflight, which names the model problem |
 | The run ends without asking | The server was already compliant. Check that `getenforce` says `Permissive` |
 | Two runs appear | SELinux was switched off twice. Approve one and reject the other |
-| You can't approve | Only the named approver can. Sign in through AAP as the environment's admin user |
+| You can't approve | Only a named approver can. Sign in through AAP as one of [these people](../network/netlab/first-change/run-sheet.md#who-can-approve) |
 
 More causes and fixes:
 [Orchestrator troubleshooting](../automation-orchestrator/troubleshooting.md).

@@ -203,7 +203,7 @@ automated steps, about the same as on OpenShift.
 | Only SELinux going permissive is reported | Other drift is found only when someone gathers facts |
 | One fix is allowed | Adding another means changing the workflow, not only the prompt |
 | **Run** in AO works on every Linux VM | Nobody reported a server, so the workflow uses the whole `linuxweb` group. Start it by breaking a server instead |
-| One named approver | It is the environment's AAP admin user. AAP groups are not mapped into AO |
+| Approvers are named people | The environment's AAP admin user, and the names in `ao_approvers`. AAP groups are not mapped into AO |
 
 ---
 
