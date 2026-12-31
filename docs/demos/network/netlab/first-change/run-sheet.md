@@ -20,9 +20,10 @@
 3. **Launch `Network Lab Day 2 - Check Standards`.** The last line should say
    *Checked 3, 0 with drift*.
 4. **Launch `Network Lab Day 2 - Backup` once.** The last beat compares with it.
-5. **Check Automation Orchestrator.** In a **private window**, click **Log in with
-   Ansible Automation Platform** and sign in as `admin`. The button uses whoever is
-   already signed in to AAP, and only that `admin` can approve. Open **`Network Lab Day 2 - Fix Drift (as code)`** and run it once.
+5. **Check Automation Orchestrator.** Click **Log in with Ansible Automation
+   Platform**. It signs you in as whoever is already signed in to AAP in that
+   browser, and that must be an [approver](#who-can-approve). Open
+   **`Network Lab Day 2 - Fix Drift (as code)`** and run it once.
    With no drift it stops after the check and asks nobody. That proves the
    connection works.
 
@@ -143,9 +144,20 @@ Leave `target_host` as `rtr1`.
 | An open terminal **freezes** | The idle connection dropped. Press Enter, type `~.`, and log in again |
 | Check Standards finds nothing after your change | You did not type `end`, or you typed the standard address. Look at `show running-config \| include ntp` |
 | The workflow stops after the check | There is no drift. Break it again, then rerun |
-| **Approve** is grey | You used the local account. Open a private window and sign in with AAP as `admin` |
-| *Authentication failed* after the AAP button | The browser is signed in to AAP as a directory user. Use a private window, as `admin` |
+| **Approve** is grey | You used the local account. Sign out, and sign in with AAP as an [approver](#who-can-approve) |
+| *Authentication failed* after the AAP button | You are signed in to AAP as a directory user, and this environment does not allow that yet. Use a private window, as the AAP `admin` |
 | Anything else in Automation Orchestrator | Launch **`Network Lab Day 2 - Fix Standards`** in AAP with the limit `rtr1`. Same fix, without the approval. Say that |
+
+### Who can approve
+
+The AAP `admin`, and the names in `ao_approvers` in
+[`ao_workflows.yml`](https://github.com/ericcames/sales.demos/blob/main/inventory/group_vars/aap/ao_workflows.yml).
+On a new environment, each person signs in to Automation Orchestrator once. Then
+[`/sales-demos-orchestrator-workflow`](https://github.com/ericcames/sales.demos/blob/main/.claude/skills/sales-demos-orchestrator-workflow/SKILL.md)
+loads the workflows again and adds them.
+
+Directory users, such as those from IdM, can sign in only where AAP's
+`ALLOW_OAUTH2_FOR_EXTERNAL_USERS` setting is on. Today that is sandbox.
 
 ### After the meeting
 
