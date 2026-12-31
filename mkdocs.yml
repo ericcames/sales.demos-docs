@@ -130,6 +130,14 @@ nav:
               - Talk Track: demos/network/netlab/talk-track.md
               - Architecture: demos/network/netlab/architecture.md
               - Objections: demos/network/netlab/objections.md
+              - Slides:
+                  - "From Read to Write": demos/network/netlab/slides/read-to-write.md
+              - Your First Change:
+                  - Overview: demos/network/netlab/first-change/README.md
+                  - Run Sheet: demos/network/netlab/first-change/run-sheet.md
+                  - Talk Track: demos/network/netlab/first-change/talk-track.md
+                  - Architecture: demos/network/netlab/first-change/architecture.md
+                  - Objections: demos/network/netlab/first-change/objections.md
           - Routers:
               - Cisco:
                   - Overview: demos/network/routers/cisco/README.md

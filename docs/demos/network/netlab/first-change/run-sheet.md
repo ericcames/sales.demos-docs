@@ -1,0 +1,143 @@
+# Run sheet: Your first network change
+
+**This is the page you hold while presenting.** The words behind each beat are in
+[`talk-track.md`](talk-track.md).
+
+| | |
+|---|---|
+| **Length** | 15 minutes |
+| **Needs an environment?** | Yes: the Network Lab running, and Automation Orchestrator |
+| **Assets** | The AAP UI, Automation Orchestrator, a terminal, the backup repository |
+
+---
+
+## Before you start (20 minutes ahead)
+
+1. **Wake the lab.** Launch **`Network Lab Day 1 - Start`** and wait for green.
+   The devices start clean, so nothing is left over from the last demo.
+2. **Log in to rtr1**, the way the [Network Lab run sheet](../run-sheet.md#before-you-start-20-minutes-ahead)
+   shows. If it hangs, launch **`Network Lab Day 1 - Set Laptop Address`**.
+3. **Launch `Network Lab Day 2 - Check Standards`.** The last line should say
+   *Checked 3, 0 with drift*.
+4. **Launch `Network Lab Day 2 - Backup` once.** The last beat compares with it.
+5. **Check Automation Orchestrator.** Sign in **with AAP**, as the person who will
+   approve. Open **`Network Lab Day 2 - Fix Drift (as code)`** and run it once.
+   With no drift it stops after the check and asks nobody. That proves the
+   connection works.
+
+**Tabs, in order:**
+
+1. AAP → **Templates**, filtered to `Network Lab Day 2`
+2. A terminal, logged in to `rtr1`
+3. Automation Orchestrator, on the workflow
+4. The backup repository's commit list on GitHub
+
+---
+
+## The arc
+
+| Time | Beat | On screen | Changes a device? |
+|---|---|---|---|
+| 0–3 | Is everything the way we agreed? | Check Standards | No |
+| 3–4 | Someone fixes something | The Cisco | By hand |
+| 4–7 | Show me before you touch it | Check Standards again | No |
+| 7–9 | The first change | Set Banner, then a login | Yes, small |
+| 9–15 | Find it, ask, fix it, prove it | Automation Orchestrator | Yes, after approval |
+
+---
+
+## 0–3 · Is everything the way we agreed?
+
+Launch **`Network Lab Day 2 - Check Standards`**. Leave the limit as it is.
+Scroll to the last line: *Checked 3, 0 with drift. Nothing was changed.*
+
+> **"Three devices, two vendors, one agreed standard. All three match."**
+
+Say that `rtr3`, the Juniper, is not covered yet. The job says so too.
+
+---
+
+## 3–4 · Someone fixes something
+
+On `rtr1`, type:
+
+```text
+configure terminal
+no ntp server vrf clab-mgmt 172.20.20.1
+ntp server vrf clab-mgmt 203.0.113.9
+end
+```
+
+> **"It's Friday. Someone points this router at a different time server, and goes
+> home."**
+
+---
+
+## 4–7 · Show me before you touch it
+
+Launch **`Network Lab Day 2 - Check Standards`** again. Open **Show each device**:
+
+```text
+rtr1: would be fixed with
+ntp server vrf clab-mgmt 172.20.20.1
+no ntp server vrf clab-mgmt 203.0.113.9
+```
+
+> **"It found it, and it tells me exactly what it would type. It hasn't typed
+> anything."**
+
+On `rtr1`, `show running-config | include ntp` proves nothing changed.
+
+---
+
+## 7–9 · The first change
+
+Launch **`Network Lab Day 2 - Set Banner`** and keep the suggested text. Then open
+a new terminal and log in to `rtr1`. The message is there.
+
+> **"That's the first thing we've changed. Run it again and it does nothing,
+> because it's already right."**
+
+---
+
+## 9–15 · Find it, ask, fix it, prove it
+
+In Automation Orchestrator, run **`Network Lab Day 2 - Fix Drift (as code)`**.
+Leave `target_host` as `rtr1`.
+
+1. **Check** finds the change, and the condition sends it on.
+2. **Open incident** says what it would record. ServiceNow is not connected yet.
+   Say so.
+3. **The approval** shows the device and the commands. Read them aloud, then
+   approve.
+4. **Fix** sends those commands. **Prove** checks again, and would fail if the
+   router still differed.
+5. **Backup** saves the result. Refresh the commit list and open the newest one.
+
+> **"Nobody typed on the router. A person still said yes. And there's a record of
+> both."**
+
+---
+
+## Landing it
+
+**Pick one** question:
+
+- *"What's the one setting you wish was the same on every device?"*
+- *"Who should be the person who says yes?"*
+
+---
+
+## Recovery moves
+
+| Symptom | Move |
+|---|---|
+| A job stays **pending** | The lab is stopped. Launch **`Network Lab Day 1 - Start`** |
+| Check Standards finds nothing after your change | You did not type `end`, or you typed the standard address. Look at `show running-config \| include ntp` |
+| The workflow stops after the check | There is no drift. Break it again, then rerun |
+| You cannot approve | You signed in to Automation Orchestrator without AAP. Sign out, and choose AAP |
+| Anything else in Automation Orchestrator | Launch **`Network Lab Day 2 - Fix Standards`** in AAP with the limit `rtr1`. Same fix, without the approval. Say that |
+
+### After the meeting
+
+Launch **`Network Lab Day 1 - Stop`**. The devices forget everything you did.

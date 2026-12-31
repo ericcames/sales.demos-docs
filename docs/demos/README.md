@@ -30,6 +30,7 @@ Change network devices, with a record of who approved it. [Section overview](net
 | Use case | Audience | Length | Status |
 |---|---|---|---|
 | [Network Lab: three network vendors, one way of working](network/netlab/README.md) | Network engineers and their managers | 15 min | **Draft** ([#207](https://github.com/ericcames/sales.demos-docs/issues/207)) |
+| [Your first network change with Ansible](network/netlab/first-change/README.md) | Network engineers and their managers, after the Network Lab demo | 15 min | **Draft** ([#218](https://github.com/ericcames/sales.demos-docs/issues/218)) |
 | [F5: patch servers with the app staying up](network/load-balancers/f5/README.md) | Network and load balancer teams, Linux sysadmins, change approvers | 20 min | **Draft** ([#147](https://github.com/ericcames/sales.demos-docs/issues/147)) |
 | [Palo Alto: firewall changes that ask first, attackers blocked in seconds](network/firewalls/panos/README.md) | Network security, security operations, change approvers | 20 min | **Draft** ([#156](https://github.com/ericcames/sales.demos-docs/issues/156)) |
 
