@@ -120,7 +120,18 @@ nav:
               - Objections: demos/edge-sno/objections.md
       - Network:
           - Overview: demos/network/README.md
+          - Network Lab:
+              - Overview: demos/network/netlab/README.md
+              - Run Sheet: demos/network/netlab/run-sheet.md
+              - Talk Track: demos/network/netlab/talk-track.md
+              - Architecture: demos/network/netlab/architecture.md
+              - Objections: demos/network/netlab/objections.md
+          - Routers:
+              - Cisco: demos/network/routers/README.md
+          - Switches:
+              - Arista: demos/network/switches/README.md
           - Firewalls:
+              - Juniper: demos/network/firewalls/juniper/README.md
               - Palo Alto:
                   - Overview: demos/network/firewalls/panos/README.md
                   - Run Sheet: demos/network/firewalls/panos/run-sheet.md
