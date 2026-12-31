@@ -239,13 +239,27 @@ Sets the message people see when they log in. It carries **no traffic**.
 
 Run it twice and the second run does nothing, because it's already right.
 
+Start with one router. Then **all four devices, three vendors**, from the same job.
+
 </div>
 </div>
 </div>
-<figure class="screenshot">
-<img src="../../../../images/netlab-rtr1-login-message.png" alt="The login message on rtr1">
-<figcaption>What the next person to log in sees</figcaption>
-</figure>
+<div>
+
+```text
+Network Lab
+
+AUTHORIZED USERS ONLY
+If you were not given access to this
+device, log out now.
+
+Managed by Ansible. Changes made by
+hand will be found.
+```
+
+<p class="small">What the next person to log in sees (shortened).</p>
+
+</div>
 </div>
 
 ---
