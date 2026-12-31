@@ -126,6 +126,7 @@ nav:
           - Network Lab:
               - Overview: demos/network/netlab/README.md
               - Run Sheet: demos/network/netlab/run-sheet.md
+              - Get the Password: demos/network/netlab/password.md
               - Talk Track: demos/network/netlab/talk-track.md
               - Architecture: demos/network/netlab/architecture.md
               - Objections: demos/network/netlab/objections.md

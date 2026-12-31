@@ -1,0 +1,65 @@
+# Get the Lab Password
+
+All four devices use the user `admin` and the same password. It's in your vault
+file as `netlab_password`. Neither way below shows it on screen.
+
+Run these on your laptop, in your `sales.demos` folder. On another environment,
+change `sandbox` to its name.
+
+## Copy it to the clipboard
+
+Best for a demo: paste it when `ssh` asks.
+
+=== "Fedora"
+
+    ```bash
+    ansible-vault view playbooks/group_vars/all/secrets.yml \
+      --vault-id sales.demos@~/secrets/.vault_pass_sales_demos \
+      | python3 -c "import sys,yaml; print(yaml.safe_load(sys.stdin)['env_secrets']['sandbox']['netlab_password'], end='')" \
+      | wl-copy
+    ```
+
+=== "Mac"
+
+    ```bash
+    ansible-vault view playbooks/group_vars/all/secrets.yml \
+      --vault-id sales.demos@~/secrets/.vault_pass_sales_demos \
+      | python3 -c "import sys,yaml; print(yaml.safe_load(sys.stdin)['env_secrets']['sandbox']['netlab_password'], end='')" \
+      | pbcopy
+    ```
+
+In a Fedora terminal, paste with **Ctrl+Shift+V**. Nothing appears as you paste a
+password. Press Enter.
+
+Clear the clipboard when you're done: `wl-copy --clear` on Fedora, or
+`pbcopy < /dev/null` on a Mac.
+
+## Load it into the terminal session
+
+Best for logging in several times: nothing to paste. It needs `sshpass`
+(`sudo dnf install sshpass` on Fedora).
+
+```bash
+export SSHPASS="$(ansible-vault view playbooks/group_vars/all/secrets.yml \
+  --vault-id sales.demos@~/secrets/.vault_pass_sales_demos \
+  | python3 -c "import sys,yaml; print(yaml.safe_load(sys.stdin)['env_secrets']['sandbox']['netlab_password'], end='')")"
+```
+
+Then put `sshpass -e` in front of any login:
+
+```bash
+sshpass -e ssh -o PubkeyAuthentication=no -o StrictHostKeyChecking=accept-new \
+  -p 2322 admin@<lab_fqdn>
+```
+
+Only this terminal window has the password, along with anything you start from
+it. Close the window or run `unset SSHPASS` to forget it.
+
+## If it doesn't work
+
+| Symptom | Do this |
+|---|---|
+| `REMOTE HOST IDENTIFICATION HAS CHANGED`, or `sshpass` stops without a message | The device may have a new identity since the lab was restarted or rebuilt. Run `ssh-keygen -R '[<lab_fqdn>]:2322'` with the port you're using, then log in again |
+| `KeyError: 'netlab_password'` | Your vault file has no lab password yet. See [If you want to run it live](README.md#if-you-want-to-run-it-live) |
+| The password is refused | The device is still starting. Cisco is slowest, at about four minutes |
+| The login hangs | The lab is stopped, or your laptop's address changed. See the [run sheet](run-sheet.md#recovery-moves) |
