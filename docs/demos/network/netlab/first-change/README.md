@@ -46,7 +46,8 @@ The standard here is one line: *ask the lab server for the time*.
 4. **`Network Lab Day 2 - Set Banner`** makes a first, small change. Log in and
    see it.
 5. **`Network Lab Day 2 - Fix Drift (as code)`**, in Automation Orchestrator,
-   finds the change, asks you, fixes it, proves it, and saves the result to git.
+   finds the change, opens a ServiceNow incident, asks you, fixes it, proves it,
+   resolves the incident, and saves the result to git.
 
 ---
 
