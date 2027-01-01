@@ -5,7 +5,8 @@ AAP page shows a red banner. Ansible can watch for that, and put it right.
 
 This is a three-minute extra, not a full demo. It fits well after
 [Private Automation Hub](private-automation-hub/README.md), which is also about
-settings kept as code.
+settings kept as code. For the wider idea, see
+[Configuration as Code](../reference/configuration-as-code.md).
 
 ![A red banner in AAP: "Your subscription is out of compliance. 30 days grace period remaining."](../images/aap-subscription-before.png)
 

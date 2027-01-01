@@ -48,6 +48,9 @@ Who gets in, what may run, and what happens when a server drifts.
 
 What sits around AAP: workflows, content, AI access and monitoring.
 
+Want to keep AAP's own settings in git? That is not a demo, but there is a page on it:
+[Configuration as Code](../reference/configuration-as-code.md).
+
 | Use case | Audience | Length | Status |
 |---|---|---|---|
 | [Automation Orchestrator](automation-orchestrator/README.md) | Platform engineers and automation leads | 20 min | **Ready** |
