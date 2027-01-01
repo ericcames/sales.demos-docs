@@ -60,11 +60,30 @@ sshpass -e ssh -o PubkeyAuthentication=no -o StrictHostKeyChecking=accept-new \
 Only this terminal window has the password, along with anything you start from
 it. Close the window or run `unset SSHPASS` to forget it.
 
+## After the lab restarts
+
+The devices make new SSH keys each time the lab starts, so your laptop's saved ones stop
+matching. Run this once, from your main `sales.demos` folder, and `ssh` refreshes them for you
+from then on:
+
+```bash
+./utilities/netlab-ssh-keys.sh --install
+```
+
+It adds an entry to `~/.ssh/config`. To refresh them by hand instead, give it the lab's name:
+
+```bash
+./utilities/netlab-ssh-keys.sh <lab_fqdn>
+```
+
+SSH still checks every key. The script gets the new ones from the lab server, using your demo
+SSH key (`~/.ssh/sales_demos_rsa`, or set `SALES_DEMOS_SSH_KEY`).
+
 ## If it doesn't work
 
 | Symptom | Do this |
 |---|---|
-| `REMOTE HOST IDENTIFICATION HAS CHANGED`, or `sshpass` stops without a message | The device may have a new identity since the lab was restarted or rebuilt. Run `ssh-keygen -R '[<lab_fqdn>]:2322'` with the port you're using, then log in again |
+| `REMOTE HOST IDENTIFICATION HAS CHANGED`, or `sshpass` stops without a message | The devices make new SSH keys each time the lab starts. [Refresh them](#after-the-lab-restarts) |
 | `Unable to read source file` | You're not in your `sales.demos` folder. Fix the `cd` line and run it again |
 | `KeyError: 'netlab_password'` | Your vault file has no lab password yet. See [If you want to run it live](README.md#if-you-want-to-run-it-live) |
 | The password is refused | The device is still starting. Cisco is slowest, at about four minutes |
