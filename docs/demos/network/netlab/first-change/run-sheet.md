@@ -98,7 +98,8 @@ On `rtr1`, `show running-config | include ntp` proves nothing changed.
 
 ## 7–9 · The first change
 
-Launch **`Network Lab Day 2 - Set Banner`** and keep the suggested text. Then open
+Launch **`Network Lab Day 2 - Set Banner`** and keep the suggested text and the
+limit, `rtr1`. Then open
 a new terminal and log in to `rtr1`. The message says who may use the device,
 shows your line, and says how to ask for a change:
 
@@ -120,7 +121,8 @@ Ansible Automation Platform.
 
 **Got a minute to spare?** Launch it again and change the limit from `rtr1` to
 `network`. All four devices get the same message. Log in to `rtr3`, the Juniper,
-to show it.
+to show it. To go one at a time, use one name as the limit: `rtr2`, `rtr3` or
+`rtr4`. An empty limit means all four.
 
 > **"Same message, three vendors, one job. I never typed a Juniper command."**
 

@@ -56,7 +56,7 @@ incident closes only when the device matches.
 | Question | Variable | Default |
 |---|---|---|
 | Which device (the workflow) | `target_host` | `rtr1`. Also `rtr2` and `rtr4` |
-| Which devices (Set Banner) | the limit | `rtr1`. `network` is all four |
+| Which devices (Set Banner) | the limit | `rtr1`. Also `rtr2`, `rtr3`, `rtr4`, a list such as `rtr1,rtr3`, or `network` for all four |
 | Your line in the login message (Set Banner) | `banner_text` | *Managed by Ansible. Changes made by hand will be found.* |
 
 ---
@@ -80,7 +80,8 @@ Measured on sandbox, 2026-12-31.
 |---|---|
 | Check Standards, three devices | 17 seconds |
 | Check Standards, one device | 8 seconds |
-| Set Banner | 11 seconds |
+| Set Banner, one device | 7 to 11 seconds |
+| Set Banner, all four | 16 seconds, when nothing needs changing |
 | The workflow with no drift, start to finish | 11 seconds |
 | From approval to a saved backup | About 50 seconds |
 
