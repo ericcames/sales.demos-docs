@@ -52,6 +52,7 @@ What sits around AAP: workflows, content, AI access and monitoring.
 |---|---|---|---|
 | [Automation Orchestrator](automation-orchestrator/README.md) | Platform engineers and automation leads | 20 min | **Ready** |
 | [Private Automation Hub — ClickOps vs. configuration-as-code](private-automation-hub/README.md) | Sysadmins and automation leads | 30 min | **Draft** ([#68](https://github.com/ericcames/sales.demos/issues/68)) |
+| [Subscription as Code](subscription-as-code.md), a short extra for another demo | Sysadmins and automation leads | 3 min | **Draft** ([#226](https://github.com/ericcames/sales.demos-docs/issues/226)) |
 | [MCP Servers — Agentic Automation with Governance](mcp-servers/README.md) | Platform engineers and automation leads | 20 min | **Draft** ([#153](https://github.com/ericcames/sales.demos/issues/153)) |
 | [Observability — Grafana Cloud](observability/grafana/README.md) | Platform engineers, SREs and automation leads | 20 min | **Ready** ([#82](https://github.com/ericcames/sales.demos-docs/issues/82)) |
 
