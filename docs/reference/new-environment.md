@@ -356,6 +356,10 @@ schedules, execution environment mirror, and gateway branding. If you pushed
 in step 1, sync the AAP project after the push lands:
 **Projects → Sales Demos → Sync**.
 
+RHDP supplies AAP's subscription, and it can end before the environment does. To have
+`config.yml` replace it with yours, add two lines to `local.yml`: see
+[Subscription as Code](../demos/subscription-as-code.md#set-it-up-for-yourself).
+
 ### 3. Install OpenShift Virtualization
 
 ```bash

@@ -204,6 +204,7 @@ nav:
               - Architecture: demos/private-automation-hub/architecture.md
               - Objections: demos/private-automation-hub/objections.md
               - ClickOps Walkthrough: demos/private-automation-hub/clickops.md
+          - Subscription as Code: demos/subscription-as-code.md
           - MCP Servers:
               - Overview: demos/mcp-servers/README.md
               - Run Sheet: demos/mcp-servers/run-sheet.md
