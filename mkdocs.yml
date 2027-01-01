@@ -245,6 +245,7 @@ nav:
       - New Environment: reference/new-environment.md
       - Running Playbooks: reference/running-playbooks.md
       - Running from AAP: reference/running-from-aap.md
+      - Configuration as Code: reference/configuration-as-code.md
       - Facts and Drift: reference/facts-and-drift.md
       - Execution Environment: reference/execution-environment.md
       - Reusing This Repo: reference/reusing-this-repo.md

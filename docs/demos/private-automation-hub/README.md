@@ -123,6 +123,8 @@ the convergence beat.
 
 ## Related
 
+- [Configuration as Code](../../reference/configuration-as-code.md) — the same idea for
+  all of AAP, and where to learn more
 - [`docs/plan/pah-plan.md`](../../plan/pah-plan.md) — why it is built this way
 - [#68](https://github.com/ericcames/sales.demos/issues/68) — this use case
 - [#69](https://github.com/ericcames/sales.demos/issues/69) — pointing AAP *at*
