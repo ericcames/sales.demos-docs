@@ -32,6 +32,9 @@ import urllib.request
 ARTICLE = re.compile(r"<article[^>]*>(.*?)</article>", re.S)
 REF = re.compile(r'(?:href|src)="([^"]+)"')
 SKIP = ("mailto:", "tel:", "data:", "javascript:")
+# Where the site is served (the path in mkdocs.yml's site_url). The slide embeds
+# use it, because MkDocs and Zensical disagree about relative iframe paths.
+SITE_ROOT = "/sales.demos-docs/"
 
 
 def article_refs(html):
@@ -69,7 +72,10 @@ def check_local(site, build):
             target = urllib.parse.urlsplit(ref).path
             if not target:
                 continue
-            resolved = urllib.parse.urljoin(url_dir + "/", target)
+            if target.startswith(SITE_ROOT):
+                resolved = target.removeprefix(SITE_ROOT)
+            else:
+                resolved = urllib.parse.urljoin(url_dir + "/", target)
             resolved = resolved.lstrip("/")
             if resolved.startswith(".."):
                 bad.append((page, ref, "escapes the site root"))

@@ -21,7 +21,7 @@ with speaker notes. In Google Slides, choose **File → Import slides** and pick
 the downloaded file. Each slide arrives as an image, so change the deck by
 editing its source, not in Slides.
 
-<iframe src="../read-only-intro.html" title="Palo Alto: start with jobs that change nothing — slides" style="width: 100%; aspect-ratio: 16 / 9; border: 1px solid #d2d2d2;" loading="lazy"></iframe>
+<iframe src="/sales.demos-docs/demos/network/firewalls/panos/slides/read-only-intro.html" title="Palo Alto: start with jobs that change nothing — slides" style="width: 100%; aspect-ratio: 16 / 9; border: 1px solid #d2d2d2;" loading="lazy"></iframe>
 
 ---
 
