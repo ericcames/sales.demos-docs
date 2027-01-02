@@ -6,6 +6,8 @@ repo_name: ericcames/sales.demos-docs
 
 theme:
   name: material
+  # Read by Zensical only (#231): keeps the Material look. MkDocs ignores it.
+  variant: classic
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

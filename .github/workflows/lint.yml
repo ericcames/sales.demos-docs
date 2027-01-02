@@ -35,6 +35,27 @@ jobs:
       - name: Internal links resolve on the built site
         run: python3 utilities/check-links.py
 
+  # Builds the same source with Zensical, the planned replacement for MkDocs
+  # (#231). Not a required check, and it deploys nothing.
+  zensical-trial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install -r requirements-zensical.txt
+      - name: Build site
+        run: zensical build --clean --strict
+      - name: Internal links resolve on the built site
+        run: python3 utilities/check-links.py --no-build
+      # Kept when the link check fails: that is when the built site is useful.
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: zensical-site
+          path: site
+
   secret-guard:
     runs-on: ubuntu-latest
     steps:
