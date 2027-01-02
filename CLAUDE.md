@@ -41,8 +41,8 @@ standard files. Add the nav entry in `mkdocs.yml`. See
   `<type>-<issue>-<slug>` — `docs-2-edge-sno-guide`.
 - **One concern per PR.**
 - **`main` is protected.** A pull request is required, with 0 required
-  approvals — a PR should not block on a second person being around. All CI
-  checks are required. Enforced on admins. The "one collaborator" reason this
+  approvals — a PR should not block on a second person being around. The three
+  CI checks below are required. Enforced on admins. The "one collaborator" reason this
   used to give stopped being true (#20); @mlowcher61 and @ynotbhatc co-own
   every path in `.github/CODEOWNERS` (#121), which requests review and does
   **not** gate the merge.
@@ -78,6 +78,10 @@ Three required checks on every PR (`.github/workflows/lint.yml`):
    resolve on the built site. External URLs are not checked; run `/docs-check`.
 3. **`secret-guard`** — scans tracked files for bearer tokens, private keys,
    AWS keys, and GitHub tokens.
+
+A fourth job, `zensical-trial`, is **not** required. It builds the same source
+with Zensical, the planned replacement for MkDocs (#231), and keeps the built
+site as a download on the run. If it fails on your PR, say so on #231.
 
 The site deploys to GitHub Pages on push to `main`
 (`.github/workflows/pages.yml`).

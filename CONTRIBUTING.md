@@ -84,7 +84,7 @@ This used to be justified by "there is one collaborator", and that stopped being
 true (#20). @mlowcher61 co-owns every path in `.github/CODEOWNERS`, so an
 approval requirement is now possible where it once would have deadlocked — it is
 still not wanted, for the reason above. CODEOWNERS **requests** review here and
-does not gate: `require_code_owner_reviews` is `false`. All CI checks below must pass, and PR
+does not gate: `require_code_owner_reviews` is `false`. The three required CI checks below must pass, and PR
 conversations must be resolved.
 
 ## CI checks
@@ -96,6 +96,10 @@ Three required checks on every PR ([`.github/workflows/lint.yml`](.github/workfl
 | `mkdocs-build` | Runs `mkdocs build --strict`. Catches a broken nav entry, bad YAML, a missing page, or any build warning. |
 | `link-check` | [`utilities/check-links.py`](utilities/check-links.py) — every internal link must resolve on the built site. External URLs are not checked. |
 | `secret-guard` | [`utilities/check-no-secrets.sh`](utilities/check-no-secrets.sh) — scans tracked files for bearer tokens, private keys, AWS access keys and GitHub tokens. |
+
+A fourth job, `zensical-trial`, is **not** required. It builds the same source
+with Zensical, the planned replacement for MkDocs (#231), and keeps the built
+site as a download on the run. If it fails on your PR, say so on #231.
 
 The site deploys to GitHub Pages on push to `main`
 ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)). **Nothing else
