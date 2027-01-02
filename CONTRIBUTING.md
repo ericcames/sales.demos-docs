@@ -102,7 +102,8 @@ with Zensical, the planned replacement for MkDocs (#231), and keeps the built
 site as a download on the run. If it fails on your PR, say so on #231.
 
 The site deploys to GitHub Pages on push to `main`
-([`.github/workflows/pages.yml`](.github/workflows/pages.yml)). **Nothing else
+([`.github/workflows/pages.yml`](.github/workflows/pages.yml)). The same
+run adds a Zensical preview at `/zensical/` (#231). **Nothing else
 deploys from CI**, and no check reads prose — a green run means the site
 compiled, its internal links resolve, and no credential is tracked. It says nothing about whether a claim is
 true. That is what the source table at the end of each talk track is for.
