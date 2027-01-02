@@ -51,5 +51,6 @@ come from, the compliance evidence behind them, and
 |---|---|
 | [sales.demos](https://github.com/ericcames/sales.demos) | The automation code — playbooks, inventory, skills |
 | [sales.demos-docs](https://github.com/ericcames/sales.demos-docs) | This repo — the markdown source for this site |
+| [Preview of the new site](https://ericcames.github.io/sales.demos-docs/zensical/) | These same pages built with Zensical, which is planned to replace MkDocs ([#231](https://github.com/ericcames/sales.demos-docs/issues/231)) |
 | [image.builder.pipeline](https://github.com/ericcames/image.builder.pipeline) | The [image factory](image-factory/README.md) — CIS-hardened RHEL and Windows images, plus the evidence |
 | [Sales Demos (Google Drive)](https://drive.google.com/drive/folders/1Me_blEFV-xHUyZeL48F0GjCyWl3_KSxG) | Marketing content — key messages, Gemini prompts, Red Hat product links |

@@ -84,7 +84,8 @@ with Zensical, the planned replacement for MkDocs (#231), and keeps the built
 site as a download on the run. If it fails on your PR, say so on #231.
 
 The site deploys to GitHub Pages on push to `main`
-(`.github/workflows/pages.yml`).
+(`.github/workflows/pages.yml`). The same run adds a Zensical preview at
+`/zensical/` (#231).
 
 ## Running locally
 

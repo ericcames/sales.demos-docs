@@ -24,6 +24,17 @@ jobs:
           python-version: '3.x'
       - run: pip install -r requirements.txt
       - run: mkdocs build
+      # A preview of the same pages built with Zensical, at /zensical/ (#231).
+      # It is added to site/ last and may fail without stopping the deploy.
+      # noindex keeps the second copy out of search engines.
+      - name: Add the Zensical preview
+        continue-on-error: true
+        run: |
+          pip install -r requirements-zensical.txt
+          sed -i 's#^site_url: .*#site_url: https://ericcames.github.io/sales.demos-docs/zensical/\nsite_dir: zensical-site#' mkdocs.yml
+          zensical build --clean --strict
+          find zensical-site -name '*.html' -exec sed -i 's#<head>#<head><meta name="robots" content="noindex">#' {} +
+          mv zensical-site site/zensical
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
